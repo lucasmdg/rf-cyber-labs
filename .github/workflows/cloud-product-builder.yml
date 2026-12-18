@@ -35,6 +35,7 @@ jobs:
       - name: Evolve next product version, generate Web App, cover & RSS release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/cloud_product_engine.py
 
       - name: Run full verification test suite
