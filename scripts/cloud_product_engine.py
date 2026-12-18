@@ -775,6 +775,7 @@ def main() -> int:
 
     update_catalog_and_readme(prod, ver, upgrade["title"])
 
+    was_planned = prod["current_version"] == "planned"
     done_item = prod["backlog_upgrades"].pop(0)
     prod["current_version"] = ver
     prod["complexity_tier"] = max(int(prod.get("complexity_tier", 1)), int(done_item["tier"]))
@@ -785,7 +786,7 @@ def main() -> int:
     state["total_iterations_shipped"] = int(state.get("total_iterations_shipped", 0)) + 1
     ROADMAP_PATH.write_text(json.dumps(state, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 
-    post_text = build_sincere_linkedin_post(prod, ver, upgrade)
+    post_text = build_sincere_linkedin_post({**prod, "current_version": "planned" if was_planned else ver}, ver, upgrade)
     guid = f"release-{prod['id']}-{ver_slug}-{dt.datetime.now(dt.timezone.utc).strftime('%Y%m%d%H%M%S')}"
     cover_raw_url = f"https://raw.githubusercontent.com/lucasmdg/rf-cyber-labs/main/{cover_rel}"
     append_rss_item(
