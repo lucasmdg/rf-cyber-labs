@@ -1,0 +1,212 @@
+{
+  "owner": "Lucas Méndez Díez (@lucasmdg)",
+  "identity_pillars": [
+    "Ciberseguridad defensiva, análisis forense local (Zero-Upload), detección Blue Team y endurecimiento (hardening)",
+    "Redes e infraestructura crítica (switching/routing Capa 2-4, Cisco IOS, VLANs, ACLs, DAI, 802.11w)",
+    "Telecomunicaciones, radiofrecuencia, SDR, procesado digital de señal (DSP) y protocolos binarios",
+    "Herramientas de ingeniería útiles con motor Python modular + Web App interactiva real en GitHub Pages + suite de tests"
+  ],
+  "cadence_per_day": 4,
+  "slots_europe_madrid": ["09:30", "13:30", "17:30", "20:30"],
+  "round_robin_index": 1,
+  "total_iterations_shipped": 1,
+  "products": [
+    {
+      "id": "signalcraft",
+      "name": "SignalCraft",
+      "pillar": "Radiofrecuencia, DSP & Protocolos Binarios",
+      "tagline": "Estudio interactivo de módem por paquetes Audio/RF, telemetría digital y procesado de señal",
+      "path": "apps/signalcraft",
+      "web_path": "docs/apps/signalcraft/index.html",
+      "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/signalcraft/",
+      "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/signalcraft",
+      "current_version": "v0.1",
+      "complexity_tier": 1,
+      "completed": [
+        "v0.1: Entramado binario (0xAA 0xAA 0x7E), CRC-16-CCITT, modulador CPFSK 1200/2200 Hz en Web Audio y demodulador Goertzel en Python con exportación WAV."
+      ],
+      "backlog_upgrades": [
+        {
+          "target_version": "v0.2",
+          "tier": 2,
+          "title": "Receptor acústico en vivo por micrófono (WebRTC) + espectrograma FFT",
+          "spec": "Añadir captura de micrófono en tiempo real en la Web App con FFT/espectrograma Canvas, detector Goertzel deslizante en JS para decodificar tramas emitidas desde otro dispositivo por aire, y sincronización de bit en Python ante desfase de muestreo."
+        },
+        {
+          "target_version": "v0.3",
+          "tier": 2,
+          "title": "Corrección de errores hacia adelante Hamming(7,4) + Interleaving contra ráfagas",
+          "spec": "Refactorizar motor Python en módulos (framing.py, fec.py, modem.py) e implementar FEC Hamming(7,4) con entrelazado de bits (interleaver) en Python y Web App, mostrando cuántos bits dañados se autorreparan antes del CRC-16 y curva BER con/sin FEC."
+        },
+        {
+          "target_version": "v0.4",
+          "tier": 3,
+          "title": "Compatibilidad con tramas AX.25 / APRS reales (bit-stuffing HDLC y NRZI)",
+          "spec": "Implementar codificación diferencial NRZI, bit-stuffing HDLC tras cinco unos consecutivos y decodificación de paquetes de posición/telemetría APRS estándar tanto en CLI Python como en el inspector visual web."
+        },
+        {
+          "target_version": "v0.5",
+          "tier": 3,
+          "title": "Tramas autenticadas anti-replay + importador/exportador de archivos .wav en navegador",
+          "spec": "Añadir autenticación ligera HMAC truncado + contador monotónico anti-replay, carga drag-and-drop de archivos .wav reales en el navegador para decodificarlos offline, y modelo de amenazas STRIDE en SECURITY.md."
+        }
+      ]
+    },
+    {
+      "id": "netconfigguard",
+      "name": "NetConfigGuard",
+      "pillar": "Redes, Infraestructura & Hardening Capa 2-4",
+      "tagline": "Auditor defensivo local de configuraciones de switches/routers (Cisco IOS) y generador automático de remediación",
+      "path": "apps/netconfigguard",
+      "web_path": "docs/apps/netconfigguard/index.html",
+      "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/netconfigguard/",
+      "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/netconfigguard",
+      "current_version": "planned",
+      "complexity_tier": 1,
+      "completed": [],
+      "backlog_upgrades": [
+        {
+          "target_version": "v0.1",
+          "tier": 1,
+          "title": "MVP Parser de configuraciones Cisco IOS + 10 reglas de auditoría Capa 2/Management + Web App",
+          "spec": "Construir parser estructurado de bloques running-config en Python y JS (interfaces, líneas VTY, VLANs, servicios globales) que detecte Telnet abierto, falta de service password-encryption, ausencia de DHCP Snooping, Dynamic ARP Inspection, Port-Security y BPDU Guard, con puntuación 0-100 y presets de laboratorio."
+        },
+        {
+          "target_version": "v0.2",
+          "tier": 2,
+          "title": "Generador automático de script de Hardening + Diff interactivo Antes/Después",
+          "spec": "Generar automáticamente los comandos exactos de remediación IOS para cada hallazgo con vista diff lado a lado en la Web App, explicación del riesgo (MITM, STP Root Hijack, CAM Flood) y exportación del plan de cambio."
+        },
+        {
+          "target_version": "v0.3",
+          "tier": 2,
+          "title": "Analizador semántico de ACLs (reglas sombreadas, any-any peligrosos y visualización de topología VLAN)",
+          "spec": "Detectar reglas ACL inalcanzables (shadowed rules), permisos excesivos hacia subredes de gestión, y renderizar en Canvas el mapa visual de VLANs, trunks y segmentos expuestos."
+        },
+        {
+          "target_version": "v0.4",
+          "tier": 3,
+          "title": " Comparador de deriva de configuración (Config Drift) + reporte firmado SHA-256",
+          "spec": "Permitir comparar dos snapshots de configuración de red para detectar cambios no autorizados y exportar informe de cumplimiento verificable con firma de integridad SHA-256."
+        }
+      ]
+    },
+    {
+      "id": "packetlens",
+      "name": "PacketLens",
+      "pillar": "Blue Team, Análisis Forense de Red & Detección",
+      "tagline": "Analizador forense local (Zero-Upload) de capturas .pcap, DNS Tunneling y beaconing C2",
+      "path": "apps/packetlens",
+      "web_path": "docs/apps/packetlens/index.html",
+      "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/packetlens/",
+      "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/packetlens",
+      "current_version": "planned",
+      "complexity_tier": 1,
+      "completed": [],
+      "backlog_upgrades": [
+        {
+          "target_version": "v0.1",
+          "tier": 1,
+          "title": "MVP Lector binario .pcap puro (Python + JS ArrayBuffer) y detector de anomalías TCP/DNS",
+          "spec": "Implementar lector binario del formato clásico libpcap (.pcap) sin subir archivos a ningún servidor, extrayendo cabeceras Ethernet/IPv4/TCP/UDP/DNS y detectando escaneos SYN y subdominios de alta entropía sospechosos de exfiltración DNS."
+        },
+        {
+          "target_version": "v0.2",
+          "tier": 2,
+          "title": "Detector estadístico de Beaconing C2 por jitter temporal y análisis FFT de intervalos",
+          "spec": "Analizar series temporales entre conexiones salientes para cazar callbacks periódicos con jitter (beaconing) usando coeficiente de variación y periodicidad espectral, con gráfica interactiva de flujos."
+        },
+        {
+          "target_version": "v0.3",
+          "tier": 3,
+          "title": "Motor de reglas declarativas tipo Sigma-lite en cliente + reconstrucción de sesiones",
+          "spec": "Permitir escribir y evaluar reglas declarativas JSON/YAML de detección sobre flujos capturados y mostrar línea temporal forense filtrable por severidad MITRE ATT&CK."
+        },
+        {
+          "target_version": "v0.4",
+          "tier": 3,
+          "title": "Exportador de paquete de evidencias SOC con cadena de custodia SHA-256",
+          "spec": "Generar informe de incidente autocontenido con hashes de la captura original, IOCs extraídos automáticamente (IPs, dominios, puertos) y verificación criptográfica de integridad."
+        }
+      ]
+    },
+    {
+      "id": "orbitlink",
+      "name": "OrbitLink",
+      "pillar": "Ingeniería de Radioenlaces, Antenas & Comunicaciones Satelitales",
+      "tagline": "Planificador visual de enlaces LoRa/UHF, perfil de terreno con zonas de Fresnel y Doppler LEO",
+      "path": "apps/orbitlink",
+      "web_path": "docs/apps/orbitlink/index.html",
+      "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/orbitlink/",
+      "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/orbitlink",
+      "current_version": "planned",
+      "complexity_tier": 1,
+      "completed": [],
+      "backlog_upgrades": [
+        {
+          "target_version": "v0.1",
+          "tier": 1,
+          "title": "MVP Calculadora interactiva de radioenlace LoRa/UHF + visualizador de elipse de Fresnel",
+          "spec": "Calcular presupuesto completo de enlace (EIRP, pérdidas de espacio libre Friis, sensibilidad LoRa SF7-SF12, margen de desvanecimiento y bitrate útil) dibujando en Canvas el perfil entre dos estaciones y el despejamiento del 60% de la primera zona de Fresnel."
+        },
+        {
+          "target_version": "v0.2",
+          "tier": 2,
+          "title": "Pérdidas por difracción en filo de cuchillo (Knife-Edge) con obstáculos editables",
+          "spec": "Permitir colocar obstáculos y curvatura terrestre (k=4/3) en el perfil del enlace, calculando el parámetro v de Fresnel-Kirchhoff y la atenuación adicional por difracción en dB."
+        },
+        {
+          "target_version": "v0.3",
+          "tier": 2,
+          "title": "Simulador de pases satelitales LEO (137/437 MHz) y curva de corrección Doppler para SDR",
+          "spec": "Modelar geometría de pase orbital LEO sobre estación terrena calculando elevación, distancia slant-range, pérdidas atmosféricas y desplazamiento Doppler instantáneo (±kHz) para recepción de telemetría satelital."
+        },
+        {
+          "target_version": "v0.4",
+          "tier": 3,
+          "title": "Diseñador y comparador polar de antenas (Dipolo λ/2, Yagi-Uda, Cuadrifilar Helical)",
+          "spec": "Añadir cálculo físico de dimensiones de elementos en mm según frecuencia, diagrama de radiación polar interactivo y acoplamiento directo de la ganancia al presupuesto del enlace."
+        }
+      ]
+    },
+    {
+      "id": "artifactshield",
+      "name": "ArtifactShield",
+      "pillar": "Forense de Archivos, Criptografía Aplicada & Desarrollo Seguro",
+      "tagline": "Inspector local de binarios, mapa de calor de entropía, Magic Bytes y auditoría criptográfica",
+      "path": "apps/artifactshield",
+      "web_path": "docs/apps/artifactshield/index.html",
+      "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/artifactshield/",
+      "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/artifactshield",
+      "current_version": "planned",
+      "complexity_tier": 1,
+      "completed": [],
+      "backlog_upgrades": [
+        {
+          "target_version": "v0.1",
+          "tier": 1,
+          "title": "MVP Inspector local de archivos: Magic Bytes vs extensión + Mapa de calor de entropía por bloques",
+          "spec": "Analizar cualquier archivo en local (Python CLI + FileReader en navegador) identificando firmas mágicas reales (ELF, PE, PDF, ZIP, PNG...), discrepancias de extensión (masquerading) y dibujando la entropía de Shannon por bloques de 256B para localizar regiones cifradas o comprimidas."
+        },
+        {
+          "target_version": "v0.2",
+          "tier": 2,
+          "title": "Extractor forense de cadenas sospechosas, URLs/IPs e indicadores de empaquetado",
+          "spec": "Extraer strings ASCII/UTF-16 relevantes clasificándolas con heurísticas defensivas (rutas de registro, sockets, comandos de shell, cabeceras anómalas) sin ejecutar jamás el archivo, más hashing SHA-256."
+        },
+        {
+          "target_version": "v0.3",
+          "tier": 2,
+          "title": "Auditor de secretos expuestos y configuraciones criptográficas débiles en proyectos",
+          "spec": "Analizar archivos de configuración/código combinando entropía por token, detección de claves privadas/JWT débiles, algoritmos obsoletos (MD5/SHA1/ECB) y guía práctica de remediación."
+        },
+        {
+          "target_version": "v0.4",
+          "tier": 3,
+          "title": "Verificador de manifiestos de integridad firmados y detección de manipulación byte a byte",
+          "spec": "Generar y verificar manifiestos de integridad de directorios/releases con árbol de hashes para detectar cualquier modificación no autorizada en artefactos de despliegue."
+        }
+      ]
+    }
+  ]
+}

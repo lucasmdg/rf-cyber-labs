@@ -1,0 +1,55 @@
+name: Cloud 24-7 Product Iteration Engine (4x Daily)
+
+on:
+  schedule:
+    # 4 entregas al día (08:30, 12:30, 16:30, 19:30 UTC -> mañana, mediodía, tarde y noche en España)
+    - cron: "30 8,12,16,19 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  models: read
+
+concurrency:
+  group: cloud-product-builder
+  cancel-in-progress: false
+
+jobs:
+  evolve-and-ship:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install scientific & HTTP dependencies
+        run: pip install numpy scipy matplotlib requests
+
+      - name: Evolve next product version, generate Web App, cover & RSS release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/cloud_product_engine.py
+
+      - name: Run full verification test suite
+        run: python -m unittest discover -s tests -v
+
+      - name: Commit and push new release to GitHub & GitHub Pages
+        run: |
+          git config user.name "Lucas Méndez Díez"
+          git config user.email "lucasmendez1492@outlook.com"
+          git add apps docs roadmap scripts tests README.md
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          LAST_TITLE=$(python -c "import xml.etree.ElementTree as ET; r=ET.parse('docs/feed.xml').getroot(); print(r.find('./channel/item/title').text.split('|')[0].strip())")
+          git commit -m "feat(release): ${LAST_TITLE}"
+          git pull --rebase origin main
+          git push origin main
