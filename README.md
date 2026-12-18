@@ -1,0 +1,55 @@
+<div align="center">
+
+<img src="proyectos/01_sdr_fm_waterfall/cover.jpg" alt="RF & Cyber Labs Banner" width="840">
+
+# 📡🛡️ RF, SDR & Defensive Security Labs
+
+**Laboratorio práctico continuo de Radiofrecuencia, Procesado Digital de Señal (DSP), Redes e Ingeniería de Detección (Blue Team) en Python.**
+
+[![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![Focus](https://img.shields.io/badge/Focus-SDR%20%C2%B7%20DSP%20%C2%B7%20Blue%20Team-0A66C2?style=flat-square)](#)
+[![License: MIT](https://img.shields.io/badge/License-MIT-success?style=flat-square)](LICENSE)
+
+</div>
+
+---
+
+## Propósito
+
+Este repositorio recoge laboratorios técnicos reproducibles donde paso conceptos de **telecomunicaciones, radiofrecuencia y seguridad defensiva** a código real y verificable. Cada práctica incluye implementación funcional, telemetría o simulación matemática, visualización de resultados y tests unitarios.
+
+---
+
+## Laboratorios publicados
+
+| # | Laboratorio | Área | Qué implementa y valida |
+|---|-------------|------|-------------------------|
+| **01** | [`01_sdr_fm_waterfall`](proyectos/01_sdr_fm_waterfall) | **Radio / SDR & DSP** | Generación IQ en banda base (FM + ráfagas 2-FSK + AWGN), PSD de Welch, cascada espectral (*Waterfall*), DDC con filtros FIR y discriminador polar FM (`r = 0.9996`). |
+| **02** | [`02_detector_anomalias_red_arp`](proyectos/02_detector_anomalias_red_arp) | **Blue Team / Redes & 802.11** | Detección defensiva de escaneos TCP por **Entropía de Shannon**, inundaciones inalámbricas `802.11 Deauthentication` (mitigación `802.11w PMF`) y conflictos MAC en Gateway (**ARP Spoofing** / DAI). |
+
+---
+
+## Ejecución rápida y Tests
+
+```bash
+pip install numpy scipy matplotlib
+
+# Ejecutar laboratorios individuales
+python proyectos/01_sdr_fm_waterfall/simulador_sdr_fm.py
+python proyectos/02_detector_anomalias_red_arp/auditor_red_defensivo.py
+
+# Ejecutar suite de tests unitarios
+python -m unittest discover -s tests -v
+```
+
+---
+
+## Marco ético
+
+Todos los módulos de red y radiofrecuencia tienen un enfoque **estrictamente educativo y defensivo** (análisis de señal, detección de anomalías y endurecimiento de infraestructura en entornos de laboratorio aislado).
+
+---
+
+## Autor
+
+**Lucas Méndez Díez** — [GitHub @lucasmdg](https://github.com/lucasmdg) · [LinkedIn](https://linkedin.com/in/lucasmdg)

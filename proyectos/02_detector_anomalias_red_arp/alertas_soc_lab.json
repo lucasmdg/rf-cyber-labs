@@ -1,0 +1,42 @@
+{
+  "summary": "Auditoría defensiva de red y enlace inalámbrico (Blue Team Lab)",
+  "thresholds": {
+    "shannon_port_entropy_bits": 3.6,
+    "wifi_deauth_frames_per_sec": 15
+  },
+  "alerts": [
+    {
+      "type": "PORT_SCAN_DETECTED",
+      "severity": "MEDIUM",
+      "windows_sec": [
+        20,
+        31
+      ],
+      "max_entropy_bits": 6.25,
+      "explanation": "Subida brusca de entropía de Shannon en puertos TCP destino (patrón compatible con escaneo SYN)."
+    },
+    {
+      "type": "WIFI_DEAUTH_FLOOD",
+      "severity": "HIGH",
+      "windows_sec": [
+        38,
+        46
+      ],
+      "peak_fps": 85,
+      "explanation": "Ráfaga anómala de tramas de gestión 802.11 Deauthentication; recomendable activar 802.11w (PMF)."
+    },
+    {
+      "type": "ARP_GATEWAY_SPOOFING",
+      "severity": "CRITICAL",
+      "windows_sec": [
+        48,
+        55
+      ],
+      "observed_gateway_macs": [
+        "aa:bb:cc:00:01:01",
+        "de:ad:be:ef:99:13"
+      ],
+      "explanation": "La IP del gateway (192.168.1.1) cambió de dirección MAC; posible ataque Man-in-the-Middle ARP."
+    }
+  ]
+}
