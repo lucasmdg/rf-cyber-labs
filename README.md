@@ -7,8 +7,11 @@
 **Laboratorio práctico continuo de Radiofrecuencia, Procesado Digital de Señal (DSP), Redes e Ingeniería de Detección (Blue Team) en Python.**
 
 [![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white)](https://www.python.org/)
+[![Live Interactive Lab](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-22c55e?style=flat-square&logo=github)](https://lucasmdg.github.io/rf-cyber-labs/)
 [![Focus](https://img.shields.io/badge/Focus-SDR%20%C2%B7%20DSP%20%C2%B7%20Blue%20Team-0A66C2?style=flat-square)](#)
 [![License: MIT](https://img.shields.io/badge/License-MIT-success?style=flat-square)](LICENSE)
+
+> **Demo interactiva en el navegador:** [https://lucasmdg.github.io/rf-cyber-labs/](https://lucasmdg.github.io/rf-cyber-labs/) (simulador SDR Waterfall en tiempo real + monitor Blue Team con controles de ruido, filtros FIR, 802.11w PMF y DAI).
 
 </div>
 

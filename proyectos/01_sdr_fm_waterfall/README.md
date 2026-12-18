@@ -18,6 +18,12 @@ Comprender desde dentro qué hace la cadena digital de un receptor **SDR (Softwa
 3. **Digital Down-Conversion (DDC) y demodulación**:
    - Traslación compleja a `0 Hz` (`iq * exp(-j·2π·fc·t)`), filtrado FIR paso bajo de canal (`14 kHz`) y **discriminador polar en cuadratura** (`arg(z[n] · conj(z[n-1]))`), logrando una correlación de **`0.9996`** con la señal moduladora original.
 
+## Esquema de arquitectura DDC
+
+<p align="center">
+  <img src="arquitectura_ddc_sdr.png" alt="Arquitectura DDC SDR" width="800">
+</p>
+
 ## Salida del laboratorio
 
 <p align="center">

@@ -16,6 +16,12 @@ Implementar en Python tres heurísticas ligeras y explicables de **monitorizaci�
 3. **Verificación de integridad ARP del Gateway (Capa 2)**:
    - Alerta crítica cuando la IP de la puerta de enlace (`192.168.1.1`) aparece anunciada por múltiples direcciones MAC (*Man-in-the-Middle / ARP Poisoning*), mitigado en switches gestionables con **Dynamic ARP Inspection (DAI)** + **DHCP Snooping**.
 
+## Arquitectura de detección
+
+<p align="center">
+  <img src="arquitectura_blue_team.png" alt="Arquitectura Blue Team" width="800">
+</p>
+
 ## Panel de telemetría generado
 
 <p align="center">
