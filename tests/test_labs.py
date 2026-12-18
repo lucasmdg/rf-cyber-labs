@@ -42,6 +42,17 @@ class TestRfAndCyberLabs(unittest.TestCase):
             {"PORT_SCAN_DETECTED", "WIFI_DEAUTH_FLOOD", "ARP_GATEWAY_SPOOFING"},
         )
 
+    def test_signalcraft_afsk_modem_crc16(self) -> None:
+        sc = load_module("sc", "apps/signalcraft/signalcraft_modem.py")
+        msg = "TEST SIGNALCRAFT V0.1 :: 73"
+        frame = sc.build_frame(msg)
+        audio = sc.modulate_afsk(frame, fs=24_000, baud=300)
+        rng = np.random.default_rng(123)
+        noisy = audio + 0.15 * rng.standard_normal(len(audio))
+        decoded, valid, _ = sc.demodulate_afsk(noisy, fs=24_000, baud=300)
+        self.assertTrue(valid)
+        self.assertEqual(decoded, msg)
+
 
 if __name__ == "__main__":
     unittest.main()

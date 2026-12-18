@@ -23,6 +23,14 @@ Este repositorio recoge laboratorios técnicos reproducibles donde paso concepto
 
 ---
 
+## Productos y Aplicaciones en Evolución (*Build in Public*)
+
+| Producto | Versión actual | Demo Web en Vivo | Motor & Descripción |
+|----------|----------------|------------------|---------------------|
+| **[`SignalCraft`](apps/signalcraft)** | `v0.1` *(en evolución a `v0.4`)* | **[Abrir Web App](https://lucasmdg.github.io/rf-cyber-labs/apps/signalcraft/)** | Módem acústico/radio por paquetes **AFSK (1200/2200 Hz)** con entramado binario, **CRC-16-CCITT**, síntesis Web Audio en vivo y demodulador Goertzel en Python. |
+
+---
+
 ## Laboratorios publicados
 
 | # | Laboratorio | Área | Qué implementa y valida |

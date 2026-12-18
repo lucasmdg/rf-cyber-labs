@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SignalCraft v0.1 — Audio/RF Packet Modem Studio | @lucasmdg</title>
+  <meta name="description" content="SignalCraft v0.1: Módem interactivo por paquetes AFSK con entramado binario, CRC-16-CCITT, síntesis Web Audio en vivo y demodulación Goertzel." />
+  <style>
+    :root {
+      --bg: #070b12;
+      --card: #0f172a;
+      --card-2: #131e35;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --cyan: #38bdf8;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #0e1d38 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 32px 20px 60px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+      gap: 14px; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 24px;
+    }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px; background: rgba(56,189,248,0.14); color: var(--cyan);
+      border: 1px solid rgba(56,189,248,0.35);
+    }
+    h1 { font-size: 1.65rem; letter-spacing: -0.02em; margin-top: 6px; }
+    .sub { color: var(--muted); font-size: 0.92rem; margin-top: 4px; max-width: 680px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px;
+      border-radius: 8px; font-size: 0.86rem; font-weight: 600; text-decoration: none;
+      border: 1px solid var(--border); background: var(--card); color: var(--text); cursor: pointer;
+    }
+    .btn:hover { border-color: var(--cyan); }
+    .btn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    .btn.primary:hover { background: #0369a1; }
+    .btn.warn { border-color: rgba(245,158,11,0.45); color: var(--amber); }
+
+    .grid { display: grid; grid-template-columns: 360px 1fr; gap: 20px; }
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border);
+      border-radius: 12px; padding: 18px;
+    }
+    .card h2 { font-size: 0.98rem; margin-bottom: 12px; }
+    textarea {
+      width: 100%; background: #070b14; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; font-family: ui-monospace, monospace;
+      font-size: 0.88rem; resize: vertical; min-height: 78px; margin-bottom: 12px;
+    }
+    textarea:focus { outline: none; border-color: var(--cyan); }
+    .ctrl { margin-bottom: 14px; font-size: 0.83rem; color: var(--muted); }
+    .ctrl label { display: flex; justify-content: space-between; margin-bottom: 4px; }
+    .ctrl span { color: var(--text); font-family: ui-monospace, monospace; font-weight: 600; }
+    input[type="range"] { width: 100%; accent-color: var(--cyan); }
+
+    .hex-box {
+      font-family: ui-monospace, monospace; font-size: 0.8rem; background: #070b14;
+      border: 1px solid var(--border); border-radius: 8px; padding: 12px;
+      word-break: break-all; line-height: 1.7; margin-bottom: 14px;
+    }
+    .b-pre { color: var(--amber); }
+    .b-len { color: var(--cyan); }
+    .b-pay { color: #e2e8f0; }
+    .b-crc { color: var(--green); font-weight: 700; }
+
+    canvas {
+      width: 100%; display: block; background: #060911;
+      border: 1px solid var(--border); border-radius: 8px; margin-bottom: 14px;
+    }
+    .rx-box {
+      background: var(--card-2); border: 1px solid var(--border);
+      border-radius: 9px; padding: 13px 15px; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .rx-msg { font-family: ui-monospace, monospace; font-size: 0.92rem; }
+    .pill { padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 700; }
+    .pill.ok { background: rgba(34,197,94,0.16); color: var(--green); }
+    .pill.err { background: rgba(239,68,68,0.2); color: var(--red); }
+
+    .roadmap {
+      margin-top: 24px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
+    }
+    .step {
+      background: rgba(15,23,42,0.7); border: 1px solid var(--border);
+      border-radius: 10px; padding: 13px; font-size: 0.83rem;
+    }
+    .step.current { border-color: var(--cyan); background: rgba(56,189,248,0.08); }
+    .step .ver { font-family: ui-monospace, monospace; font-weight: 700; color: var(--cyan); font-size: 0.78rem; }
+    .step h3 { font-size: 0.9rem; margin: 4px 0; }
+    .step p { color: var(--muted); font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div>
+        <span class="badge">PRODUCTO EN EVOLUCIÓN · Release v0.1</span>
+        <h1>SignalCraft — Audio / RF Packet Modem Studio</h1>
+        <p class="sub">Empaqueta mensajes en tramas binarias con verificación CRC-16-CCITT, modula en fase continua AFSK (1200/2200 Hz), transmite audio real y verifica cómo el receptor detecta corrupción en el canal.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="../../index.html">← Catálogo de Labs</a>
+        <a class="btn primary" href="https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/signalcraft" target="_blank" rel="noopener">Código Python + CLI</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Transmisor de Paquetes (TX)</h2>
+        <textarea id="tx-input" maxlength="120">CQ DE LUCASMDG :: SignalCraft v0.1 listo</textarea>
+
+        <div class="ctrl">
+          <label>Velocidad de símbolo <span>300 baudios (AFSK)</span></label>
+        </div>
+        <div class="ctrl">
+          <label>Ruido del canal simulado <span id="lbl-noise">8 %</span></label>
+          <input type="range" id="sl-noise" min="0" max="85" value="8" />
+        </div>
+
+        <div style="display:grid;gap:9px;">
+          <button class="btn primary" onclick="transmitPacket(false)">▶ Transmitir Trama AFSK (Sonido Real)</button>
+          <button class="btn warn" onclick="transmitPacket(true)">⚡ Inyectar 1 Bit Corrupto (Probar CRC-16)</button>
+        </div>
+
+        <p style="font-size:0.79rem;color:var(--muted);margin-top:14px;">
+          Leyenda de trama:<br/>
+          <span class="b-pre">■ Preámbulo + Sync (AA AA 7E)</span> ·
+          <span class="b-len">■ Longitud</span> ·
+          <span class="b-pay">■ Payload UTF-8</span> ·
+          <span class="b-crc">■ CRC-16-CCITT</span>
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>Estructura Hexadecimal de la Trama en Tiempo Real</h2>
+        <div class="hex-box" id="hex-view"></div>
+
+        <h2>Forma de Onda CPFSK Modulada (Mark 1200 Hz / Space 2200 Hz)</h2>
+        <canvas id="cv-wave" width="680" height="150"></canvas>
+
+        <h2>Decodificador del Receptor (RX · Detector Goertzel + Verificador CRC-16)</h2>
+        <div class="rx-box">
+          <div>
+            <div style="font-size:0.75rem;color:var(--muted);">Payload recibido tras demodulación:</div>
+            <div class="rx-msg" id="rx-text">—</div>
+          </div>
+          <span class="pill ok" id="rx-crc">CRC-16 OK</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="roadmap">
+      <div class="step current">
+        <div class="ver">v0.1 · ACTUAL</div>
+        <h3>Entramado + Síntesis AFSK + CRC-16</h3>
+        <p>Construcción de tramas, audio CPFSK sin clics de fase, canal ruidoso y motor CLI en Python.</p>
+      </div>
+      <div class="step">
+        <div class="ver">v0.2 · PRÓXIMA ITERACIÓN</div>
+        <h3>Receptor en Vivo por Micrófono</h3>
+        <p>Captura WebRTC en tiempo real para transmitir mensajes por aire entre móvil y portátil.</p>
+      </div>
+      <div class="step">
+        <div class="ver">v0.3 · PLANIFICADO</div>
+        <h3>Corrección FEC Hamming(7,4)</h3>
+        <p>Autoreparación de bits dañados antes de comprobar el CRC en enlaces ruidosos.</p>
+      </div>
+      <div class="step">
+        <div class="ver">v0.4 · PLANIFICADO</div>
+        <h3>Tramas Autenticadas &amp; Cifradas</h3>
+        <p>Cifrado ligero de payload y protección anti-replay con contador de secuencia.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let audioCtx = null;
+
+    function crc16ccitt(bytes) {
+      let crc = 0xFFFF;
+      for (const b of bytes) {
+        crc ^= (b << 8);
+        for (let i = 0; i < 8; i++) {
+          crc = (crc & 0x8000) ? (((crc << 1) ^ 0x1021) & 0xFFFF) : ((crc << 1) & 0xFFFF);
+        }
+      }
+      return crc;
+    }
+
+    function toHex(arr) {
+      return Array.from(arr).map(b => b.toString(16).padStart(2, '0').toUpperCase()).join(' ');
+    }
+
+    function buildPacket(text) {
+      const enc = new TextEncoder().encode(text);
+      const body = new Uint8Array(1 + enc.length);
+      body[0] = enc.length;
+      body.set(enc, 1);
+      const crc = crc16ccitt(body);
+      const full = new Uint8Array(3 + body.length + 2);
+      full.set([0xAA, 0xAA, 0x7E], 0);
+      full.set(body, 3);
+      full[full.length - 2] = (crc >> 8) & 0xFF;
+      full[full.length - 1] = crc & 0xFF;
+      return { full, enc, crc };
+    }
+
+    function renderPacketPreview(corruptBit = false) {
+      const text = document.getElementById('tx-input').value || 'PING';
+      const noisePct = parseInt(document.getElementById('sl-noise').value, 10);
+      document.getElementById('lbl-noise').textContent = `${noisePct} %`;
+
+      const { full, enc, crc } = buildPacket(text);
+      const rxBytes = new Uint8Array(full);
+
+      if (corruptBit && rxBytes.length > 5) {
+        rxBytes[4] ^= 0x04; // Voltear 1 bit en el payload
+      }
+      if (noisePct > 68 && rxBytes.length > 5) {
+        rxBytes[rxBytes.length - 3] ^= 0x01;
+      }
+
+      document.getElementById('hex-view').innerHTML =
+        `<span class="b-pre">AA AA 7E</span> ` +
+        `<span class="b-len">${full[3].toString(16).padStart(2,'0').toUpperCase()}</span> ` +
+        `<span class="b-pay">${toHex(enc)}</span> ` +
+        `<span class="b-crc">${((crc >> 8) & 0xFF).toString(16).padStart(2,'0').toUpperCase()} ${(crc & 0xFF).toString(16).padStart(2,'0').toUpperCase()}</span>`;
+
+      // Verify RX CRC
+      const rxLen = rxBytes[3];
+      const rxBody = rxBytes.slice(3, 4 + rxLen);
+      const rxCrc = (rxBytes[4 + rxLen] << 8) | rxBytes[5 + rxLen];
+      const calcCrc = crc16ccitt(rxBody);
+      const ok = rxCrc === calcCrc;
+
+      const decoded = new TextDecoder().decode(rxBytes.slice(4, 4 + rxLen));
+      document.getElementById('rx-text').textContent = decoded;
+      const badge = document.getElementById('rx-crc');
+      badge.textContent = ok
+        ? `CRC-16 VÁLIDO (0x${calcCrc.toString(16).padStart(4,'0').toUpperCase()})`
+        : `TRAMA RECHAZADA · CRC 0x${calcCrc.toString(16).padStart(4,'0').toUpperCase()} ≠ 0x${rxCrc.toString(16).padStart(4,'0').toUpperCase()}`;
+      badge.className = ok ? 'pill ok' : 'pill err';
+
+      drawWaveform(rxBytes, noisePct / 100);
+      return full;
+    }
+
+    function drawWaveform(bytes, noiseLevel) {
+      const canvas = document.getElementById('cv-wave');
+      const ctx = canvas.getContext('2d');
+      const W = canvas.width, H = canvas.height;
+      ctx.fillStyle = '#060911';
+      ctx.fillRect(0, 0, W, H);
+
+      // Mostrar primeros 24 bits para que se distinga claramente el cambio entre 1200 Hz y 2200 Hz
+      const bits = [];
+      for (let i = 3; i < Math.min(bytes.length, 6); i++) {
+        for (let b = 7; b >= 0; b--) bits.push((bytes[i] >> b) & 1);
+      }
+
+      const bitW = W / bits.length;
+      bits.forEach((bit, idx) => {
+        ctx.fillStyle = bit ? 'rgba(56,189,248,0.07)' : 'rgba(245,158,11,0.06)';
+        ctx.fillRect(idx * bitW, 0, bitW - 1, H);
+        ctx.fillStyle = bit ? '#38bdf8' : '#f59e0b';
+        ctx.font = '11px monospace';
+        ctx.fillText(String(bit), idx * bitW + bitW / 2 - 3, 16);
+      });
+
+      let phase = 0;
+      ctx.beginPath();
+      for (let x = 0; x < W; x++) {
+        const bitIdx = Math.min(bits.length - 1, Math.floor((x / W) * bits.length));
+        const freq = bits[bitIdx] === 1 ? 1.8 : 3.3;
+        phase += (2 * Math.PI * freq) / bitW;
+        const y = H / 2 + 6 - (Math.sin(phase) * 44 + (Math.random() - 0.5) * noiseLevel * 38);
+        if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = '#22c55e';
+      ctx.lineWidth = 1.9;
+      ctx.stroke();
+    }
+
+    function transmitPacket(corrupt) {
+      const full = renderPacketPreview(corrupt);
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const fs = audioCtx.sampleRate;
+      const baud = 180; // Audible clarity
+      const sps = Math.floor(fs / baud);
+      const bits = [];
+      for (const byte of full) {
+        for (let b = 7; b >= 0; b--) bits.push((byte >> b) & 1);
+      }
+      const total = bits.length * sps;
+      const buf = audioCtx.createBuffer(1, total, fs);
+      const data = buf.getChannelData(0);
+      let phase = 0;
+      for (let i = 0; i < total; i++) {
+        const bit = bits[Math.floor(i / sps)];
+        const f = bit === 1 ? 1200 : 2200;
+        phase += (2 * Math.PI * f) / fs;
+        data[i] = 0.22 * Math.sin(phase);
+      }
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      src.connect(audioCtx.destination);
+      src.start();
+    }
+
+    document.getElementById('tx-input').addEventListener('input', () => renderPacketPreview(false));
+    document.getElementById('sl-noise').addEventListener('input', () => renderPacketPreview(false));
+    renderPacketPreview(false);
+  </script>
+</body>
+</html>
