@@ -27,6 +27,7 @@ Este repositorio recoge laboratorios técnicos reproducibles donde paso concepto
 
 | Producto | Versión actual | Demo Web en Vivo | Motor & Descripción |
 |----------|----------------|------------------|---------------------|
+| **[`NetConfigGuard`](apps/netconfigguard)** | `v0.1` | **[Abrir Web App](https://lucasmdg.github.io/rf-cyber-labs/apps/netconfigguard/)** | Auditor defensivo local de configuraciones de switches/routers (Cisco IOS) y generador automático de remediación — *MVP Parser de configuraciones Cisco IOS + 10 reglas de auditoría Capa 2/Management + Web App*. |
 | **[`SignalCraft`](apps/signalcraft)** | `v0.1` *(en evolución a `v0.4`)* | **[Abrir Web App](https://lucasmdg.github.io/rf-cyber-labs/apps/signalcraft/)** | Módem acústico/radio por paquetes **AFSK (1200/2200 Hz)** con entramado binario, **CRC-16-CCITT**, síntesis Web Audio en vivo y demodulador Goertzel en Python. |
 
 ---

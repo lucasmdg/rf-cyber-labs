@@ -7,9 +7,14 @@
     "Herramientas de ingeniería útiles con motor Python modular + Web App interactiva real en GitHub Pages + suite de tests"
   ],
   "cadence_per_day": 4,
-  "slots_europe_madrid": ["09:30", "13:30", "17:30", "20:30"],
-  "round_robin_index": 1,
-  "total_iterations_shipped": 1,
+  "slots_europe_madrid": [
+    "09:30",
+    "13:30",
+    "17:30",
+    "20:30"
+  ],
+  "round_robin_index": 2,
+  "total_iterations_shipped": 2,
   "products": [
     {
       "id": "signalcraft",
@@ -61,16 +66,12 @@
       "web_path": "docs/apps/netconfigguard/index.html",
       "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/netconfigguard/",
       "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/netconfigguard",
-      "current_version": "planned",
+      "current_version": "v0.1",
       "complexity_tier": 1,
-      "completed": [],
+      "completed": [
+        "v0.1: MVP Parser de configuraciones Cisco IOS + 10 reglas de auditoría Capa 2/Management + Web App"
+      ],
       "backlog_upgrades": [
-        {
-          "target_version": "v0.1",
-          "tier": 1,
-          "title": "MVP Parser de configuraciones Cisco IOS + 10 reglas de auditoría Capa 2/Management + Web App",
-          "spec": "Construir parser estructurado de bloques running-config en Python y JS (interfaces, líneas VTY, VLANs, servicios globales) que detecte Telnet abierto, falta de service password-encryption, ausencia de DHCP Snooping, Dynamic ARP Inspection, Port-Security y BPDU Guard, con puntuación 0-100 y presets de laboratorio."
-        },
         {
           "target_version": "v0.2",
           "tier": 2,
