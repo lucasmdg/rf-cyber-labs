@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>RF, SDR &amp; Defensive Security Product Releases — Lucas Méndez (@lucasmdg)</title>
+    <link>https://lucasmdg.github.io/rf-cyber-labs/</link>
+    <description>Lanzamientos e iteraciones continuas de productos de radiofrecuencia, redes y ciberseguridad defensiva.</description>
+    <language>es-ES</language>
+    <item>
+      <guid isPermaLink="false">release-blue-team-lab-02-baseline</guid>
+      <title>Blue Team Network &amp; 802.11 Lab: Entropía TCP, Deauth Wi-Fi y ARP Spoofing | @lucasmdg</title>
+      <link>https://github.com/lucasmdg/rf-cyber-labs/tree/main/proyectos/02_detector_anomalias_red_arp</link>
+      <comments>Laboratorio defensivo en Python con detección por entropía de Shannon, monitorización 802.11w y validación ARP + tests CI.</comments>
+      <category>baseline-skip</category>
+      <pubDate>Fri, 18 Dec 2026 14:34:15 GMT</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/lucasmdg/rf-cyber-labs/main/proyectos/02_detector_anomalias_red_arp/cover.jpg" length="185000" type="image/jpeg" />
+      <description><![CDATA[Laboratorio defensivo en Python ya publicado en LinkedIn (registro base del canal RSS).]]></description>
+    </item>
+  </channel>
+</rss>
