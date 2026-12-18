@@ -6,6 +6,34 @@
     <description>Lanzamientos e iteraciones continuas de productos de radiofrecuencia, redes y ciberseguridad defensiva.</description>
     <language>es-ES</language>
     <item>
+      <guid isPermaLink="false">release-packetlens-v0_1-20261218204403</guid>
+      <title>PacketLens v0.1 — MVP Lector binario .pcap puro (Python + JS ArrayBuffer) y detector de anomalías TCP/DNS | @lucasmdg</title>
+      <link>https://lucasmdg.github.io/rf-cyber-labs/apps/packetlens/</link>
+      <comments>Analizador forense local (Zero-Upload) de capturas .pcap, DNS Tunneling y beaconing C2</comments>
+      <category>release</category>
+      <pubDate>Fri, 18 Dec 2026 20:44:03 GMT</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/lucasmdg/rf-cyber-labs/main/apps/packetlens/cover_v0_1.png" length="165000" type="image/png" />
+      <description>Estudiando y haciendo prácticas de blue team, análisis forense de red &amp; detección me di cuenta de que muchas veces repetimos comprobaciones a mano sin tener una herramienta ligera para ver rápido qué está fallando.
+
+Por eso hoy he empezado a construir PacketLens (v0.1), una aplicación web y motor en Python pensada para poder probar escenarios reales desde el navegador sin subir datos a ningún servidor externo.
+
+En esta entrega he trabajado sobre todo en dejar bien atada esta parte:
+- Implementar lector binario del formato clásico libpcap (.pcap) sin subir archivos a ningún servidor, extrayendo cabeceras Ethernet/IPv4/TCP/UDP/DNS y detectando escaneos SYN y subdominios de alta entropía sospechosos de exfiltración DNS.
+- He añadido escenarios precargados en la interfaz web y nuevos tests unitarios en Python para asegurarme de que los cálculos y las detecciones no rompan nada de lo anterior.
+
+Lo que más me está gustando de llevar varios proyectos vivos e ir iterándolos versión a versión es que te obliga a pensar en cómo estructurar el código y no quedarte solo en el primer script que funciona.
+
+Se puede probar directamente en el navegador aquí:
+https://lucasmdg.github.io/rf-cyber-labs/apps/packetlens/
+
+Y el código junto con el historial de cambios y los tests está en GitHub:
+https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/packetlens
+
+Si alguien trabaja a diario con este tipo de herramientas y echa en falta alguna comprobación o ve algo mejorable, encantado de leer cualquier sugerencia.
+
+#Ciberseguridad #BlueTeam #Redes #Python</description>
+    </item>
+    <item>
       <guid isPermaLink="false">release-netconfigguard-v0_1-20261218192735</guid>
       <title>NetConfigGuard v0.1 — MVP Parser de configuraciones Cisco IOS + 10 reglas de auditoría Capa 2/Management + Web App | @lucasmdg</title>
       <link>https://lucasmdg.github.io/rf-cyber-labs/apps/netconfigguard/</link>
