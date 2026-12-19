@@ -6,6 +6,34 @@
     <description>Lanzamientos e iteraciones continuas de productos de radiofrecuencia, redes y ciberseguridad defensiva.</description>
     <language>es-ES</language>
     <item>
+      <guid isPermaLink="false">release-orbitlink-v0_1-20261219142854</guid>
+      <title>OrbitLink v0.1 — MVP Calculadora interactiva de radioenlace LoRa/UHF + visualizador de elipse de Fresnel | @lucasmdg</title>
+      <link>https://lucasmdg.github.io/rf-cyber-labs/apps/orbitlink/</link>
+      <comments>Planificador visual de enlaces LoRa/UHF, perfil de terreno con zonas de Fresnel y Doppler LEO</comments>
+      <category>release</category>
+      <pubDate>Sat, 19 Dec 2026 14:28:54 GMT</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/lucasmdg/rf-cyber-labs/main/apps/orbitlink/cover_v0_1.png" length="165000" type="image/png" />
+      <description>Estudiando y haciendo prácticas de ingeniería de radioenlaces, antenas &amp; comunicaciones satelitales me di cuenta de que muchas veces repetimos comprobaciones a mano sin tener una herramienta ligera para ver rápido qué está fallando.
+
+Por eso hoy he empezado a construir OrbitLink (v0.1), una aplicación web y motor en Python pensada para poder probar escenarios reales desde el navegador sin subir datos a ningún servidor externo.
+
+En esta entrega he trabajado sobre todo en dejar bien atada esta parte:
+- Calcular presupuesto completo de enlace (EIRP, pérdidas de espacio libre Friis, sensibilidad LoRa SF7-SF12, margen de desvanecimiento y bitrate útil) dibujando en Canvas el perfil entre dos estaciones y el despejamiento del 60% de la primera zona de Fresnel.
+- He añadido escenarios precargados en la interfaz web y nuevos tests unitarios en Python para asegurarme de que los cálculos y las detecciones no rompan nada de lo anterior.
+
+Lo que más me está gustando de llevar varios proyectos vivos e ir iterándolos versión a versión es que te obliga a pensar en cómo estructurar el código y no quedarte solo en el primer script que funciona.
+
+Se puede probar directamente en el navegador aquí:
+https://lucasmdg.github.io/rf-cyber-labs/apps/orbitlink/
+
+Y el código junto con el historial de cambios y los tests está en GitHub:
+https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/orbitlink
+
+Si alguien trabaja a diario con este tipo de herramientas y echa en falta alguna comprobación o ve algo mejorable, encantado de leer cualquier sugerencia.
+
+#Telecomunicaciones #Radiofrecuencia #LoRa #Python</description>
+    </item>
+    <item>
       <guid isPermaLink="false">release-packetlens-v0_1-20261218204403</guid>
       <title>PacketLens v0.1 — MVP Lector binario .pcap puro (Python + JS ArrayBuffer) y detector de anomalías TCP/DNS | @lucasmdg</title>
       <link>https://lucasmdg.github.io/rf-cyber-labs/apps/packetlens/</link>

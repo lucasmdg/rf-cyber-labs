@@ -13,8 +13,8 @@
     "17:30",
     "20:30"
   ],
-  "round_robin_index": 3,
-  "total_iterations_shipped": 3,
+  "round_robin_index": 4,
+  "total_iterations_shipped": 4,
   "products": [
     {
       "id": "signalcraft",
@@ -136,16 +136,12 @@
       "web_path": "docs/apps/orbitlink/index.html",
       "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/orbitlink/",
       "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/orbitlink",
-      "current_version": "planned",
+      "current_version": "v0.1",
       "complexity_tier": 1,
-      "completed": [],
+      "completed": [
+        "v0.1: MVP Calculadora interactiva de radioenlace LoRa/UHF + visualizador de elipse de Fresnel"
+      ],
       "backlog_upgrades": [
-        {
-          "target_version": "v0.1",
-          "tier": 1,
-          "title": "MVP Calculadora interactiva de radioenlace LoRa/UHF + visualizador de elipse de Fresnel",
-          "spec": "Calcular presupuesto completo de enlace (EIRP, pérdidas de espacio libre Friis, sensibilidad LoRa SF7-SF12, margen de desvanecimiento y bitrate útil) dibujando en Canvas el perfil entre dos estaciones y el despejamiento del 60% de la primera zona de Fresnel."
-        },
         {
           "target_version": "v0.2",
           "tier": 2,
