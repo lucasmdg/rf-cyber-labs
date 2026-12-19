@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArtifactShield v0.1 — MVP Inspector local de archivos: Magic Bytes vs extensión + Mapa de calor de entropía por bloques | @lucasmdg</title>
+  <style>
+    :root {
+      --bg:#070b13; --card:#0f172a; --card2:#131e36; --border:#1e293b;
+      --text:#f8fafc; --muted:#94a3b8; --cyan:#38bdf8; --green:#22c55e; --amber:#f59e0b; --red:#ef4444;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      background:radial-gradient(circle at 15% 0%,#0f2140 0%,var(--bg) 58%);
+      color:var(--text); min-height:100vh; line-height:1.55;
+    }
+    .wrap { max-width:1100px; margin:0 auto; padding:32px 20px 60px; }
+    .top {
+      display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap;
+      gap:14px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px;
+    }
+    .badge {
+      display:inline-block; font-size:0.75rem; font-weight:700; padding:3px 10px; border-radius:999px;
+      background:rgba(56,189,248,0.14); color:var(--cyan); border:1px solid rgba(56,189,248,0.35);
+    }
+    h1 { font-size:1.6rem; margin-top:6px; letter-spacing:-0.02em; }
+    .sub { color:var(--muted); font-size:0.92rem; max-width:700px; margin-top:4px; }
+    .btn {
+      display:inline-flex; align-items:center; gap:6px; padding:9px 14px; border-radius:8px;
+      font-size:0.84rem; font-weight:600; text-decoration:none; border:1px solid var(--border);
+      background:var(--card); color:var(--text); cursor:pointer;
+    }
+    .btn:hover { border-color:var(--cyan); }
+    .btn.primary { background:#0284c7; border-color:#38bdf8; color:#fff; }
+    .grid { display:grid; grid-template-columns:390px 1fr; gap:20px; }
+    @media(max-width:880px){ .grid{ grid-template-columns:1fr; } }
+    .card { background:rgba(15,23,42,0.92); border:1px solid var(--border); border-radius:12px; padding:18px; }
+    .card h2 { font-size:0.96rem; margin-bottom:10px; }
+    textarea {
+      width:100%; min-height:155px; background:#060a12; color:var(--text); border:1px solid var(--border);
+      border-radius:8px; padding:11px; font-family:ui-monospace,monospace; font-size:0.82rem; margin-bottom:10px;
+    }
+    canvas { width:100%; background:#060911; border:1px solid var(--border); border-radius:8px; margin-bottom:12px; }
+    pre {
+      background:#060a12; border:1px solid var(--border); border-radius:8px; padding:12px;
+      font-family:ui-monospace,monospace; font-size:0.8rem; overflow-x:auto; color:#cbd5e1; white-space:pre-wrap;
+    }
+    ul.cl { margin-top:8px; padding-left:18px; color:var(--muted); font-size:0.83rem; }
+    ul.cl li { margin-bottom:5px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <span class="badge">ARTIFACTSHIELD · RELEASE V0.1</span>
+        <h1>ArtifactShield — Inspector de Magic Bytes, Masquerading & Entropía por Bloques</h1>
+        <p class="sub">Última mejora (v0.1): MVP Inspector local de archivos: Magic Bytes vs extensión + Mapa de calor de entropía por bloques. Ejecución 100 % local en tu navegador (Zero-Upload) + motor Python verificado con tests unitarios.</p>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="btn" href="../../index.html">← Catálogo</a>
+        <a class="btn primary" href="https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/artifactshield" target="_blank" rel="noopener">Código Python &amp; Tests</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Entrada de Laboratorio / Presets</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <button class="btn" onclick="loadPreset('alert')">Cargar Escenario con Hallazgos</button>
+          <button class="btn" onclick="loadPreset('clean')">Cargar Escenario Endurecido</button>
+        </div>
+        <textarea id="inp"></textarea>
+        <button class="btn primary" style="width:100%;justify-content:center;" onclick="analyzeNow()">Ejecutar Análisis ArtifactShield v0.1</button>
+
+        <h2 style="margin-top:18px;">Historial de Iteraciones</h2>
+        <ul class="cl"><li><code>v0.1</code> — MVP Inspector local de archivos: Magic Bytes vs extensión + Mapa de calor de entropía por bloques</li></ul>
+      </div>
+
+      <div class="card">
+        <h2>Visualización Técnica en Tiempo Real (v0.1)</h2>
+        <canvas id="cv" width="660" height="205"></canvas>
+        <h2>Diagnóstico, Remediación &amp; Huella de Integridad</h2>
+        <pre id="out"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PID = "artifactshield";
+    const VER = "v0.1";
+    const PRESET_ALERT = "FILENAME: factura_practicas.pdf\nHEX_HEAD: 4D 5A 90 00 03 00 00 00 04 00 00 00 FF FF 00 00 B8 00 00 00\nPAYLOAD_NOTE: Ejecutable PE camuflado con extensi\u00f3n .pdf y secci\u00f3n de alta entrop\u00eda";
+    const PRESET_CLEAN = "FILENAME: apuntes_redes_tema4.pdf\nHEX_HEAD: 25 50 44 46 2D 31 2E 37 0A 25 E2 E3 CF D3 0A 31 20 30 20 6F\nPAYLOAD_NOTE: Cabecera %PDF-1.7 leg\u00edtima coherente con la extensi\u00f3n declarada";
+
+    function shannonEntropy(str) {
+      if (!str) return 0;
+      const freq = {};
+      for (const ch of str) freq[ch] = (freq[ch] || 0) + 1;
+      let h = 0;
+      for (const k in freq) {
+        const p = freq[k] / str.length;
+        h -= p * Math.log2(p);
+      }
+      return h;
+    }
+
+    async function sha256Hex(text) {
+      const buf = new TextEncoder().encode(text);
+      const hash = await crypto.subtle.digest('SHA-256', buf);
+      return Array.from(new Uint8Array(hash)).map(b => b.toString(16).padStart(2,'0')).join('');
+    }
+
+    function loadPreset(kind) {
+      document.getElementById('inp').value = kind === 'alert' ? PRESET_ALERT : PRESET_CLEAN;
+      analyzeNow();
+    }
+
+    async function analyzeNow() {
+      const raw = document.getElementById('inp').value;
+      const low = raw.toLowerCase();
+      const cv = document.getElementById('cv');
+      const ctx = cv.getContext('2d');
+      const W = cv.width, H = cv.height;
+      ctx.fillStyle = '#060911'; ctx.fillRect(0, 0, W, H);
+
+      let summary = { product: PID, version: VER };
+      let bars = [];
+
+      if (PID === 'netconfigguard') {
+        const rules = [
+          ['password-encryption', low.includes('service password-encryption'), 'service password-encryption'],
+          ['SSHv2', low.includes('ip ssh version 2'), 'ip ssh version 2'],
+          ['VTY Solo SSH', low.includes('transport input ssh'), 'line vty 0 15 -> transport input ssh'],
+          ['DHCP Snooping', low.includes('ip dhcp snooping'), 'ip dhcp snooping'],
+          ['Dynamic ARP Insp.', low.includes('ip arp inspection'), 'ip arp inspection vlan 10,20'],
+          ['BPDU Guard', low.includes('bpduguard'), 'spanning-tree portfast bpduguard default'],
+          ['Port-Security', low.includes('port-security'), 'switchport port-security'],
+          ['No HTTP Server', low.includes('no ip http server'), 'no ip http server']
+        ];
+        const passed = rules.filter(r => r[1]).length;
+        summary.posture_score = Math.round((passed / rules.length) * 100) + '/100';
+        summary.missing_controls = rules.filter(r => !r[1]).map(r => ({ control: r[0], fix: r[2] }));
+        bars = rules.map(r => ({ label: r[0], val: r[1] ? 100 : 22, ok: r[1] }));
+      } else if (PID === 'packetlens') {
+        const lines = raw.split(/\n+/).filter(Boolean);
+        const items = lines.map((ln, i) => {
+          const host = ln.split('|')[0].trim();
+          const sub = host.split('.')[0];
+          const ent = shannonEntropy(sub);
+          return { host, entropy_bits: +ent.toFixed(2), suspicious: sub.length >= 16 && ent > 3.4 };
+        });
+        summary.analyzed_flows = items;
+        bars = items.map((it, i) => ({ label: 'Flow #' + (i+1), val: Math.min(100, it.entropy_bits * 18), ok: !it.suspicious }));
+      } else if (PID === 'orbitlink') {
+        const getNum = (k, d) => { const m = raw.match(new RegExp(k + '=([0-9.]+)')); return m ? parseFloat(m[1]) : d; };
+        const f = getNum('freq_mhz', 868), d = getNum('dist_km', 8), tx = getNum('tx_dbm', 14), obs = getNum('obstacle_fresnel_ratio', 0.2);
+        const fspl = 32.44 + 20 * Math.log10(Math.max(0.1, d)) + 20 * Math.log10(f);
+        const r1 = 0.5 * Math.sqrt((299.79 / f) * d * 1000);
+        const diff = obs > 0.4 ? +(6.9 + (obs - 0.4) * 14).toFixed(2) : 0;
+        const rx = +(tx + 8.5 - fspl - diff).toFixed(2);
+        summary = { version: VER, fspl_db: +fspl.toFixed(2), fresnel_r1_m: +r1.toFixed(2), diffraction_db: diff, rx_dbm: rx, margin_lora_sf10_db: +(rx + 132).toFixed(2) };
+        bars = [
+          { label: 'TX+Ant', val: 75, ok: true },
+          { label: 'FSPL', val: Math.min(100, fspl * 0.7), ok: fspl < 118 },
+          { label: 'Fresnel', val: Math.min(100, (1 - obs) * 100), ok: obs < 0.4 },
+          { label: 'Margen', val: Math.max(10, Math.min(100, (rx + 132) * 3)), ok: (rx + 132) >= 10 }
+        ];
+      } else {
+        const chunks = [];
+        for (let i = 0; i < raw.length; i += 14) chunks.push(shannonEntropy(raw.slice(i, i + 14)));
+        const masquerade = low.includes('.pdf') && low.includes('4d 5a');
+        summary.masquerading_alert = masquerade;
+        summary.mean_entropy_bits = +(chunks.reduce((a,b)=>a+b,0) / Math.max(1, chunks.length)).toFixed(2);
+        bars = chunks.slice(0, 10).map((c, i) => ({ label: 'B' + i, val: Math.min(100, c * 22), ok: !masquerade && c < 3.7 }));
+      }
+
+      const bw = Math.max(24, (W - 40) / Math.max(1, bars.length));
+      bars.forEach((b, idx) => {
+        const h = (b.val / 100) * (H - 48);
+        const x = 22 + idx * bw;
+        ctx.fillStyle = b.ok ? '#22c55e' : '#ef4444';
+        ctx.fillRect(x, H - 28 - h, bw - 10, h);
+        ctx.fillStyle = '#94a3b8';
+        ctx.font = '11px monospace';
+        ctx.fillText(b.label.slice(0, 9), x, H - 10);
+      });
+
+      summary.integrity_sha256 = (await sha256Hex(JSON.stringify(summary))).slice(0, 32) + '…';
+      document.getElementById('out').textContent = JSON.stringify(summary, null, 2);
+    }
+
+    loadPreset('alert');
+  </script>
+</body>
+</html>

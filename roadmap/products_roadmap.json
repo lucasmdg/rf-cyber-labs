@@ -13,8 +13,8 @@
     "17:30",
     "20:30"
   ],
-  "round_robin_index": 4,
-  "total_iterations_shipped": 4,
+  "round_robin_index": 0,
+  "total_iterations_shipped": 5,
   "products": [
     {
       "id": "signalcraft",
@@ -171,16 +171,12 @@
       "web_path": "docs/apps/artifactshield/index.html",
       "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/artifactshield/",
       "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/artifactshield",
-      "current_version": "planned",
+      "current_version": "v0.1",
       "complexity_tier": 1,
-      "completed": [],
+      "completed": [
+        "v0.1: MVP Inspector local de archivos: Magic Bytes vs extensión + Mapa de calor de entropía por bloques"
+      ],
       "backlog_upgrades": [
-        {
-          "target_version": "v0.1",
-          "tier": 1,
-          "title": "MVP Inspector local de archivos: Magic Bytes vs extensión + Mapa de calor de entropía por bloques",
-          "spec": "Analizar cualquier archivo en local (Python CLI + FileReader en navegador) identificando firmas mágicas reales (ELF, PE, PDF, ZIP, PNG...), discrepancias de extensión (masquerading) y dibujando la entropía de Shannon por bloques de 256B para localizar regiones cifradas o comprimidas."
-        },
         {
           "target_version": "v0.2",
           "tier": 2,

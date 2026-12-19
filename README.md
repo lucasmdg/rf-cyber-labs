@@ -27,6 +27,7 @@ Este repositorio recoge laboratorios técnicos reproducibles donde paso concepto
 
 | Producto | Versión actual | Demo Web en Vivo | Motor & Descripción |
 |----------|----------------|------------------|---------------------|
+| **[`ArtifactShield`](apps/artifactshield)** | `v0.1` | **[Abrir Web App](https://lucasmdg.github.io/rf-cyber-labs/apps/artifactshield/)** | Inspector local de binarios, mapa de calor de entropía, Magic Bytes y auditoría criptográfica — *MVP Inspector local de archivos: Magic Bytes vs extensión + Mapa de calor de entropía por bloques*. |
 | **[`OrbitLink`](apps/orbitlink)** | `v0.1` | **[Abrir Web App](https://lucasmdg.github.io/rf-cyber-labs/apps/orbitlink/)** | Planificador visual de enlaces LoRa/UHF, perfil de terreno con zonas de Fresnel y Doppler LEO — *MVP Calculadora interactiva de radioenlace LoRa/UHF + visualizador de elipse de Fresnel*. |
 | **[`PacketLens`](apps/packetlens)** | `v0.1` | **[Abrir Web App](https://lucasmdg.github.io/rf-cyber-labs/apps/packetlens/)** | Analizador forense local (Zero-Upload) de capturas .pcap, DNS Tunneling y beaconing C2 — *MVP Lector binario .pcap puro (Python + JS ArrayBuffer) y detector de anomalías TCP/DNS*. |
 | **[`NetConfigGuard`](apps/netconfigguard)** | `v0.1` | **[Abrir Web App](https://lucasmdg.github.io/rf-cyber-labs/apps/netconfigguard/)** | Auditor defensivo local de configuraciones de switches/routers (Cisco IOS) y generador automático de remediación — *MVP Parser de configuraciones Cisco IOS + 10 reglas de auditoría Capa 2/Management + Web App*. |
