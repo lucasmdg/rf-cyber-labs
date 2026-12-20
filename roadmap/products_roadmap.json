@@ -13,8 +13,8 @@
     "17:30",
     "20:30"
   ],
-  "round_robin_index": 1,
-  "total_iterations_shipped": 6,
+  "round_robin_index": 2,
+  "total_iterations_shipped": 7,
   "products": [
     {
       "id": "signalcraft",
@@ -61,18 +61,13 @@
       "web_path": "docs/apps/netconfigguard/index.html",
       "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/netconfigguard/",
       "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/netconfigguard",
-      "current_version": "v0.1",
-      "complexity_tier": 1,
+      "current_version": "v0.2",
+      "complexity_tier": 2,
       "completed": [
-        "v0.1: MVP Parser de configuraciones Cisco IOS + 10 reglas de auditoría Capa 2/Management + Web App"
+        "v0.1: MVP Parser de configuraciones Cisco IOS + 10 reglas de auditoría Capa 2/Management + Web App",
+        "v0.2: Generador automático de script de Hardening + Diff interactivo Antes/Después"
       ],
       "backlog_upgrades": [
-        {
-          "target_version": "v0.2",
-          "tier": 2,
-          "title": "Generador automático de script de Hardening + Diff interactivo Antes/Después",
-          "spec": "Generar automáticamente los comandos exactos de remediación IOS para cada hallazgo con vista diff lado a lado en la Web App, explicación del riesgo (MITM, STP Root Hijack, CAM Flood) y exportación del plan de cambio."
-        },
         {
           "target_version": "v0.3",
           "tier": 2,

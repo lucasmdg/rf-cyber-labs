@@ -1,7 +1,7 @@
 """
-NetConfigGuard v0.1 — Auditor defensivo local de configuraciones de switches/routers (Cisco IOS) y generador automático de remediación
-Entrega iterativa: MVP Parser de configuraciones Cisco IOS + 10 reglas de auditoría Capa 2/Management + Web App
-Especificación: Construir parser estructurado de bloques running-config en Python y JS (interfaces, líneas VTY, VLANs, servicios globales) que detecte Telnet abierto, falta de service password-encryption, ausencia de DHCP Snooping, Dynamic ARP Inspection, Port-Security y BPDU Guard, con puntuación 0-100 y presets de laboratorio.
+NetConfigGuard v0.2 — Auditor defensivo local de configuraciones de switches/routers (Cisco IOS) y generador automático de remediación
+Entrega iterativa: Generador automático de script de Hardening + Diff interactivo Antes/Después
+Especificación: Generar automáticamente los comandos exactos de remediación IOS para cada hallazgo con vista diff lado a lado en la Web App, explicación del riesgo (MITM, STP Root Hijack, CAM Flood) y exportación del plan de cambio.
 Autor: Lucas Méndez Díez (@lucasmdg)
 """
 
@@ -12,9 +12,9 @@ import hashlib
 import json
 import math
 
-VERSION = "v0.1"
+VERSION = "v0.2"
 PRODUCT_ID = "netconfigguard"
-RELEASE_TITLE = 'MVP Parser de configuraciones Cisco IOS + 10 reglas de auditoría Capa 2/Management + Web App'
+RELEASE_TITLE = 'Generador automático de script de Hardening + Diff interactivo Antes/Después'
 
 
 def shannon_entropy_bytes(data: bytes) -> float:

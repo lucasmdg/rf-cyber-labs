@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NetConfigGuard v0.1 — MVP Parser de configuraciones Cisco IOS + 10 reglas de auditoría Capa 2/Management + Web App | @lucasmdg</title>
+  <title>NetConfigGuard v0.2 — Generador automático de script de Hardening + Diff interactivo Antes/Después | @lucasmdg</title>
   <style>
     :root {
       --bg:#070b13; --card:#0f172a; --card2:#131e36; --border:#1e293b;
@@ -54,9 +54,9 @@
   <div class="wrap">
     <div class="top">
       <div>
-        <span class="badge">NETCONFIGGUARD · RELEASE V0.1</span>
+        <span class="badge">NETCONFIGGUARD · RELEASE V0.2</span>
         <h1>NetConfigGuard — Auditoría Cisco IOS & Generador de Hardening</h1>
-        <p class="sub">Última mejora (v0.1): MVP Parser de configuraciones Cisco IOS + 10 reglas de auditoría Capa 2/Management + Web App. Ejecución 100 % local en tu navegador (Zero-Upload) + motor Python verificado con tests unitarios.</p>
+        <p class="sub">Última mejora (v0.2): Generador automático de script de Hardening + Diff interactivo Antes/Después. Ejecución 100 % local en tu navegador (Zero-Upload) + motor Python verificado con tests unitarios.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a class="btn" href="../../index.html">← Catálogo</a>
@@ -72,14 +72,14 @@
           <button class="btn" onclick="loadPreset('clean')">Cargar Escenario Endurecido</button>
         </div>
         <textarea id="inp"></textarea>
-        <button class="btn primary" style="width:100%;justify-content:center;" onclick="analyzeNow()">Ejecutar Análisis NetConfigGuard v0.1</button>
+        <button class="btn primary" style="width:100%;justify-content:center;" onclick="analyzeNow()">Ejecutar Análisis NetConfigGuard v0.2</button>
 
         <h2 style="margin-top:18px;">Historial de Iteraciones</h2>
-        <ul class="cl"><li><code>v0.1</code> — MVP Parser de configuraciones Cisco IOS + 10 reglas de auditoría Capa 2/Management + Web App</li></ul>
+        <ul class="cl"><li><code>v0.1</code> — MVP Parser de configuraciones Cisco IOS + 10 reglas de auditoría Capa 2/Management + Web App</li><li><code>v0.2</code> — Generador automático de script de Hardening + Diff interactivo Antes/Después</li></ul>
       </div>
 
       <div class="card">
-        <h2>Visualización Técnica en Tiempo Real (v0.1)</h2>
+        <h2>Visualización Técnica en Tiempo Real (v0.2)</h2>
         <canvas id="cv" width="660" height="205"></canvas>
         <h2>Diagnóstico, Remediación &amp; Huella de Integridad</h2>
         <pre id="out"></pre>
@@ -89,7 +89,7 @@
 
   <script>
     const PID = "netconfigguard";
-    const VER = "v0.1";
+    const VER = "v0.2";
     const PRESET_ALERT = "hostname SW-ACCESO-FP\n!\ninterface FastEthernet0/1\n switchport mode access\n switchport access vlan 10\n!\nline vty 0 4\n password cisco\n login\n transport input telnet\n!\nip http server";
     const PRESET_CLEAN = "hostname SW-CORE-HARDENED\nservice password-encryption\nip ssh version 2\nip dhcp snooping\nip arp inspection vlan 10,20\nspanning-tree portfast bpduguard default\nno ip http server\n!\ninterface GigabitEthernet0/1\n switchport port-security\n!\nline vty 0 15\n transport input ssh";
 

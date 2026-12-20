@@ -6,6 +6,34 @@
     <description>Lanzamientos e iteraciones continuas de productos de radiofrecuencia, redes y ciberseguridad defensiva.</description>
     <language>es-ES</language>
     <item>
+      <guid isPermaLink="false">release-netconfigguard-v0_2-20261220201509</guid>
+      <title>NetConfigGuard v0.2 — Generador automático de script de Hardening + Diff interactivo Antes/Después | @lucasmdg</title>
+      <link>https://lucasmdg.github.io/rf-cyber-labs/apps/netconfigguard/</link>
+      <comments>Auditor defensivo local de configuraciones de switches/routers (Cisco IOS) y generador automático de remediación</comments>
+      <category>release</category>
+      <pubDate>Sun, 20 Dec 2026 20:15:09 GMT</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/lucasmdg/rf-cyber-labs/main/apps/netconfigguard/cover_v0_2.png" length="165000" type="image/png" />
+      <description>Sigo dándole vueltas y mejorando poco a poco NetConfigGuard, que hoy sube a la versión v0.2.
+
+En la versión anterior cumplía con lo básico, pero quería meterme con una parte bastante más interesante y útil en la práctica: generador automático de script de hardening + diff interactivo antes/después.
+
+En esta entrega he trabajado sobre todo en dejar bien atada esta parte:
+- Generar automáticamente los comandos exactos de remediación IOS para cada hallazgo con vista diff lado a lado en la Web App, explicación del riesgo (MITM, STP Root Hijack, CAM Flood) y exportación del plan de cambio.
+- He añadido escenarios precargados en la interfaz web y nuevos tests unitarios en Python para asegurarme de que los cálculos y las detecciones no rompan nada de lo anterior.
+
+Lo que más me está gustando de llevar varios proyectos vivos e ir iterándolos versión a versión es que te obliga a pensar en cómo estructurar el código y no quedarte solo en el primer script que funciona.
+
+Se puede probar directamente en el navegador aquí:
+https://lucasmdg.github.io/rf-cyber-labs/apps/netconfigguard/
+
+Y el código junto con el historial de cambios y los tests está en GitHub:
+https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/netconfigguard
+
+Si alguien trabaja a diario con este tipo de herramientas y echa en falta alguna comprobación o ve algo mejorable, encantado de leer cualquier sugerencia.
+
+#Redes #Ciberseguridad #Cisco #Python</description>
+    </item>
+    <item>
       <guid isPermaLink="false">release-signalcraft-v0_2-20261220144421</guid>
       <title>SignalCraft v0.2 — Receptor acústico en vivo por micrófono (WebRTC) + espectrograma FFT | @lucasmdg</title>
       <link>https://lucasmdg.github.io/rf-cyber-labs/apps/signalcraft/</link>
