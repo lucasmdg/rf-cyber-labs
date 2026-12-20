@@ -13,8 +13,8 @@
     "17:30",
     "20:30"
   ],
-  "round_robin_index": 0,
-  "total_iterations_shipped": 5,
+  "round_robin_index": 1,
+  "total_iterations_shipped": 6,
   "products": [
     {
       "id": "signalcraft",
@@ -25,18 +25,13 @@
       "web_path": "docs/apps/signalcraft/index.html",
       "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/signalcraft/",
       "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/signalcraft",
-      "current_version": "v0.1",
-      "complexity_tier": 1,
+      "current_version": "v0.2",
+      "complexity_tier": 2,
       "completed": [
-        "v0.1: Entramado binario (0xAA 0xAA 0x7E), CRC-16-CCITT, modulador CPFSK 1200/2200 Hz en Web Audio y demodulador Goertzel en Python con exportación WAV."
+        "v0.1: Entramado binario (0xAA 0xAA 0x7E), CRC-16-CCITT, modulador CPFSK 1200/2200 Hz en Web Audio y demodulador Goertzel en Python con exportación WAV.",
+        "v0.2: Receptor acústico en vivo por micrófono (WebRTC) + espectrograma FFT"
       ],
       "backlog_upgrades": [
-        {
-          "target_version": "v0.2",
-          "tier": 2,
-          "title": "Receptor acústico en vivo por micrófono (WebRTC) + espectrograma FFT",
-          "spec": "Añadir captura de micrófono en tiempo real en la Web App con FFT/espectrograma Canvas, detector Goertzel deslizante en JS para decodificar tramas emitidas desde otro dispositivo por aire, y sincronización de bit en Python ante desfase de muestreo."
-        },
         {
           "target_version": "v0.3",
           "tier": 2,

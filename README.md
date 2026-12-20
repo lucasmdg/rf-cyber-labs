@@ -31,7 +31,7 @@ Este repositorio recoge laboratorios técnicos reproducibles donde paso concepto
 | **[`OrbitLink`](apps/orbitlink)** | `v0.1` | **[Abrir Web App](https://lucasmdg.github.io/rf-cyber-labs/apps/orbitlink/)** | Planificador visual de enlaces LoRa/UHF, perfil de terreno con zonas de Fresnel y Doppler LEO — *MVP Calculadora interactiva de radioenlace LoRa/UHF + visualizador de elipse de Fresnel*. |
 | **[`PacketLens`](apps/packetlens)** | `v0.1` | **[Abrir Web App](https://lucasmdg.github.io/rf-cyber-labs/apps/packetlens/)** | Analizador forense local (Zero-Upload) de capturas .pcap, DNS Tunneling y beaconing C2 — *MVP Lector binario .pcap puro (Python + JS ArrayBuffer) y detector de anomalías TCP/DNS*. |
 | **[`NetConfigGuard`](apps/netconfigguard)** | `v0.1` | **[Abrir Web App](https://lucasmdg.github.io/rf-cyber-labs/apps/netconfigguard/)** | Auditor defensivo local de configuraciones de switches/routers (Cisco IOS) y generador automático de remediación — *MVP Parser de configuraciones Cisco IOS + 10 reglas de auditoría Capa 2/Management + Web App*. |
-| **[`SignalCraft`](apps/signalcraft)** | `v0.1` *(en evolución a `v0.4`)* | **[Abrir Web App](https://lucasmdg.github.io/rf-cyber-labs/apps/signalcraft/)** | Módem acústico/radio por paquetes **AFSK (1200/2200 Hz)** con entramado binario, **CRC-16-CCITT**, síntesis Web Audio en vivo y demodulador Goertzel en Python. |
+| **[`SignalCraft`](apps/signalcraft)** | `v0.2` | **[Abrir Web App](https://lucasmdg.github.io/rf-cyber-labs/apps/signalcraft/)** | Estudio interactivo de módem por paquetes Audio/RF, telemetría digital y procesado de señal — *Receptor acústico en vivo por micrófono (WebRTC) + espectrograma FFT*. |
 
 ---
 
