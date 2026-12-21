@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PacketLens v0.1 — MVP Lector binario .pcap puro (Python + JS ArrayBuffer) y detector de anomalías TCP/DNS | @lucasmdg</title>
+  <title>PacketLens v0.2 — Detector estadístico de Beaconing C2 por jitter temporal y análisis FFT de intervalos | @lucasmdg</title>
   <style>
     :root {
       --bg:#070b13; --card:#0f172a; --card2:#131e36; --border:#1e293b;
@@ -54,9 +54,9 @@
   <div class="wrap">
     <div class="top">
       <div>
-        <span class="badge">PACKETLENS · RELEASE V0.1</span>
+        <span class="badge">PACKETLENS · RELEASE V0.2</span>
         <h1>PacketLens — Inspector Forense DNS Tunneling & C2 Beaconing (Zero-Upload)</h1>
-        <p class="sub">Última mejora (v0.1): MVP Lector binario .pcap puro (Python + JS ArrayBuffer) y detector de anomalías TCP/DNS. Ejecución 100 % local en tu navegador (Zero-Upload) + motor Python verificado con tests unitarios.</p>
+        <p class="sub">Última mejora (v0.2): Detector estadístico de Beaconing C2 por jitter temporal y análisis FFT de intervalos. Ejecución 100 % local en tu navegador (Zero-Upload) + motor Python verificado con tests unitarios.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a class="btn" href="../../index.html">← Catálogo</a>
@@ -72,14 +72,14 @@
           <button class="btn" onclick="loadPreset('clean')">Cargar Escenario Endurecido</button>
         </div>
         <textarea id="inp"></textarea>
-        <button class="btn primary" style="width:100%;justify-content:center;" onclick="analyzeNow()">Ejecutar Análisis PacketLens v0.1</button>
+        <button class="btn primary" style="width:100%;justify-content:center;" onclick="analyzeNow()">Ejecutar Análisis PacketLens v0.2</button>
 
         <h2 style="margin-top:18px;">Historial de Iteraciones</h2>
-        <ul class="cl"><li><code>v0.1</code> — MVP Lector binario .pcap puro (Python + JS ArrayBuffer) y detector de anomalías TCP/DNS</li></ul>
+        <ul class="cl"><li><code>v0.1</code> — MVP Lector binario .pcap puro (Python + JS ArrayBuffer) y detector de anomalías TCP/DNS</li><li><code>v0.2</code> — Detector estadístico de Beaconing C2 por jitter temporal y análisis FFT de intervalos</li></ul>
       </div>
 
       <div class="card">
-        <h2>Visualización Técnica en Tiempo Real (v0.1)</h2>
+        <h2>Visualización Técnica en Tiempo Real (v0.2)</h2>
         <canvas id="cv" width="660" height="205"></canvas>
         <h2>Diagnóstico, Remediación &amp; Huella de Integridad</h2>
         <pre id="out"></pre>
@@ -89,7 +89,7 @@
 
   <script>
     const PID = "packetlens";
-    const VER = "v0.1";
+    const VER = "v0.2";
     const PRESET_ALERT = "9f8a7c6b5d4e3f2a1b0c9d8e7f.tunnel-gw.net | delta=30.1s\n4e2d8a9c1f7b3e6a0d5c8f2b1a.tunnel-gw.net | delta=29.9s\n7b1c9e4a2f8d3c6b0a5e9f1d4c.tunnel-gw.net | delta=30.0s\ndocs.python.org | delta=142.0s";
     const PRESET_CLEAN = "github.com | delta=12.0s\npypi.org | delta=85.0s\ncloudflare.com | delta=240.0s\ndebian.org | delta=41.0s";
 

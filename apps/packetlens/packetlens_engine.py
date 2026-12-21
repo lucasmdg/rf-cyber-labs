@@ -1,7 +1,7 @@
 """
-PacketLens v0.1 — Analizador forense local (Zero-Upload) de capturas .pcap, DNS Tunneling y beaconing C2
-Entrega iterativa: MVP Lector binario .pcap puro (Python + JS ArrayBuffer) y detector de anomalías TCP/DNS
-Especificación: Implementar lector binario del formato clásico libpcap (.pcap) sin subir archivos a ningún servidor, extrayendo cabeceras Ethernet/IPv4/TCP/UDP/DNS y detectando escaneos SYN y subdominios de alta entropía sospechosos de exfiltración DNS.
+PacketLens v0.2 — Analizador forense local (Zero-Upload) de capturas .pcap, DNS Tunneling y beaconing C2
+Entrega iterativa: Detector estadístico de Beaconing C2 por jitter temporal y análisis FFT de intervalos
+Especificación: Analizar series temporales entre conexiones salientes para cazar callbacks periódicos con jitter (beaconing) usando coeficiente de variación y periodicidad espectral, con gráfica interactiva de flujos.
 Autor: Lucas Méndez Díez (@lucasmdg)
 """
 
@@ -12,9 +12,9 @@ import hashlib
 import json
 import math
 
-VERSION = "v0.1"
+VERSION = "v0.2"
 PRODUCT_ID = "packetlens"
-RELEASE_TITLE = 'MVP Lector binario .pcap puro (Python + JS ArrayBuffer) y detector de anomalías TCP/DNS'
+RELEASE_TITLE = 'Detector estadístico de Beaconing C2 por jitter temporal y análisis FFT de intervalos'
 
 
 def shannon_entropy_bytes(data: bytes) -> float:

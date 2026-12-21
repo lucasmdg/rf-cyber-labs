@@ -1,11 +1,11 @@
-# PacketLens (`v0.1`)
+# PacketLens (`v0.2`)
 
-<p align="center"><img src="cover.png" width="820" alt="PacketLens v0.1"></p>
+<p align="center"><img src="cover.png" width="820" alt="PacketLens v0.2"></p>
 
 **Web App en vivo:** [https://lucasmdg.github.io/rf-cyber-labs/apps/packetlens/](https://lucasmdg.github.io/rf-cyber-labs/apps/packetlens/)
 
-## Qué aporta la versión `v0.1`
-**MVP Lector binario .pcap puro (Python + JS ArrayBuffer) y detector de anomalías TCP/DNS** — Implementar lector binario del formato clásico libpcap (.pcap) sin subir archivos a ningún servidor, extrayendo cabeceras Ethernet/IPv4/TCP/UDP/DNS y detectando escaneos SYN y subdominios de alta entropía sospechosos de exfiltración DNS.
+## Qué aporta la versión `v0.2`
+**Detector estadístico de Beaconing C2 por jitter temporal y análisis FFT de intervalos** — Analizar series temporales entre conexiones salientes para cazar callbacks periódicos con jitter (beaconing) usando coeficiente de variación y periodicidad espectral, con gráfica interactiva de flujos.
 
 ## Ejecución rápida
 ```bash
