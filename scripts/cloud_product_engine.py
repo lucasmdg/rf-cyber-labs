@@ -195,7 +195,7 @@ def simulate_fmcw_sonar(target_distances_m: list[float], sound_speed: float = 34
 def simulate_lora_mesh(num_nodes: int = 7, failed_nodes: int = 1, hop_limit: int = 3) -> dict:
     active = max(2, num_nodes - failed_nodes)
     toa_ms = 370.7
-    duty_pct = round((toa_ms / 36000.0) * 100.0, 3)
+    duty_pct = round((toa_ms / 60000.0) * 100.0, 3)
     delivery_ratio = round(min(0.99, 0.58 + 0.08 * active - 0.04 * failed_nodes), 3)
     return {{"version": VERSION, "active_nodes": active, "hop_limit": hop_limit, "time_on_air_ms": toa_ms, "eu868_duty_ok": duty_pct <= 1.0, "delivery_ratio": delivery_ratio}}
 
