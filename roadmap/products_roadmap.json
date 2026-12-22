@@ -7,9 +7,14 @@
     "Herramientas de ingeniería útiles con motor Python modular + Web App interactiva real en GitHub Pages + suite de tests"
   ],
   "cadence_per_day": 4,
-  "slots_europe_madrid": ["09:30", "13:30", "17:30", "20:30"],
-  "round_robin_index": 5,
-  "total_iterations_shipped": 9,
+  "slots_europe_madrid": [
+    "09:30",
+    "13:30",
+    "17:30",
+    "20:30"
+  ],
+  "round_robin_index": 6,
+  "total_iterations_shipped": 10,
   "products": [
     {
       "id": "signalcraft",
@@ -181,16 +186,12 @@
       "web_path": "docs/apps/echoradar/index.html",
       "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/echoradar/",
       "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/echoradar",
-      "current_version": "planned",
+      "current_version": "v0.1",
       "complexity_tier": 1,
-      "completed": [],
+      "completed": [
+        "v0.1: MVP Generador de chirps lineales FMCW (16–20 kHz) + Compresión de pulso + Pantalla Radar PPI"
+      ],
       "backlog_upgrades": [
-        {
-          "target_version": "v0.1",
-          "tier": 1,
-          "title": "MVP Generador de chirps lineales FMCW (16–20 kHz) + Compresión de pulso + Pantalla Radar PPI",
-          "spec": "1) Síntesis de barridos en frecuencia (chirps FMCW) con ventana Hann en Python y Web Audio; 2) Compresión de pulso por correlación cruzada para estimar distancia en centímetros a múltiples ecos; 3) Pantalla radar circular PPI e histograma rango-amplitud en Canvas."
-        },
         {
           "target_version": "v0.2",
           "tier": 2,

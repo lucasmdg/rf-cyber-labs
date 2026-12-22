@@ -6,6 +6,33 @@
     <description>Lanzamientos e iteraciones continuas de productos de radiofrecuencia, redes y ciberseguridad defensiva.</description>
     <language>es-ES</language>
     <item>
+      <guid isPermaLink="false">release-echoradar-v0_1-20261222093547</guid>
+      <title>EchoRadar v0.1 — MVP Generador de chirps lineales FMCW (16–20 kHz) + Compresión de pulso + Pantalla Radar PPI (Demo Interactiva)</title>
+      <link>https://lucasmdg.github.io/rf-cyber-labs/apps/echoradar/</link>
+      <comments>Pruébalo gratis en el navegador · Laboratorio interactivo de radar acústico FMCW por chirps, correlación cruzada y efecto Doppler en navegador</comments>
+      <category>release</category>
+      <pubDate>Tue, 22 Dec 2026 09:35:47 GMT</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/lucasmdg/rf-cyber-labs/main/apps/echoradar/cover_v0_1.jpg" length="240000" type="image/jpeg" />
+      <description>¿Se puede medir la distancia a una pared usando solo el altavoz y el micrófono del portátil como un radar FMCW?
+
+Esa pregunta fue la excusa perfecta para empezar un proyecto nuevo que tenía apuntado en la libreta: EchoRadar (v0.1). Quería construir una herramienta abierta que cualquiera pudiese abrir en el navegador en cinco segundos para trastear con datos reales sin instalar nada.
+
+En este primer lanzamiento (MVP Generador de chirps lineales FMCW (16–20 kHz) + Compresión de pulso + Pantalla Radar PPI) incluye:
+- Síntesis de barridos en frecuencia (chirps FMCW) con ventana Hann en Python y Web Audio.
+- Compresión de pulso por correlación cruzada para estimar distancia en centímetros a múltiples ecos.
+- Pantalla radar circular PPI e histograma rango-amplitud en Canvas.
+
+He dejado dos escenarios ya precargados en la web para que podáis probarlo en un clic desde el móvil o el ordenador y ver cómo responde la gráfica en directo:
+https://lucasmdg.github.io/rf-cyber-labs/apps/echoradar/
+
+Y aquí están el código fuente en Python, la captura de esta versión y los tests:
+https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/echoradar
+
+Cualquier crítica constructiva sobre el enfoque o ideas para el próximo salto de versión son más que bienvenidas.
+
+#ProcesadoDeSenal #Acustica #Radar #Python</description>
+    </item>
+    <item>
       <guid isPermaLink="false">release-orbitlink-v0_2-20261222014500</guid>
       <title>OrbitLink v0.2 — Pérdidas por difracción en filo de cuchillo (Knife-Edge) con obstáculos editables | @lucasmdg</title>
       <link>https://lucasmdg.github.io/rf-cyber-labs/apps/orbitlink/</link>
