@@ -3,17 +3,12 @@
   "identity_pillars": [
     "Ciberseguridad defensiva, análisis forense local (Zero-Upload), detección Blue Team y endurecimiento (hardening)",
     "Redes e infraestructura crítica (switching/routing Capa 2-4, Cisco IOS, VLANs, ACLs, DAI, 802.11w)",
-    "Telecomunicaciones, radiofrecuencia, SDR, procesado digital de señal (DSP) y protocolos binarios",
+    "Telecomunicaciones, radiofrecuencia, SDR, procesado digital de señal (DSP), radar acústico y redes malladas",
     "Herramientas de ingeniería útiles con motor Python modular + Web App interactiva real en GitHub Pages + suite de tests"
   ],
   "cadence_per_day": 4,
-  "slots_europe_madrid": [
-    "09:30",
-    "13:30",
-    "17:30",
-    "20:30"
-  ],
-  "round_robin_index": 4,
+  "slots_europe_madrid": ["09:30", "13:30", "17:30", "20:30"],
+  "round_robin_index": 5,
   "total_iterations_shipped": 9,
   "products": [
     {
@@ -21,6 +16,7 @@
       "name": "SignalCraft",
       "pillar": "Radiofrecuencia, DSP & Protocolos Binarios",
       "tagline": "Estudio interactivo de módem por paquetes Audio/RF, telemetría digital y procesado de señal",
+      "hook_question": "¿Cuántos bits rotos puede curar sola una trama de radio antes de perder el mensaje?",
       "path": "apps/signalcraft",
       "web_path": "docs/apps/signalcraft/index.html",
       "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/signalcraft/",
@@ -35,20 +31,20 @@
         {
           "target_version": "v0.3",
           "tier": 2,
-          "title": "Corrección de errores hacia adelante Hamming(7,4) + Interleaving contra ráfagas",
-          "spec": "Refactorizar motor Python en módulos (framing.py, fec.py, modem.py) e implementar FEC Hamming(7,4) con entrelazado de bits (interleaver) en Python y Web App, mostrando cuántos bits dañados se autorreparan antes del CRC-16 y curva BER con/sin FEC."
+          "title": "FEC Hamming(7,4) + Interleaver anti-ráfagas + Comparador visual BER en tiempo real",
+          "spec": "1) Implementar corrección hacia adelante Hamming(7,4) capaz de curar bits dañados sin retransmitir; 2) Añadir entrelazador matricial (interleaver) contra ráfagas de ruido; 3) Añadir gráfica comparativa BER con y sin FEC en la Web App."
         },
         {
           "target_version": "v0.4",
           "tier": 3,
-          "title": "Compatibilidad con tramas AX.25 / APRS reales (bit-stuffing HDLC y NRZI)",
-          "spec": "Implementar codificación diferencial NRZI, bit-stuffing HDLC tras cinco unos consecutivos y decodificación de paquetes de posición/telemetría APRS estándar tanto en CLI Python como en el inspector visual web."
+          "title": "Tramas AX.25 / APRS reales (NRZI + Bit-Stuffing HDLC) + Decodificador de balizas GPS",
+          "spec": "1) Codificación diferencial NRZI y bit-stuffing HDLC tras cinco unos seguidos; 2) Parser de coordenadas y telemetría APRS estándar; 3) Síntesis de audio Bell 202 lista para probar con receptores VHF."
         },
         {
           "target_version": "v0.5",
           "tier": 3,
-          "title": "Tramas autenticadas anti-replay + importador/exportador de archivos .wav en navegador",
-          "spec": "Añadir autenticación ligera HMAC truncado + contador monotónico anti-replay, carga drag-and-drop de archivos .wav reales en el navegador para decodificarlos offline, y modelo de amenazas STRIDE en SECURITY.md."
+          "title": "Autenticación HMAC anti-replay + Lector Drag & Drop de capturas .wav + Modelo STRIDE",
+          "spec": "1) Firma ligera truncada con contador monotónico contra ataques replay en radio; 2) Decodificador offline arrastrando archivos .wav al navegador; 3) Documentación de amenazas STRIDE."
         }
       ]
     },
@@ -57,6 +53,7 @@
       "name": "NetConfigGuard",
       "pillar": "Redes, Infraestructura & Hardening Capa 2-4",
       "tagline": "Auditor defensivo local de configuraciones de switches/routers (Cisco IOS) y generador automático de remediación",
+      "hook_question": "¿Cuántos agujeros de Capa 2 pasan desapercibidos en la configuración por defecto de un switch?",
       "path": "apps/netconfigguard",
       "web_path": "docs/apps/netconfigguard/index.html",
       "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/netconfigguard/",
@@ -71,14 +68,14 @@
         {
           "target_version": "v0.3",
           "tier": 2,
-          "title": "Analizador semántico de ACLs (reglas sombreadas, any-any peligrosos y visualización de topología VLAN)",
-          "spec": "Detectar reglas ACL inalcanzables (shadowed rules), permisos excesivos hacia subredes de gestión, y renderizar en Canvas el mapa visual de VLANs, trunks y segmentos expuestos."
+          "title": "Analizador semántico de ACLs sombreadas + Mapa visual de VLANs + Detector de Trunks abiertos",
+          "spec": "1) Detectar reglas ACL inalcanzables (shadowed) y permisos any-any peligrosos; 2) Auditar trunks sin poda de VLAN nativa (VLAN hopping); 3) Dibujar en Canvas la topología de VLANs expuestas."
         },
         {
           "target_version": "v0.4",
           "tier": 3,
-          "title": " Comparador de deriva de configuración (Config Drift) + reporte firmado SHA-256",
-          "spec": "Permitir comparar dos snapshots de configuración de red para detectar cambios no autorizados y exportar informe de cumplimiento verificable con firma de integridad SHA-256."
+          "title": "Detector de Config Drift entre versiones + Scoring CIS Benchmark + Informe firmado SHA-256",
+          "spec": "1) Comparador diferencial entre dos snapshots running-config para cazar cambios no autorizados; 2) Desglose de puntuación por plano de control, gestión y datos; 3) Exportación JSON firmada con SHA-256."
         }
       ]
     },
@@ -87,6 +84,7 @@
       "name": "PacketLens",
       "pillar": "Blue Team, Análisis Forense de Red & Detección",
       "tagline": "Analizador forense local (Zero-Upload) de capturas .pcap, DNS Tunneling y beaconing C2",
+      "hook_question": "¿Cómo se esconde una exfiltración de datos dentro de consultas DNS que parecen normales?",
       "path": "apps/packetlens",
       "web_path": "docs/apps/packetlens/index.html",
       "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/packetlens/",
@@ -101,14 +99,14 @@
         {
           "target_version": "v0.3",
           "tier": 3,
-          "title": "Motor de reglas declarativas tipo Sigma-lite en cliente + reconstrucción de sesiones",
-          "spec": "Permitir escribir y evaluar reglas declarativas JSON/YAML de detección sobre flujos capturados y mostrar línea temporal forense filtrable por severidad MITRE ATT&CK."
+          "title": "Motor de reglas Sigma-lite en navegador + Mapeo MITRE ATT&CK + Línea temporal forense",
+          "spec": "1) Evaluador en cliente de reglas declarativas de detección sobre flujos de red; 2) Etiquetado automático de técnicas MITRE ATT&CK (T1071, T1046, T1048); 3) Línea temporal interactiva filtrable por severidad."
         },
         {
           "target_version": "v0.4",
           "tier": 3,
-          "title": "Exportador de paquete de evidencias SOC con cadena de custodia SHA-256",
-          "spec": "Generar informe de incidente autocontenido con hashes de la captura original, IOCs extraídos automáticamente (IPs, dominios, puertos) y verificación criptográfica de integridad."
+          "title": "Extractor automático de IOCs + Cadena de custodia SHA-256 + Detector de ARP/DHCP anómalo",
+          "spec": "1) Extracción limpia y deduplicada de IPs, dominios y puertos sospechosos; 2) Detección de respuestas DHCP/ARP suplantadas; 3) Exportación de paquete forense verificable con hash SHA-256."
         }
       ]
     },
@@ -117,6 +115,7 @@
       "name": "OrbitLink",
       "pillar": "Ingeniería de Radioenlaces, Antenas & Comunicaciones Satelitales",
       "tagline": "Planificador visual de enlaces LoRa/UHF, perfil de terreno con zonas de Fresnel y Doppler LEO",
+      "hook_question": "¿Por qué un enlace LoRa con línea de vista aparente cae en picado cuando roza el 60 % de la zona de Fresnel?",
       "path": "apps/orbitlink",
       "web_path": "docs/apps/orbitlink/index.html",
       "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/orbitlink/",
@@ -131,14 +130,14 @@
         {
           "target_version": "v0.3",
           "tier": 2,
-          "title": "Simulador de pases satelitales LEO (137/437 MHz) y curva de corrección Doppler para SDR",
-          "spec": "Modelar geometría de pase orbital LEO sobre estación terrena calculando elevación, distancia slant-range, pérdidas atmosféricas y desplazamiento Doppler instantáneo (±kHz) para recepción de telemetría satelital."
+          "title": "Simulador de pases satelitales LEO (NOAA/ISS) + Curva Doppler SDR + Atenuación por lluvia",
+          "spec": "1) Cálculo de elevación y distancia slant-range en pases orbitales LEO (137/437 MHz); 2) Gráfica de desplazamiento Doppler instantáneo (±kHz) para corrección SDR; 3) Margen adicional por lluvia y gases."
         },
         {
           "target_version": "v0.4",
           "tier": 3,
-          "title": "Diseñador y comparador polar de antenas (Dipolo λ/2, Yagi-Uda, Cuadrifilar Helical)",
-          "spec": "Añadir cálculo físico de dimensiones de elementos en mm según frecuencia, diagrama de radiación polar interactivo y acoplamiento directo de la ganancia al presupuesto del enlace."
+          "title": "Dimensionador físico de antenas (Dipolo, Yagi-Uda, Helical) + Diagrama polar interactivo",
+          "spec": "1) Cálculo exacto en milímetros de elementos radiantes, reflector y directores según frecuencia; 2) Renderizado en Canvas del diagrama polar de ganancia y ancho de haz; 3) Integración directa en el presupuesto de enlace."
         }
       ]
     },
@@ -147,6 +146,7 @@
       "name": "ArtifactShield",
       "pillar": "Forense de Archivos, Criptografía Aplicada & Desarrollo Seguro",
       "tagline": "Inspector local de binarios, mapa de calor de entropía, Magic Bytes y auditoría criptográfica",
+      "hook_question": "¿Cómo saber en dos segundos si un PDF inocente es en realidad un ejecutable empaquetado?",
       "path": "apps/artifactshield",
       "web_path": "docs/apps/artifactshield/index.html",
       "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/artifactshield/",
@@ -160,20 +160,116 @@
         {
           "target_version": "v0.2",
           "tier": 2,
-          "title": "Extractor forense de cadenas sospechosas, URLs/IPs e indicadores de empaquetado",
-          "spec": "Extraer strings ASCII/UTF-16 relevantes clasificándolas con heurísticas defensivas (rutas de registro, sockets, comandos de shell, cabeceras anómalas) sin ejecutar jamás el archivo, más hashing SHA-256."
+          "title": "Extractor forense de IOCs/Strings + Detector de secciones UPX/Packed + Huellas SHA-256",
+          "spec": "1) Extracción segura sin ejecución de URLs, IPs, rutas y APIs sensibles en binarios; 2) Heurística de empaquetado por saltos de entropía (>7.2 bits/byte); 3) Resumen criptográfico verificable."
         },
         {
           "target_version": "v0.3",
           "tier": 2,
-          "title": "Auditor de secretos expuestos y configuraciones criptográficas débiles en proyectos",
-          "spec": "Analizar archivos de configuración/código combinando entropía por token, detección de claves privadas/JWT débiles, algoritmos obsoletos (MD5/SHA1/ECB) y guía práctica de remediación."
+          "title": "Escáner local de secretos filtrados + Auditor de JWT/KDF débiles + Guía de remediación",
+          "spec": "1) Detección combinada por entropía de Shannon y patrones de tokens API/claves privadas; 2) Análisis de cabeceras JWT inseguras (alg:none, HS256 débil) y parámetros PBKDF2/Argon2id; 3) Recomendaciones concretas de código seguro."
+        }
+      ]
+    },
+    {
+      "id": "echoradar",
+      "name": "EchoRadar",
+      "pillar": "Radar Acústico FMCW, Sonar Ultrasónico & Procesado de Señal",
+      "tagline": "Laboratorio interactivo de radar acústico FMCW por chirps, correlación cruzada y efecto Doppler en navegador",
+      "hook_question": "¿Se puede medir la distancia a una pared usando solo el altavoz y el micrófono del portátil como un radar FMCW?",
+      "path": "apps/echoradar",
+      "web_path": "docs/apps/echoradar/index.html",
+      "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/echoradar/",
+      "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/echoradar",
+      "current_version": "planned",
+      "complexity_tier": 1,
+      "completed": [],
+      "backlog_upgrades": [
+        {
+          "target_version": "v0.1",
+          "tier": 1,
+          "title": "MVP Generador de chirps lineales FMCW (16–20 kHz) + Compresión de pulso + Pantalla Radar PPI",
+          "spec": "1) Síntesis de barridos en frecuencia (chirps FMCW) con ventana Hann en Python y Web Audio; 2) Compresión de pulso por correlación cruzada para estimar distancia en centímetros a múltiples ecos; 3) Pantalla radar circular PPI e histograma rango-amplitud en Canvas."
         },
         {
-          "target_version": "v0.4",
+          "target_version": "v0.2",
+          "tier": 2,
+          "title": "Estimador de velocidad por desplazamiento Doppler + Cancelador de clutter estático (MTI)",
+          "spec": "1) Filtrado Moving Target Indication (MTI) restando barridos consecutivos para anular ecos fijos de muebles/paredes; 2) Mapa Rango-Doppler 2D para medir velocidad radial de objetos en movimiento; 3) Calibración por temperatura ambiente de la velocidad del sonido."
+        },
+        {
+          "target_version": "v0.3",
           "tier": 3,
-          "title": "Verificador de manifiestos de integridad firmados y detección de manipulación byte a byte",
-          "spec": "Generar y verificar manifiestos de integridad de directorios/releases con árbol de hashes para detectar cualquier modificación no autorizada en artefactos de despliegue."
+          "title": "Detector CFAR adaptativo contra falsas alarmas + Modo sonar multi-objetivo",
+          "spec": "1) Umbral adaptativo Cell-Averaging CFAR que se ajusta solo al piso de ruido acústico; 2) Seguimiento simultáneo de hasta 4 blancos con trazado de trayectoria; 3) Exportación de telemetría en JSON/CSV."
+        }
+      ]
+    },
+    {
+      "id": "meshsim",
+      "name": "MeshSim",
+      "pillar": "Redes Malladas Off-Grid, LoRa Mesh & Resiliencia de Comunicaciones",
+      "tagline": "Simulador visual interactivo de redes malladas de emergencia (estilo Meshtastic / LoRa) ante fallos e interferencias",
+      "hook_question": "¿Cuántos saltos aguanta una red de radio LoRa de emergencia antes de saturar el canal por colisiones?",
+      "path": "apps/meshsim",
+      "web_path": "docs/apps/meshsim/index.html",
+      "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/meshsim/",
+      "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/meshsim",
+      "current_version": "planned",
+      "complexity_tier": 1,
+      "completed": [],
+      "backlog_upgrades": [
+        {
+          "target_version": "v0.1",
+          "tier": 1,
+          "title": "MVP Simulador de enrutamiento Managed Flooding + Caída de nodos en vivo + Cálculo Duty-Cycle EU868",
+          "spec": "1) Grafo interactivo en Canvas donde puedes apagar nodos repetidores o moverlos y ver cómo se reencaminan los paquetes por inundación controlada (hop-limit y caché de duplicados); 2) Cálculo de tiempo en aire (Time-on-Air) y límite legal del 1 % Duty-Cycle en 868 MHz; 3) Métricas de entrega y latencia."
+        },
+        {
+          "target_version": "v0.2",
+          "tier": 2,
+          "title": "Simulación de colisiones de paquete oculto (Hidden Node) + Priorización SNR de repetidores",
+          "spec": "1) Modelar colisiones RF cuando dos nodos fuera de alcance mutuo transmiten a la vez hacia un repetidor central; 2) Algoritmo de espera proporcional inversa al SNR para que retransmitan primero los nodos mejor situados; 3) Comparativa visual de paquetes salvados."
+        },
+        {
+          "target_version": "v0.3",
+          "tier": 3,
+          "title": "Cifrado de canal AES-CTR en malla + Detección de nodos egoístas o jamming localizado",
+          "spec": "1) Simulador de aislamiento de zonas bajo interferencia RF (jamming) con rutas alternativas automáticas; 2) Inspección de cabeceras cifradas vs metadatos en claro; 3) Planificador óptimo de ubicación para un nodo repetidor solar."
+        }
+      ]
+    },
+    {
+      "id": "protoscope",
+      "name": "ProtoScope",
+      "pillar": "Ingeniería Inversa de Protocolos Binarios, UART/SPI & Fuzzing Defensivo",
+      "tagline": "Disector visual de tramas binarias desconocidas, detector automático de campos CRC/longitud y fuzzer de robustez",
+      "hook_question": "¿Cómo descubres dónde están la longitud y el checksum de un protocolo binario propietario cuando no tienes documentación?",
+      "path": "apps/protoscope",
+      "web_path": "docs/apps/protoscope/index.html",
+      "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/protoscope/",
+      "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/protoscope",
+      "current_version": "planned",
+      "complexity_tier": 1,
+      "completed": [],
+      "backlog_upgrades": [
+        {
+          "target_version": "v0.1",
+          "tier": 1,
+          "title": "MVP Disector diferencial de capturas hexadecimales + Inferencia automática de campos fijos, contadores y CRC",
+          "spec": "1) Alinear múltiples tramas hexadecimales capturadas (UART/RF/IoT) coloreando automáticamente magic bytes constantes, contadores incrementales, campos de longitud correlacionados y posibles checksums (XOR, Sum8, CRC-16); 2) Vista visual byte a byte en navegador; 3) Exportación de especificación del protocolo."
+        },
+        {
+          "target_version": "v0.2",
+          "tier": 2,
+          "title": "Generador de casos de Fuzzing defensivo de bordes (integer overflow de longitud y tramas truncadas)",
+          "spec": "1) Generar vectores de prueba deterministas para auditar parsers embebidos (longitudes 0x00, 0xFF, desajustes payload/len, CRCs inválidos); 2) Simulador de parser vulnerable vs parser seguro en memoria; 3) Suite de tests de regresión."
+        },
+        {
+          "target_version": "v0.3",
+          "tier": 3,
+          "title": "Reconstructor de máquina de estados ( Handshake / ACK / Retry ) a partir de trazas bidireccionales",
+          "spec": "1) Inferir automáticamente el diagrama de estados TX/RX entre dispositivo y controlador a partir de una sesión capturada; 2) Detectar estados huérfanos o transiciones sin autenticación; 3) Grafo interactivo de estados en Canvas."
         }
       ]
     }

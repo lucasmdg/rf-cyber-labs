@@ -2,13 +2,12 @@ name: Cloud 24-7 Product Iteration Engine (4x Daily)
 
 on:
   schedule:
-    # 4 entregas al día (08:30, 12:30, 16:30, 19:30 UTC -> mañana, mediodía, tarde y noche en España)
+    # 4 entregas al día (08:30, 12:30, 16:30, 19:30 UTC)
     - cron: "30 8,12,16,19 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
-  models: read
 
 concurrency:
   group: cloud-product-builder
@@ -29,13 +28,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install scientific & HTTP dependencies
-        run: pip install numpy scipy matplotlib requests
+      - name: Install dependencies & Playwright headless Chromium for real UI screenshots
+        run: |
+          pip install numpy scipy matplotlib pillow playwright requests
+          playwright install chromium
 
-      - name: Evolve next product version, generate Web App, cover & RSS release
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - name: Evolve next product version, capture real UI screenshot & composite AI+UI banner
         run: python scripts/cloud_product_engine.py
 
       - name: Run full verification test suite
@@ -45,12 +43,12 @@ jobs:
         run: |
           git config user.name "Lucas Méndez Díez"
           git config user.email "lucasmendez1492@outlook.com"
-          git add apps docs roadmap scripts tests README.md
+          git add apps assets docs roadmap scripts tests README.md
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0
           fi
-          LAST_TITLE=$(python -c "import xml.etree.ElementTree as ET; r=ET.parse('docs/feed.xml').getroot(); print(r.find('./channel/item/title').text.split('|')[0].strip())")
+          LAST_TITLE=$(python -c "import xml.etree.ElementTree as ET; r=ET.parse('docs/feed.xml').getroot(); print(r.find('./channel/item/title').text.split('(')[0].strip())")
           git commit -m "feat(release): ${LAST_TITLE}"
           git pull --rebase origin main
           git push origin main
