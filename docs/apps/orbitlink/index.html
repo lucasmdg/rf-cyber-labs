@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OrbitLink v0.1 — MVP Calculadora interactiva de radioenlace LoRa/UHF + visualizador de elipse de Fresnel | @lucasmdg</title>
+  <title>OrbitLink v0.2 — Pérdidas por difracción en filo de cuchillo (Knife-Edge) con obstáculos editables | @lucasmdg</title>
   <style>
     :root {
       --bg:#070b13; --card:#0f172a; --card2:#131e36; --border:#1e293b;
@@ -54,9 +54,9 @@
   <div class="wrap">
     <div class="top">
       <div>
-        <span class="badge">ORBITLINK · RELEASE V0.1</span>
+        <span class="badge">ORBITLINK · RELEASE V0.2</span>
         <h1>OrbitLink — Planificador Visual de Radioenlace LoRa/UHF, Fresnel & Difracción</h1>
-        <p class="sub">Última mejora (v0.1): MVP Calculadora interactiva de radioenlace LoRa/UHF + visualizador de elipse de Fresnel. Ejecución 100 % local en tu navegador (Zero-Upload) + motor Python verificado con tests unitarios.</p>
+        <p class="sub">Última mejora (v0.2): Pérdidas por difracción en filo de cuchillo (Knife-Edge) con obstáculos editables. Ejecución 100 % local en tu navegador (Zero-Upload) + motor Python verificado con tests unitarios.</p>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <a class="btn" href="../../index.html">← Catálogo</a>
@@ -72,14 +72,14 @@
           <button class="btn" onclick="loadPreset('clean')">Cargar Escenario Endurecido</button>
         </div>
         <textarea id="inp"></textarea>
-        <button class="btn primary" style="width:100%;justify-content:center;" onclick="analyzeNow()">Ejecutar Análisis OrbitLink v0.1</button>
+        <button class="btn primary" style="width:100%;justify-content:center;" onclick="analyzeNow()">Ejecutar Análisis OrbitLink v0.2</button>
 
         <h2 style="margin-top:18px;">Historial de Iteraciones</h2>
-        <ul class="cl"><li><code>v0.1</code> — MVP Calculadora interactiva de radioenlace LoRa/UHF + visualizador de elipse de Fresnel</li></ul>
+        <ul class="cl"><li><code>v0.1</code> — MVP Calculadora interactiva de radioenlace LoRa/UHF + visualizador de elipse de Fresnel</li><li><code>v0.2</code> — Pérdidas por difracción en filo de cuchillo (Knife-Edge) con obstáculos editables</li></ul>
       </div>
 
       <div class="card">
-        <h2>Visualización Técnica en Tiempo Real (v0.1)</h2>
+        <h2>Visualización Técnica en Tiempo Real (v0.2)</h2>
         <canvas id="cv" width="660" height="205"></canvas>
         <h2>Diagnóstico, Remediación &amp; Huella de Integridad</h2>
         <pre id="out"></pre>
@@ -89,7 +89,7 @@
 
   <script>
     const PID = "orbitlink";
-    const VER = "v0.1";
+    const VER = "v0.2";
     const PRESET_ALERT = "freq_mhz=868.0\ndist_km=8.4\ntx_dbm=14.0\ntx_gain_dbi=3.0\nrx_gain_dbi=5.5\nobstacle_fresnel_ratio=0.25";
     const PRESET_CLEAN = "freq_mhz=433.0\ndist_km=19.5\ntx_dbm=20.0\ntx_gain_dbi=6.5\nrx_gain_dbi=8.0\nobstacle_fresnel_ratio=0.75";
 

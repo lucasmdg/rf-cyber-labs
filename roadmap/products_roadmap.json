@@ -13,8 +13,8 @@
     "17:30",
     "20:30"
   ],
-  "round_robin_index": 3,
-  "total_iterations_shipped": 8,
+  "round_robin_index": 4,
+  "total_iterations_shipped": 9,
   "products": [
     {
       "id": "signalcraft",
@@ -121,18 +121,13 @@
       "web_path": "docs/apps/orbitlink/index.html",
       "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/orbitlink/",
       "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/orbitlink",
-      "current_version": "v0.1",
-      "complexity_tier": 1,
+      "current_version": "v0.2",
+      "complexity_tier": 2,
       "completed": [
-        "v0.1: MVP Calculadora interactiva de radioenlace LoRa/UHF + visualizador de elipse de Fresnel"
+        "v0.1: MVP Calculadora interactiva de radioenlace LoRa/UHF + visualizador de elipse de Fresnel",
+        "v0.2: Pérdidas por difracción en filo de cuchillo (Knife-Edge) con obstáculos editables"
       ],
       "backlog_upgrades": [
-        {
-          "target_version": "v0.2",
-          "tier": 2,
-          "title": "Pérdidas por difracción en filo de cuchillo (Knife-Edge) con obstáculos editables",
-          "spec": "Permitir colocar obstáculos y curvatura terrestre (k=4/3) en el perfil del enlace, calculando el parámetro v de Fresnel-Kirchhoff y la atenuación adicional por difracción en dB."
-        },
         {
           "target_version": "v0.3",
           "tier": 2,

@@ -2,3 +2,6 @@
 
 ## v0.1 (2026-12-19) — MVP Calculadora interactiva de radioenlace LoRa/UHF + visualizador de elipse de Fresnel
 - Calcular presupuesto completo de enlace (EIRP, pérdidas de espacio libre Friis, sensibilidad LoRa SF7-SF12, margen de desvanecimiento y bitrate útil) dibujando en Canvas el perfil entre dos estaciones y el despejamiento del 60% de la primera zona de Fresnel.
+
+## v0.2 (2026-12-22) — Pérdidas por difracción en filo de cuchillo (Knife-Edge) con obstáculos editables
+- Permitir colocar obstáculos y curvatura terrestre (k=4/3) en el perfil del enlace, calculando el parámetro v de Fresnel-Kirchhoff y la atenuación adicional por difracción en dB.

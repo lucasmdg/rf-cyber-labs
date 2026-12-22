@@ -6,6 +6,34 @@
     <description>Lanzamientos e iteraciones continuas de productos de radiofrecuencia, redes y ciberseguridad defensiva.</description>
     <language>es-ES</language>
     <item>
+      <guid isPermaLink="false">release-orbitlink-v0_2-20261222014500</guid>
+      <title>OrbitLink v0.2 — Pérdidas por difracción en filo de cuchillo (Knife-Edge) con obstáculos editables | @lucasmdg</title>
+      <link>https://lucasmdg.github.io/rf-cyber-labs/apps/orbitlink/</link>
+      <comments>Planificador visual de enlaces LoRa/UHF, perfil de terreno con zonas de Fresnel y Doppler LEO</comments>
+      <category>release</category>
+      <pubDate>Tue, 22 Dec 2026 01:45:00 GMT</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/lucasmdg/rf-cyber-labs/main/apps/orbitlink/cover_v0_2.png" length="165000" type="image/png" />
+      <description>Sigo dándole vueltas y mejorando poco a poco OrbitLink, que hoy sube a la versión v0.2.
+
+En la versión anterior cumplía con lo básico, pero quería meterme con una parte bastante más interesante y útil en la práctica: pérdidas por difracción en filo de cuchillo (knife-edge) con obstáculos editables.
+
+En esta entrega he trabajado sobre todo en dejar bien atada esta parte:
+- Permitir colocar obstáculos y curvatura terrestre (k=4/3) en el perfil del enlace, calculando el parámetro v de Fresnel-Kirchhoff y la atenuación adicional por difracción en dB.
+- He añadido escenarios precargados en la interfaz web y nuevos tests unitarios en Python para asegurarme de que los cálculos y las detecciones no rompan nada de lo anterior.
+
+Lo que más me está gustando de llevar varios proyectos vivos e ir iterándolos versión a versión es que te obliga a pensar en cómo estructurar el código y no quedarte solo en el primer script que funciona.
+
+Se puede probar directamente en el navegador aquí:
+https://lucasmdg.github.io/rf-cyber-labs/apps/orbitlink/
+
+Y el código junto con el historial de cambios y los tests está en GitHub:
+https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/orbitlink
+
+Si alguien trabaja a diario con este tipo de herramientas y echa en falta alguna comprobación o ve algo mejorable, encantado de leer cualquier sugerencia.
+
+#Telecomunicaciones #Radiofrecuencia #LoRa #Python</description>
+    </item>
+    <item>
       <guid isPermaLink="false">release-packetlens-v0_2-20261221180712</guid>
       <title>PacketLens v0.2 — Detector estadístico de Beaconing C2 por jitter temporal y análisis FFT de intervalos | @lucasmdg</title>
       <link>https://lucasmdg.github.io/rf-cyber-labs/apps/packetlens/</link>

@@ -1,7 +1,7 @@
 """
-OrbitLink v0.1 — Planificador visual de enlaces LoRa/UHF, perfil de terreno con zonas de Fresnel y Doppler LEO
-Entrega iterativa: MVP Calculadora interactiva de radioenlace LoRa/UHF + visualizador de elipse de Fresnel
-Especificación: Calcular presupuesto completo de enlace (EIRP, pérdidas de espacio libre Friis, sensibilidad LoRa SF7-SF12, margen de desvanecimiento y bitrate útil) dibujando en Canvas el perfil entre dos estaciones y el despejamiento del 60% de la primera zona de Fresnel.
+OrbitLink v0.2 — Planificador visual de enlaces LoRa/UHF, perfil de terreno con zonas de Fresnel y Doppler LEO
+Entrega iterativa: Pérdidas por difracción en filo de cuchillo (Knife-Edge) con obstáculos editables
+Especificación: Permitir colocar obstáculos y curvatura terrestre (k=4/3) en el perfil del enlace, calculando el parámetro v de Fresnel-Kirchhoff y la atenuación adicional por difracción en dB.
 Autor: Lucas Méndez Díez (@lucasmdg)
 """
 
@@ -12,9 +12,9 @@ import hashlib
 import json
 import math
 
-VERSION = "v0.1"
+VERSION = "v0.2"
 PRODUCT_ID = "orbitlink"
-RELEASE_TITLE = 'MVP Calculadora interactiva de radioenlace LoRa/UHF + visualizador de elipse de Fresnel'
+RELEASE_TITLE = 'Pérdidas por difracción en filo de cuchillo (Knife-Edge) con obstáculos editables'
 
 
 def shannon_entropy_bytes(data: bytes) -> float:
