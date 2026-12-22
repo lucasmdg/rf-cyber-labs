@@ -6,6 +6,33 @@
     <description>Lanzamientos e iteraciones continuas de productos de radiofrecuencia, redes y ciberseguridad defensiva.</description>
     <language>es-ES</language>
     <item>
+      <guid isPermaLink="false">release-meshsim-v0_1-20261222160405</guid>
+      <title>MeshSim v0.1 — MVP Simulador de enrutamiento Managed Flooding + Caída de nodos en vivo + Cálculo Duty-Cycle EU868 (Demo Interactiva)</title>
+      <link>https://lucasmdg.github.io/rf-cyber-labs/apps/meshsim/</link>
+      <comments>Pruébalo gratis en el navegador · Simulador visual interactivo de redes malladas de emergencia (estilo Meshtastic / LoRa) ante fallos e interferencias</comments>
+      <category>release</category>
+      <pubDate>Tue, 22 Dec 2026 16:04:05 GMT</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/lucasmdg/rf-cyber-labs/main/apps/meshsim/cover_v0_1.jpg" length="240000" type="image/jpeg" />
+      <description>¿Cuántos saltos aguanta una red de radio LoRa de emergencia antes de saturar el canal por colisiones?
+
+Para verlo en la práctica en vez de quedarme solo con la teoría, hoy estreno la primera versión funcional de MeshSim (v0.1), con motor en Python y simulador interactivo directo en web.
+
+En este primer lanzamiento (MVP Simulador de enrutamiento Managed Flooding + Caída de nodos en vivo + Cálculo Duty-Cycle EU868) incluye:
+- Grafo interactivo en Canvas donde puedes apagar nodos repetidores o moverlos y ver cómo se reencaminan los paquetes por inundación controlada (hop-limit y caché de duplicados).
+- Cálculo de tiempo en aire (Time-on-Air) y límite legal del 1 % Duty-Cycle en 868 MHz.
+- Métricas de entrega y latencia.
+
+Si os apetece probarlo y romperlo un poco, la demo interactiva corre entera en vuestro navegador (sin subir ningún archivo fuera):
+https://lucasmdg.github.io/rf-cyber-labs/apps/meshsim/
+
+El repositorio con los módulos en Python y el changelog completo está aquí:
+https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/meshsim
+
+¿Qué le añadiríais vosotros para la próxima versión? Tomo nota de cualquier sugerencia.
+
+#Telecomunicaciones #LoRa #Redes #Python</description>
+    </item>
+    <item>
       <guid isPermaLink="false">release-echoradar-v0_1-20261222093547</guid>
       <title>EchoRadar v0.1 — MVP Generador de chirps lineales FMCW (16–20 kHz) + Compresión de pulso + Pantalla Radar PPI (Demo Interactiva)</title>
       <link>https://lucasmdg.github.io/rf-cyber-labs/apps/echoradar/</link>

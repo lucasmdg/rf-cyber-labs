@@ -13,8 +13,8 @@
     "17:30",
     "20:30"
   ],
-  "round_robin_index": 6,
-  "total_iterations_shipped": 10,
+  "round_robin_index": 7,
+  "total_iterations_shipped": 11,
   "products": [
     {
       "id": "signalcraft",
@@ -216,16 +216,12 @@
       "web_path": "docs/apps/meshsim/index.html",
       "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/meshsim/",
       "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/meshsim",
-      "current_version": "planned",
+      "current_version": "v0.1",
       "complexity_tier": 1,
-      "completed": [],
+      "completed": [
+        "v0.1: MVP Simulador de enrutamiento Managed Flooding + Caída de nodos en vivo + Cálculo Duty-Cycle EU868"
+      ],
       "backlog_upgrades": [
-        {
-          "target_version": "v0.1",
-          "tier": 1,
-          "title": "MVP Simulador de enrutamiento Managed Flooding + Caída de nodos en vivo + Cálculo Duty-Cycle EU868",
-          "spec": "1) Grafo interactivo en Canvas donde puedes apagar nodos repetidores o moverlos y ver cómo se reencaminan los paquetes por inundación controlada (hop-limit y caché de duplicados); 2) Cálculo de tiempo en aire (Time-on-Air) y límite legal del 1 % Duty-Cycle en 868 MHz; 3) Métricas de entrega y latencia."
-        },
         {
           "target_version": "v0.2",
           "tier": 2,
