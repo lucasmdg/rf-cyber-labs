@@ -6,6 +6,33 @@
     <description>Lanzamientos e iteraciones continuas de productos de radiofrecuencia, redes y ciberseguridad defensiva.</description>
     <language>es-ES</language>
     <item>
+      <guid isPermaLink="false">release-protoscope-v0_1-20261222213859</guid>
+      <title>ProtoScope v0.1 — MVP Disector diferencial de capturas hexadecimales + Inferencia automática de campos fijos, contadores y CRC (Demo Interactiva)</title>
+      <link>https://lucasmdg.github.io/rf-cyber-labs/apps/protoscope/</link>
+      <comments>Pruébalo gratis en el navegador · Disector visual de tramas binarias desconocidas, detector automático de campos CRC/longitud y fuzzer de robustez</comments>
+      <category>release</category>
+      <pubDate>Tue, 22 Dec 2026 21:38:59 GMT</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/lucasmdg/rf-cyber-labs/main/apps/protoscope/cover_v0_1.jpg" length="240000" type="image/jpeg" />
+      <description>¿Cómo descubres dónde están la longitud y el checksum de un protocolo binario propietario cuando no tienes documentación?
+
+Esa pregunta fue la excusa perfecta para empezar un proyecto nuevo que tenía apuntado en la libreta: ProtoScope (v0.1). Quería construir una herramienta abierta que cualquiera pudiese abrir en el navegador en cinco segundos para trastear con datos reales sin instalar nada.
+
+En este primer lanzamiento (MVP Disector diferencial de capturas hexadecimales + Inferencia automática de campos fijos, contadores y CRC) incluye:
+- Alinear múltiples tramas hexadecimales capturadas (UART/RF/IoT) coloreando automáticamente magic bytes constantes, contadores incrementales, campos de longitud correlacionados y posibles checksums (XOR, Sum8, CRC-16).
+- Vista visual byte a byte en navegador.
+- Exportación de especificación del protocolo.
+
+He dejado dos escenarios ya precargados en la web para que podáis probarlo en un clic desde el móvil o el ordenador y ver cómo responde la gráfica en directo:
+https://lucasmdg.github.io/rf-cyber-labs/apps/protoscope/
+
+Y aquí están el código fuente en Python, la captura de esta versión y los tests:
+https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/protoscope
+
+Si trabajáis con esto en el día a día y se os ocurre algún caso raro o mejora para meter en la siguiente versión, os leo encantado.
+
+#Ciberseguridad #Hardware #Protocolos #Python</description>
+    </item>
+    <item>
       <guid isPermaLink="false">release-meshsim-v0_1-20261222160405</guid>
       <title>MeshSim v0.1 — MVP Simulador de enrutamiento Managed Flooding + Caída de nodos en vivo + Cálculo Duty-Cycle EU868 (Demo Interactiva)</title>
       <link>https://lucasmdg.github.io/rf-cyber-labs/apps/meshsim/</link>

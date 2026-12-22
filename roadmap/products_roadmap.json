@@ -13,8 +13,8 @@
     "17:30",
     "20:30"
   ],
-  "round_robin_index": 7,
-  "total_iterations_shipped": 11,
+  "round_robin_index": 0,
+  "total_iterations_shipped": 12,
   "products": [
     {
       "id": "signalcraft",
@@ -246,16 +246,12 @@
       "web_path": "docs/apps/protoscope/index.html",
       "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/protoscope/",
       "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/protoscope",
-      "current_version": "planned",
+      "current_version": "v0.1",
       "complexity_tier": 1,
-      "completed": [],
+      "completed": [
+        "v0.1: MVP Disector diferencial de capturas hexadecimales + Inferencia automática de campos fijos, contadores y CRC"
+      ],
       "backlog_upgrades": [
-        {
-          "target_version": "v0.1",
-          "tier": 1,
-          "title": "MVP Disector diferencial de capturas hexadecimales + Inferencia automática de campos fijos, contadores y CRC",
-          "spec": "1) Alinear múltiples tramas hexadecimales capturadas (UART/RF/IoT) coloreando automáticamente magic bytes constantes, contadores incrementales, campos de longitud correlacionados y posibles checksums (XOR, Sum8, CRC-16); 2) Vista visual byte a byte en navegador; 3) Exportación de especificación del protocolo."
-        },
         {
           "target_version": "v0.2",
           "tier": 2,
