@@ -1,13 +1,17 @@
-# NetConfigGuard (`v0.2`)
+# NetConfigGuard (`v0.3`)
 
-<p align="center"><img src="cover.png" width="820" alt="NetConfigGuard v0.2"></p>
+<p align="center"><img src="cover.jpg" width="860" alt="NetConfigGuard v0.3 Hero"></p>
 
-**Web App en vivo:** [https://lucasmdg.github.io/rf-cyber-labs/apps/netconfigguard/](https://lucasmdg.github.io/rf-cyber-labs/apps/netconfigguard/)
+**Probar Web App interactiva en directo:** [https://lucasmdg.github.io/rf-cyber-labs/apps/netconfigguard/](https://lucasmdg.github.io/rf-cyber-labs/apps/netconfigguard/)
 
-## Qué aporta la versión `v0.2`
-**Generador automático de script de Hardening + Diff interactivo Antes/Después** — Generar automáticamente los comandos exactos de remediación IOS para cada hallazgo con vista diff lado a lado en la Web App, explicación del riesgo (MITM, STP Root Hijack, CAM Flood) y exportación del plan de cambio.
+## Novedades de `v0.3` — Analizador semántico de ACLs sombreadas + Mapa visual de VLANs + Detector de Trunks abiertos
+1) Detectar reglas ACL inalcanzables (shadowed) y permisos any-any peligrosos; 2) Auditar trunks sin poda de VLAN nativa (VLAN hopping); 3) Dibujar en Canvas la topología de VLANs expuestas.
 
-## Ejecución rápida
+## Captura real de la interfaz (`v0.3`)
+
+<p align="center"><img src="screenshot_v0_3.png" width="820" alt="Captura UI NetConfigGuard v0.3"></p>
+
+## Ejecución del motor en Python
 ```bash
 python apps/netconfigguard/netconfigguard_engine.py
 ```

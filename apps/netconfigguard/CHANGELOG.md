@@ -5,3 +5,6 @@
 
 ## v0.2 (2026-12-20) — Generador automático de script de Hardening + Diff interactivo Antes/Después
 - Generar automáticamente los comandos exactos de remediación IOS para cada hallazgo con vista diff lado a lado en la Web App, explicación del riesgo (MITM, STP Root Hijack, CAM Flood) y exportación del plan de cambio.
+
+## v0.3 (2026-12-23) — Analizador semántico de ACLs sombreadas + Mapa visual de VLANs + Detector de Trunks abiertos
+- 1) Detectar reglas ACL inalcanzables (shadowed) y permisos any-any peligrosos; 2) Auditar trunks sin poda de VLAN nativa (VLAN hopping); 3) Dibujar en Canvas la topología de VLANs expuestas.

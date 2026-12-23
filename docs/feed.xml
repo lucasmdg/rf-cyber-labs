@@ -6,6 +6,32 @@
     <description>Lanzamientos e iteraciones continuas de productos de radiofrecuencia, redes y ciberseguridad defensiva.</description>
     <language>es-ES</language>
     <item>
+      <guid isPermaLink="false">release-netconfigguard-v0_3-20261223212735</guid>
+      <title>NetConfigGuard v0.3 — Analizador semántico de ACLs sombreadas + Mapa visual de VLANs + Detector de Trunks abiertos (Demo Interactiva)</title>
+      <link>https://lucasmdg.github.io/rf-cyber-labs/apps/netconfigguard/</link>
+      <comments>Pruébalo gratis en el navegador · Auditor defensivo local de configuraciones de switches/routers (Cisco IOS) y generador automático de remediación</comments>
+      <category>release</category>
+      <pubDate>Wed, 23 Dec 2026 21:27:35 GMT</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/lucasmdg/rf-cyber-labs/main/apps/netconfigguard/cover_v0_3.jpg" length="240000" type="image/jpeg" />
+      <description>¿Cuántos agujeros de Capa 2 pasan desapercibidos en la configuración por defecto de un switch?
+
+Estuve probando casos más exigentes en NetConfigGuard y vi claro qué le faltaba para parecerse a una herramienta profesional, así que acabo de publicar la versión v0.3 con estas novedades:
+
+- Detectar reglas ACL inalcanzables (shadowed) y permisos any-any peligrosos.
+- Auditar trunks sin poda de VLAN nativa (VLAN hopping).
+- Dibujar en Canvas la topología de VLANs expuestas.
+
+He dejado dos escenarios ya precargados en la web para que podáis probarlo en un clic desde el móvil o el ordenador y ver cómo responde la gráfica en directo:
+https://lucasmdg.github.io/rf-cyber-labs/apps/netconfigguard/
+
+Y aquí están el código fuente en Python, la captura de esta versión y los tests:
+https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/netconfigguard
+
+¿Qué le añadiríais vosotros para la próxima versión? Tomo nota de cualquier sugerencia.
+
+#Redes #Ciberseguridad #Cisco #Python</description>
+    </item>
+    <item>
       <guid isPermaLink="false">release-signalcraft-v0_3-20261223155642</guid>
       <title>SignalCraft v0.3 — FEC Hamming(7,4) + Interleaver anti-ráfagas + Comparador visual BER en tiempo real (Demo Interactiva)</title>
       <link>https://lucasmdg.github.io/rf-cyber-labs/apps/signalcraft/</link>
