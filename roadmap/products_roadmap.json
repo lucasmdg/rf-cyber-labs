@@ -13,8 +13,8 @@
     "17:30",
     "20:30"
   ],
-  "round_robin_index": 0,
-  "total_iterations_shipped": 12,
+  "round_robin_index": 1,
+  "total_iterations_shipped": 13,
   "products": [
     {
       "id": "signalcraft",
@@ -26,19 +26,14 @@
       "web_path": "docs/apps/signalcraft/index.html",
       "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/signalcraft/",
       "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/signalcraft",
-      "current_version": "v0.2",
+      "current_version": "v0.3",
       "complexity_tier": 2,
       "completed": [
         "v0.1: Entramado binario (0xAA 0xAA 0x7E), CRC-16-CCITT, modulador CPFSK 1200/2200 Hz en Web Audio y demodulador Goertzel en Python con exportación WAV.",
-        "v0.2: Receptor acústico en vivo por micrófono (WebRTC) + espectrograma FFT"
+        "v0.2: Receptor acústico en vivo por micrófono (WebRTC) + espectrograma FFT",
+        "v0.3: FEC Hamming(7,4) + Interleaver anti-ráfagas + Comparador visual BER en tiempo real"
       ],
       "backlog_upgrades": [
-        {
-          "target_version": "v0.3",
-          "tier": 2,
-          "title": "FEC Hamming(7,4) + Interleaver anti-ráfagas + Comparador visual BER en tiempo real",
-          "spec": "1) Implementar corrección hacia adelante Hamming(7,4) capaz de curar bits dañados sin retransmitir; 2) Añadir entrelazador matricial (interleaver) contra ráfagas de ruido; 3) Añadir gráfica comparativa BER con y sin FEC en la Web App."
-        },
         {
           "target_version": "v0.4",
           "tier": 3,

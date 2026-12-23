@@ -34,7 +34,7 @@ Este repositorio recoge laboratorios técnicos reproducibles donde paso concepto
 | **[`OrbitLink`](apps/orbitlink)** | `v0.2` | **[Abrir Web App](https://lucasmdg.github.io/rf-cyber-labs/apps/orbitlink/)** | Planificador visual de enlaces LoRa/UHF, perfil de terreno con zonas de Fresnel y Doppler LEO — *Pérdidas por difracción en filo de cuchillo (Knife-Edge) con obstáculos editables*. |
 | **[`PacketLens`](apps/packetlens)** | `v0.2` | **[Abrir Web App](https://lucasmdg.github.io/rf-cyber-labs/apps/packetlens/)** | Analizador forense local (Zero-Upload) de capturas .pcap, DNS Tunneling y beaconing C2 — *Detector estadístico de Beaconing C2 por jitter temporal y análisis FFT de intervalos*. |
 | **[`NetConfigGuard`](apps/netconfigguard)** | `v0.2` | **[Abrir Web App](https://lucasmdg.github.io/rf-cyber-labs/apps/netconfigguard/)** | Auditor defensivo local de configuraciones de switches/routers (Cisco IOS) y generador automático de remediación — *Generador automático de script de Hardening + Diff interactivo Antes/Después*. |
-| **[`SignalCraft`](apps/signalcraft)** | `v0.2` | **[Abrir Web App](https://lucasmdg.github.io/rf-cyber-labs/apps/signalcraft/)** | Estudio interactivo de módem por paquetes Audio/RF, telemetría digital y procesado de señal — *Receptor acústico en vivo por micrófono (WebRTC) + espectrograma FFT*. |
+| **[`SignalCraft`](apps/signalcraft)** | `v0.3` | **[Probar Web App](https://lucasmdg.github.io/rf-cyber-labs/apps/signalcraft/)** | Estudio interactivo de módem por paquetes Audio/RF, telemetría digital y procesado de señal — *FEC Hamming(7,4) + Interleaver anti-ráfagas + Comparador visual BER en tiempo real*. |
 
 ---
 

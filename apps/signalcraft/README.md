@@ -1,13 +1,17 @@
-# SignalCraft (`v0.2`)
+# SignalCraft (`v0.3`)
 
-<p align="center"><img src="cover.png" width="820" alt="SignalCraft v0.2"></p>
+<p align="center"><img src="cover.jpg" width="860" alt="SignalCraft v0.3 Hero"></p>
 
-**Web App en vivo:** [https://lucasmdg.github.io/rf-cyber-labs/apps/signalcraft/](https://lucasmdg.github.io/rf-cyber-labs/apps/signalcraft/)
+**Probar Web App interactiva en directo:** [https://lucasmdg.github.io/rf-cyber-labs/apps/signalcraft/](https://lucasmdg.github.io/rf-cyber-labs/apps/signalcraft/)
 
-## Qué aporta la versión `v0.2`
-**Receptor acústico en vivo por micrófono (WebRTC) + espectrograma FFT** — Añadir captura de micrófono en tiempo real en la Web App con FFT/espectrograma Canvas, detector Goertzel deslizante en JS para decodificar tramas emitidas desde otro dispositivo por aire, y sincronización de bit en Python ante desfase de muestreo.
+## Novedades de `v0.3` — FEC Hamming(7,4) + Interleaver anti-ráfagas + Comparador visual BER en tiempo real
+1) Implementar corrección hacia adelante Hamming(7,4) capaz de curar bits dañados sin retransmitir; 2) Añadir entrelazador matricial (interleaver) contra ráfagas de ruido; 3) Añadir gráfica comparativa BER con y sin FEC en la Web App.
 
-## Ejecución rápida
+## Captura real de la interfaz (`v0.3`)
+
+<p align="center"><img src="screenshot_v0_3.png" width="820" alt="Captura UI SignalCraft v0.3"></p>
+
+## Ejecución del motor en Python
 ```bash
 python apps/signalcraft/signalcraft_engine.py
 ```

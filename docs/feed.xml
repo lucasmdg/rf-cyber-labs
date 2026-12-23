@@ -6,6 +6,30 @@
     <description>Lanzamientos e iteraciones continuas de productos de radiofrecuencia, redes y ciberseguridad defensiva.</description>
     <language>es-ES</language>
     <item>
+      <guid isPermaLink="false">release-signalcraft-v0_3-20261223155642</guid>
+      <title>SignalCraft v0.3 — FEC Hamming(7,4) + Interleaver anti-ráfagas + Comparador visual BER en tiempo real (Demo Interactiva)</title>
+      <link>https://lucasmdg.github.io/rf-cyber-labs/apps/signalcraft/</link>
+      <comments>Pruébalo gratis en el navegador · Estudio interactivo de módem por paquetes Audio/RF, telemetría digital y procesado de señal</comments>
+      <category>release</category>
+      <pubDate>Wed, 23 Dec 2026 15:56:42 GMT</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/lucasmdg/rf-cyber-labs/main/apps/signalcraft/cover_v0_3.jpg" length="240000" type="image/jpeg" />
+      <description>Una de las cosas que más estoy disfrutando de mantener estas aplicaciones vivas es volver sobre el código unos días después y subirles el listón. Hoy le ha tocado a SignalCraft, que llega a la v0.3 con un buen salto:
+
+- Implementar corrección hacia adelante Hamming(7,4) capaz de curar bits dañados sin retransmitir.
+- Añadir entrelazador matricial (interleaver) contra ráfagas de ruido.
+- Añadir gráfica comparativa BER con y sin FEC en la Web App.
+
+Si os apetece probarlo y romperlo un poco, la demo interactiva corre entera en vuestro navegador (sin subir ningún archivo fuera):
+https://lucasmdg.github.io/rf-cyber-labs/apps/signalcraft/
+
+El repositorio con los módulos en Python y el changelog completo está aquí:
+https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/signalcraft
+
+Cualquier crítica constructiva sobre el enfoque o ideas para el próximo salto de versión son más que bienvenidas.
+
+#Telecomunicaciones #Radiofrecuencia #DSP #Python</description>
+    </item>
+    <item>
       <guid isPermaLink="false">release-protoscope-v0_1-20261222213859</guid>
       <title>ProtoScope v0.1 — MVP Disector diferencial de capturas hexadecimales + Inferencia automática de campos fijos, contadores y CRC (Demo Interactiva)</title>
       <link>https://lucasmdg.github.io/rf-cyber-labs/apps/protoscope/</link>
