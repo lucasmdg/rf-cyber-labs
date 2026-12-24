@@ -6,6 +6,32 @@
     <description>Lanzamientos e iteraciones continuas de productos de radiofrecuencia, redes y ciberseguridad defensiva.</description>
     <language>es-ES</language>
     <item>
+      <guid isPermaLink="false">release-orbitlink-v0_3-20261224212358</guid>
+      <title>OrbitLink v0.3 — Simulador de pases satelitales LEO (NOAA/ISS) + Curva Doppler SDR + Atenuación por lluvia (Demo Interactiva)</title>
+      <link>https://lucasmdg.github.io/rf-cyber-labs/apps/orbitlink/</link>
+      <comments>Pruébalo gratis en el navegador · Planificador visual de enlaces LoRa/UHF, perfil de terreno con zonas de Fresnel y Doppler LEO</comments>
+      <category>release</category>
+      <pubDate>Thu, 24 Dec 2026 21:23:58 GMT</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/lucasmdg/rf-cyber-labs/main/apps/orbitlink/cover_v0_3.jpg" length="240000" type="image/jpeg" />
+      <description>¿Por qué un enlace LoRa con línea de vista aparente cae en picado cuando roza el 60 % de la zona de Fresnel?
+
+Hoy acabo de subir OrbitLink a la versión v0.3. En lugar de meter un cambio pequeño, he aprovechado para juntar tres mejoras de las que de verdad hacen que la herramienta sea mucho más completa:
+
+- Cálculo de elevación y distancia slant-range en pases orbitales LEO (137/437 MHz).
+- Gráfica de desplazamiento Doppler instantáneo (±kHz) para corrección SDR.
+- Margen adicional por lluvia y gases.
+
+He dejado dos escenarios ya precargados en la web para que podáis probarlo en un clic desde el móvil o el ordenador y ver cómo responde la gráfica en directo:
+https://lucasmdg.github.io/rf-cyber-labs/apps/orbitlink/
+
+Y aquí están el código fuente en Python, la captura de esta versión y los tests:
+https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/orbitlink
+
+Cualquier crítica constructiva sobre el enfoque o ideas para el próximo salto de versión son más que bienvenidas.
+
+#Telecomunicaciones #Radiofrecuencia #LoRa #Python</description>
+    </item>
+    <item>
       <guid isPermaLink="false">release-packetlens-v0_3-20261224155211</guid>
       <title>PacketLens v0.3 — Motor de reglas Sigma-lite en navegador + Mapeo MITRE ATT&amp;CK + Línea temporal forense (Demo Interactiva)</title>
       <link>https://lucasmdg.github.io/rf-cyber-labs/apps/packetlens/</link>

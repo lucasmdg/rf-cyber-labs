@@ -13,8 +13,8 @@
     "17:30",
     "20:30"
   ],
-  "round_robin_index": 3,
-  "total_iterations_shipped": 15,
+  "round_robin_index": 4,
+  "total_iterations_shipped": 16,
   "products": [
     {
       "id": "signalcraft",
@@ -146,24 +146,37 @@
       "web_path": "docs/apps/orbitlink/index.html",
       "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/orbitlink/",
       "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/orbitlink",
-      "current_version": "v0.2",
+      "current_version": "v0.3",
       "complexity_tier": 2,
       "completed": [
         "v0.1: MVP Calculadora interactiva de radioenlace LoRa/UHF + visualizador de elipse de Fresnel",
-        "v0.2: Pérdidas por difracción en filo de cuchillo (Knife-Edge) con obstáculos editables"
+        "v0.2: Pérdidas por difracción en filo de cuchillo (Knife-Edge) con obstáculos editables",
+        "v0.3: Simulador de pases satelitales LEO (NOAA/ISS) + Curva Doppler SDR + Atenuación por lluvia"
       ],
       "backlog_upgrades": [
-        {
-          "target_version": "v0.3",
-          "tier": 2,
-          "title": "Simulador de pases satelitales LEO (NOAA/ISS) + Curva Doppler SDR + Atenuación por lluvia",
-          "spec": "1) Cálculo de elevación y distancia slant-range en pases orbitales LEO (137/437 MHz); 2) Gráfica de desplazamiento Doppler instantáneo (±kHz) para corrección SDR; 3) Margen adicional por lluvia y gases."
-        },
         {
           "target_version": "v0.4",
           "tier": 3,
           "title": "Dimensionador físico de antenas (Dipolo, Yagi-Uda, Helical) + Diagrama polar interactivo",
           "spec": "1) Cálculo exacto en milímetros de elementos radiantes, reflector y directores según frecuencia; 2) Renderizado en Canvas del diagrama polar de ganancia y ancho de haz; 3) Integración directa en el presupuesto de enlace."
+        },
+        {
+          "target_version": "v0.5",
+          "tier": 3,
+          "title": "Exportación firmada SHA-256 + Comparador diferencial Antes/Después + Modo Auditoría (v0.5)",
+          "spec": "1) Añadir firma de integridad SHA-256 en cada informe exportado; 2) Vista comparativa entre dos capturas o sesiones; 3) Validación defensiva frente a entradas malformadas."
+        },
+        {
+          "target_version": "v0.6",
+          "tier": 3,
+          "title": "Motor Batch multi-escenario + Benchmarks en vivo + Exportación JSON para CI/CD (v0.6)",
+          "spec": "1) Evaluación automática de múltiples escenarios de laboratorio en paralelo; 2) Medición en tiempo real de latencia de análisis; 3) Salida estructurada integrable en pipelines."
+        },
+        {
+          "target_version": "v0.7",
+          "tier": 3,
+          "title": "Políticas y umbrales configurables + Asistente de mitigación + Tests adversarios (v0.7)",
+          "spec": "1) Editor interactivo de umbrales de detección en cliente; 2) Guía paso a paso de remediación técnica por hallazgo; 3) Nuevos casos de borde en la suite de tests."
         }
       ]
     },

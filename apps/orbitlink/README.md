@@ -1,13 +1,17 @@
-# OrbitLink (`v0.2`)
+# OrbitLink (`v0.3`)
 
-<p align="center"><img src="cover.png" width="820" alt="OrbitLink v0.2"></p>
+<p align="center"><img src="cover.jpg" width="860" alt="OrbitLink v0.3 Hero"></p>
 
-**Web App en vivo:** [https://lucasmdg.github.io/rf-cyber-labs/apps/orbitlink/](https://lucasmdg.github.io/rf-cyber-labs/apps/orbitlink/)
+**Probar Web App interactiva en directo:** [https://lucasmdg.github.io/rf-cyber-labs/apps/orbitlink/](https://lucasmdg.github.io/rf-cyber-labs/apps/orbitlink/)
 
-## Qué aporta la versión `v0.2`
-**Pérdidas por difracción en filo de cuchillo (Knife-Edge) con obstáculos editables** — Permitir colocar obstáculos y curvatura terrestre (k=4/3) en el perfil del enlace, calculando el parámetro v de Fresnel-Kirchhoff y la atenuación adicional por difracción en dB.
+## Novedades de `v0.3` — Simulador de pases satelitales LEO (NOAA/ISS) + Curva Doppler SDR + Atenuación por lluvia
+1) Cálculo de elevación y distancia slant-range en pases orbitales LEO (137/437 MHz); 2) Gráfica de desplazamiento Doppler instantáneo (±kHz) para corrección SDR; 3) Margen adicional por lluvia y gases.
 
-## Ejecución rápida
+## Captura real de la interfaz (`v0.3`)
+
+<p align="center"><img src="screenshot_v0_3.png" width="820" alt="Captura UI OrbitLink v0.3"></p>
+
+## Ejecución del motor en Python
 ```bash
 python apps/orbitlink/orbitlink_engine.py
 ```
