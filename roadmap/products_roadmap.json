@@ -13,8 +13,8 @@
     "17:30",
     "20:30"
   ],
-  "round_robin_index": 2,
-  "total_iterations_shipped": 14,
+  "round_robin_index": 3,
+  "total_iterations_shipped": 15,
   "products": [
     {
       "id": "signalcraft",
@@ -102,24 +102,37 @@
       "web_path": "docs/apps/packetlens/index.html",
       "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/packetlens/",
       "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/packetlens",
-      "current_version": "v0.2",
-      "complexity_tier": 2,
+      "current_version": "v0.3",
+      "complexity_tier": 3,
       "completed": [
         "v0.1: MVP Lector binario .pcap puro (Python + JS ArrayBuffer) y detector de anomalías TCP/DNS",
-        "v0.2: Detector estadístico de Beaconing C2 por jitter temporal y análisis FFT de intervalos"
+        "v0.2: Detector estadístico de Beaconing C2 por jitter temporal y análisis FFT de intervalos",
+        "v0.3: Motor de reglas Sigma-lite en navegador + Mapeo MITRE ATT&CK + Línea temporal forense"
       ],
       "backlog_upgrades": [
-        {
-          "target_version": "v0.3",
-          "tier": 3,
-          "title": "Motor de reglas Sigma-lite en navegador + Mapeo MITRE ATT&CK + Línea temporal forense",
-          "spec": "1) Evaluador en cliente de reglas declarativas de detección sobre flujos de red; 2) Etiquetado automático de técnicas MITRE ATT&CK (T1071, T1046, T1048); 3) Línea temporal interactiva filtrable por severidad."
-        },
         {
           "target_version": "v0.4",
           "tier": 3,
           "title": "Extractor automático de IOCs + Cadena de custodia SHA-256 + Detector de ARP/DHCP anómalo",
           "spec": "1) Extracción limpia y deduplicada de IPs, dominios y puertos sospechosos; 2) Detección de respuestas DHCP/ARP suplantadas; 3) Exportación de paquete forense verificable con hash SHA-256."
+        },
+        {
+          "target_version": "v0.5",
+          "tier": 3,
+          "title": "Exportación firmada SHA-256 + Comparador diferencial Antes/Después + Modo Auditoría (v0.5)",
+          "spec": "1) Añadir firma de integridad SHA-256 en cada informe exportado; 2) Vista comparativa entre dos capturas o sesiones; 3) Validación defensiva frente a entradas malformadas."
+        },
+        {
+          "target_version": "v0.6",
+          "tier": 3,
+          "title": "Motor Batch multi-escenario + Benchmarks en vivo + Exportación JSON para CI/CD (v0.6)",
+          "spec": "1) Evaluación automática de múltiples escenarios de laboratorio en paralelo; 2) Medición en tiempo real de latencia de análisis; 3) Salida estructurada integrable en pipelines."
+        },
+        {
+          "target_version": "v0.7",
+          "tier": 3,
+          "title": "Políticas y umbrales configurables + Asistente de mitigación + Tests adversarios (v0.7)",
+          "spec": "1) Editor interactivo de umbrales de detección en cliente; 2) Guía paso a paso de remediación técnica por hallazgo; 3) Nuevos casos de borde en la suite de tests."
         }
       ]
     },

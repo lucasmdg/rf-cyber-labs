@@ -5,3 +5,6 @@
 
 ## v0.2 (2026-12-21) — Detector estadístico de Beaconing C2 por jitter temporal y análisis FFT de intervalos
 - Analizar series temporales entre conexiones salientes para cazar callbacks periódicos con jitter (beaconing) usando coeficiente de variación y periodicidad espectral, con gráfica interactiva de flujos.
+
+## v0.3 (2026-12-24) — Motor de reglas Sigma-lite en navegador + Mapeo MITRE ATT&CK + Línea temporal forense
+- 1) Evaluador en cliente de reglas declarativas de detección sobre flujos de red; 2) Etiquetado automático de técnicas MITRE ATT&CK (T1071, T1046, T1048); 3) Línea temporal interactiva filtrable por severidad.

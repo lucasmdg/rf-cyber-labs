@@ -6,6 +6,30 @@
     <description>Lanzamientos e iteraciones continuas de productos de radiofrecuencia, redes y ciberseguridad defensiva.</description>
     <language>es-ES</language>
     <item>
+      <guid isPermaLink="false">release-packetlens-v0_3-20261224155211</guid>
+      <title>PacketLens v0.3 — Motor de reglas Sigma-lite en navegador + Mapeo MITRE ATT&amp;CK + Línea temporal forense (Demo Interactiva)</title>
+      <link>https://lucasmdg.github.io/rf-cyber-labs/apps/packetlens/</link>
+      <comments>Pruébalo gratis en el navegador · Analizador forense local (Zero-Upload) de capturas .pcap, DNS Tunneling y beaconing C2</comments>
+      <category>release</category>
+      <pubDate>Thu, 24 Dec 2026 15:52:11 GMT</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/lucasmdg/rf-cyber-labs/main/apps/packetlens/cover_v0_3.jpg" length="240000" type="image/jpeg" />
+      <description>Nuevo paso adelante en PacketLens (v0.3). Me apetecía meterme con una parte técnicamente más seria del proyecto y dejarla funcionando tanto en el motor de Python como en la interfaz web:
+
+- Evaluador en cliente de reglas declarativas de detección sobre flujos de red.
+- Etiquetado automático de técnicas MITRE ATT&amp;CK (T1071, T1046, T1048).
+- Línea temporal interactiva filtrable por severidad.
+
+Si os apetece probarlo y romperlo un poco, la demo interactiva corre entera en vuestro navegador (sin subir ningún archivo fuera):
+https://lucasmdg.github.io/rf-cyber-labs/apps/packetlens/
+
+El repositorio con los módulos en Python y el changelog completo está aquí:
+https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/packetlens
+
+Si trabajáis con esto en el día a día y se os ocurre algún caso raro o mejora para meter en la siguiente versión, os leo encantado.
+
+#Ciberseguridad #BlueTeam #Redes #Python</description>
+    </item>
+    <item>
       <guid isPermaLink="false">release-netconfigguard-v0_3-20261223212735</guid>
       <title>NetConfigGuard v0.3 — Analizador semántico de ACLs sombreadas + Mapa visual de VLANs + Detector de Trunks abiertos (Demo Interactiva)</title>
       <link>https://lucasmdg.github.io/rf-cyber-labs/apps/netconfigguard/</link>

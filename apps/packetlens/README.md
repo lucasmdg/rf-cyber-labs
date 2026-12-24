@@ -1,13 +1,17 @@
-# PacketLens (`v0.2`)
+# PacketLens (`v0.3`)
 
-<p align="center"><img src="cover.png" width="820" alt="PacketLens v0.2"></p>
+<p align="center"><img src="cover.jpg" width="860" alt="PacketLens v0.3 Hero"></p>
 
-**Web App en vivo:** [https://lucasmdg.github.io/rf-cyber-labs/apps/packetlens/](https://lucasmdg.github.io/rf-cyber-labs/apps/packetlens/)
+**Probar Web App interactiva en directo:** [https://lucasmdg.github.io/rf-cyber-labs/apps/packetlens/](https://lucasmdg.github.io/rf-cyber-labs/apps/packetlens/)
 
-## Qué aporta la versión `v0.2`
-**Detector estadístico de Beaconing C2 por jitter temporal y análisis FFT de intervalos** — Analizar series temporales entre conexiones salientes para cazar callbacks periódicos con jitter (beaconing) usando coeficiente de variación y periodicidad espectral, con gráfica interactiva de flujos.
+## Novedades de `v0.3` — Motor de reglas Sigma-lite en navegador + Mapeo MITRE ATT&CK + Línea temporal forense
+1) Evaluador en cliente de reglas declarativas de detección sobre flujos de red; 2) Etiquetado automático de técnicas MITRE ATT&CK (T1071, T1046, T1048); 3) Línea temporal interactiva filtrable por severidad.
 
-## Ejecución rápida
+## Captura real de la interfaz (`v0.3`)
+
+<p align="center"><img src="screenshot_v0_3.png" width="820" alt="Captura UI PacketLens v0.3"></p>
+
+## Ejecución del motor en Python
 ```bash
 python apps/packetlens/packetlens_engine.py
 ```
