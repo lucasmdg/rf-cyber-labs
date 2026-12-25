@@ -6,6 +6,30 @@
     <description>Lanzamientos e iteraciones continuas de productos de radiofrecuencia, redes y ciberseguridad defensiva.</description>
     <language>es-ES</language>
     <item>
+      <guid isPermaLink="false">release-artifactshield-v0_2-20261225155538</guid>
+      <title>ArtifactShield v0.2 — Extractor forense de IOCs/Strings + Detector de secciones UPX/Packed + Huellas SHA-256 (Demo Interactiva)</title>
+      <link>https://lucasmdg.github.io/rf-cyber-labs/apps/artifactshield/</link>
+      <comments>Pruébalo gratis en el navegador · Inspector local de binarios, mapa de calor de entropía, Magic Bytes y auditoría criptográfica</comments>
+      <category>release</category>
+      <pubDate>Fri, 25 Dec 2026 15:55:38 GMT</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/lucasmdg/rf-cyber-labs/main/apps/artifactshield/cover_v0_2.jpg" length="240000" type="image/jpeg" />
+      <description>Una de las cosas que más estoy disfrutando de mantener estas aplicaciones vivas es volver sobre el código unos días después y subirles el listón. Hoy le ha tocado a ArtifactShield, que llega a la v0.2 con un buen salto:
+
+- Extracción segura sin ejecución de URLs, IPs, rutas y APIs sensibles en binarios.
+- Heurística de empaquetado por saltos de entropía (&gt;7.2 bits/byte).
+- Resumen criptográfico verificable.
+
+Si os apetece probarlo y romperlo un poco, la demo interactiva corre entera en vuestro navegador (sin subir ningún archivo fuera):
+https://lucasmdg.github.io/rf-cyber-labs/apps/artifactshield/
+
+El repositorio con los módulos en Python y el changelog completo está aquí:
+https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/artifactshield
+
+¿Qué le añadiríais vosotros para la próxima versión? Tomo nota de cualquier sugerencia.
+
+#Ciberseguridad #AnalisisForense #DesarrolloSeguro #Python</description>
+    </item>
+    <item>
       <guid isPermaLink="false">release-orbitlink-v0_3-20261224212358</guid>
       <title>OrbitLink v0.3 — Simulador de pases satelitales LEO (NOAA/ISS) + Curva Doppler SDR + Atenuación por lluvia (Demo Interactiva)</title>
       <link>https://lucasmdg.github.io/rf-cyber-labs/apps/orbitlink/</link>
