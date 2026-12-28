@@ -6,6 +6,27 @@
     <description>Lanzamientos e iteraciones continuas de productos de radiofrecuencia, redes y ciberseguridad defensiva.</description>
     <language>es-ES</language>
     <item>
+      <guid isPermaLink="false">release-subghzdecoder-v0_1-20261228192052</guid>
+      <title>Por qué un mando RF de código fijo cae en 1 captura y cómo lo frena un Rolling Code · SubGhzDecoder v0.1</title>
+      <link>https://lucasmdg.github.io/rf-cyber-labs/apps/subghzdecoder/</link>
+      <comments>Simulador interactivo abierto + código en Python · Seguridad RF Sub-GHz (433.92 / 868 MHz), OOK/Manchester &amp; Rolling Codes</comments>
+      <category>release</category>
+      <pubDate>Mon, 28 Dec 2026 19:20:52 GMT</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/lucasmdg/rf-cyber-labs/main/apps/subghzdecoder/cover_v0_1.jpg" length="245000" type="image/jpeg" />
+      <description>Esa sensación cuando, en el laboratorio, conectas un sintonizador 433.92 MHz a tu osciloscopio y ves que un mando "clásico" abre la puerta con un solo pulso grabado. No necesitas descifrar la clave; la señal es OOK (On-Off Keying) puro, 24 bits fijos, PWM simple. Capturas 350 microsegundos de radiofrecuencia y ya tienes la firma clonada. La vulnerabilidad es matemáticamente trivial porque no hay estado, solo repetición.
+
+Ahora, cambia a un sistema moderno con Rolling Code. Aquí la física cambia: llevan un número de serie de 48 bits y un contador sincronizado de 16 bits. El receptor no acepta el código que llegó; exige que el contador esté exactamente un paso por delante. Si el mando lleva 5 pulsaciones, el receptor espera el 6. Si capturas el código actual, este fue válido hace un milisegundo; para el sistema, ya es "pasado" y se descarta. Para clonarlo, el atacante tendría que adelantar el contador del receptor físicamente, lo que genera un desincronización que bloquea el sistema hasta que se re-sincroniza, usualmente con una secuencia de "aprendizaje" que el usuario hace manualmente.
+
+He actualizado mi proyecto SubGhzDecoder (v0.1) para que simule exactamente esto. Tiene un comparador interactivo que te deja ver, en tiempo real, cómo un tren de pulsos fijo se clona en milisegundos, mientras que el modelo de Rolling Code bloquea cualquier trama que no esté dentro de la ventana futura de ±256 pulsaciones. También incluye una demo defensiva de ataques RollJam y por qué el Challenge-Response bidireccional es la única forma de romper el ciclo de replay sin bloquear al usuario legítimo.
+
+Si quieres jugar con los parámetros y ver la diferencia de entropía entre un código fijo y uno sincronizado, aquí tienes las herramientas:
+
+Simulador interactivo en navegador: https://lucasmdg.github.io/rf-cyber-labs/apps/subghzdecoder/
+Código y tests en GitHub: https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/subghzdecoder
+
+¿Habéis tenido casos en vuestros proyectos donde un mando "universal" terminó funcionando por OOK fijo y dejasteis el sistema vulnerable? #Radiofrecuencia #Ciberseguridad #SubGHz #Python</description>
+    </item>
+    <item>
       <guid isPermaLink="false">release-fiberbudget-v0_1-20261228114731</guid>
       <title>Empalme perfecto vs conector sucio a 4.2 km en un OTDR · FiberBudget v0.1</title>
       <link>https://lucasmdg.github.io/rf-cyber-labs/apps/fiberbudget/</link>

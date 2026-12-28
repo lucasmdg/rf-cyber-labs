@@ -13,8 +13,8 @@
     "17:30",
     "20:30"
   ],
-  "round_robin_index": 9,
-  "total_iterations_shipped": 18,
+  "round_robin_index": 10,
+  "total_iterations_shipped": 19,
   "products": [
     {
       "id": "signalcraft",
@@ -373,21 +373,35 @@
       "web_path": "docs/apps/subghzdecoder/index.html",
       "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/subghzdecoder/",
       "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/subghzdecoder",
-      "current_version": "planned",
+      "current_version": "v0.1",
       "complexity_tier": 1,
-      "completed": [],
+      "completed": [
+        "v0.1: Decodificador de trenes de pulsos OOK/Manchester + Comparador interactivo Código Fijo vs Rolling Code"
+      ],
       "backlog_upgrades": [
-        {
-          "target_version": "v0.1",
-          "tier": 1,
-          "title": "Decodificador de trenes de pulsos OOK/Manchester + Comparador interactivo Código Fijo vs Rolling Code",
-          "spec": "1) Reconstructor de tiempos de pulso (µs) y decodificación Manchester/PWM sobre capturas simuladas de 433.92 MHz; 2) Simulador visual de ventana deslizante anti-replay de 16 bits; 3) Demostración defensiva de por qué fallan los contadores desincronizados o ataques tipo RollJam y cómo mitigarlos con Challenge-Response bidireccional."
-        },
         {
           "target_version": "v0.2",
           "tier": 2,
           "title": "Decodificador de sensores meteorológicos ISM 433 MHz + Verificación LFSR CRC-8",
           "spec": "1) Desentramado de telemetría real de estaciones de temperatura/humedad ISM con validación CRC-8 polinomial; 2) Medidor de deriva de reloj y jitter de símbolo; 3) Inspector visual de ráfagas en Canvas."
+        },
+        {
+          "target_version": "v0.3",
+          "tier": 3,
+          "title": "Exportación forense firmada SHA-256 + Comparador diferencial A/B en vivo (v0.3)",
+          "spec": "1) Firma criptográfica SHA-256 verificable en cada informe exportado; 2) Comparación lado a lado entre dos capturas o parámetros; 3) Endurecimiento frente a entradas truncadas."
+        },
+        {
+          "target_version": "v0.4",
+          "tier": 3,
+          "title": "Simulación Monte Carlo multi-escenario + Telemetría de latencia y SNR límite (v0.4)",
+          "spec": "1) Barrido paramétrico automático para localizar el umbral exacto de fallo físico o detección; 2) Gráfica de sensibilidad en tiempo real; 3) Exportación JSON limpia para CI."
+        },
+        {
+          "target_version": "v0.5",
+          "tier": 3,
+          "title": "Motor de reglas personalizables en navegador + Diagnóstico guiado paso a paso (v0.5)",
+          "spec": "1) Ajuste interactivo de umbrales físicos y políticas de seguridad en cliente; 2) Explicación automática de causa raíz y mitigación; 3) Suite ampliada de tests de borde."
         }
       ]
     },
