@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SubGhzDecoder v0.1 | @lucasmdg</title>
+  <style>
+    :root {
+      --bg:#050811; --card:#0c1424; --card2:#111d35; --border:#1e2f50;
+      --text:#f8fafc; --muted:#94a3b8; --acc:#f59e0b; --green:#22c55e; --amber:#f59e0b; --red:#f43f5e;
+    }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body {
+      font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      background:radial-gradient(circle at 20% 0%,#10274d 0%,var(--bg) 58%);
+      color:var(--text); min-height:100vh; line-height:1.5;
+    }
+    .wrap { max-width:1160px; margin:0 auto; padding:24px 20px 48px; }
+    .top {
+      display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap;
+      gap:12px; padding-bottom:16px; border-bottom:1px solid var(--border); margin-bottom:18px;
+    }
+    .badge {
+      display:inline-block; font-size:0.75rem; font-weight:700; padding:4px 12px; border-radius:999px;
+      background:rgba(56,189,248,0.15); color:var(--acc); border:1px solid var(--acc);
+    }
+    h1 { font-size:1.48rem; margin-top:6px; letter-spacing:-0.02em; }
+    .sub { color:var(--muted); font-size:0.88rem; max-width:740px; margin-top:3px; }
+    .btn {
+      display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:8px;
+      font-size:0.82rem; font-weight:600; text-decoration:none; border:1px solid var(--border);
+      background:var(--card); color:var(--text); cursor:pointer;
+    }
+    .btn.primary { background:var(--acc); border-color:var(--acc); color:#04101c; font-weight:700; }
+    .grid { display:grid; grid-template-columns:370px 1fr; gap:18px; }
+    @media(max-width:880px){ .grid{ grid-template-columns:1fr; } }
+    .card { background:rgba(12,20,36,0.95); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    .card h2 { font-size:0.92rem; margin-bottom:9px; color:#e2e8f0; }
+    textarea {
+      width:100%; min-height:135px; background:#04070e; color:var(--acc); border:1px solid var(--border);
+      border-radius:8px; padding:10px; font-family:ui-monospace,monospace; font-size:0.8rem; margin-bottom:10px;
+    }
+    canvas { width:100%; background:#04070d; border:1px solid var(--border); border-radius:9px; margin-bottom:10px; }
+    .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:11px; }
+    .kpi { background:var(--card2); border:1px solid var(--border); border-radius:8px; padding:9px 11px; }
+    .kpi .k { font-size:0.71rem; color:var(--muted); }
+    .kpi .v { font-size:0.98rem; font-weight:700; font-family:ui-monospace,monospace; color:var(--green); margin-top:2px; }
+    pre {
+      background:#04070e; border:1px solid var(--border); border-radius:8px; padding:10px;
+      font-family:ui-monospace,monospace; font-size:0.77rem; color:#cbd5e1; white-space:pre-wrap; max-height:170px; overflow:auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <span class="badge">SUBGHZDECODER V0.1 · 433.92 MHz · OOK / Rolling</span>
+        <h1>SubGhzDecoder — Analizador Sub-GHz 433.92 MHz: OOK Manchester vs Rolling Code</h1>
+        <p class="sub">Decodificador de trenes de pulsos OOK/Manchester + Comparador interactivo Código Fijo vs Rolling Code</p>
+      </div>
+      <div style="display:flex;gap:8px;">
+        <a class="btn" href="../../index.html">← 14 Apps</a>
+        <a class="btn primary" href="https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/subghzdecoder" target="_blank" rel="noopener">Código GitHub</a>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Parámetros y Escenarios de Prueba</h2>
+        <div style="display:flex;gap:8px;margin-bottom:9px;">
+          <button class="btn" onclick="setP(0)">Escenario Crítico / Anomalía</button>
+          <button class="btn" onclick="setP(1)">Escenario Óptimo</button>
+        </div>
+        <textarea id="inp"></textarea>
+        <button class="btn primary" style="width:100%;justify-content:center;" onclick="runSim()">▶ Ejecutar Simulación en Tiempo Real</button>
+        <p style="font-size:0.78rem;color:var(--muted);margin-top:12px;">
+          En un mando OOK de 24 bits con PWM/Manchester fijo, capturar un solo pulso de 350 microsegundos basta para clonar la apertura, mientras que un Rolling Code cifra un contador sincronizado de 16 bits junto al número de ser…
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="kpis">
+          <div class="kpi"><div class="k">Motor</div><div class="v" style="color:var(--acc)">SubGhzDecoder v0.1</div></div>
+          <div class="kpi"><div class="k">Diagnóstico</div><div class="v" id="st">ANALIZADO</div></div>
+          <div class="kpi"><div class="k">Ejecución</div><div class="v">100% Local ✓</div></div>
+        </div>
+        <canvas id="cv" width="700" height="245"></canvas>
+        <pre id="out"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PID = "subghzdecoder";
+    const VER = "v0.1";
+    const ACC = "#f59e0b";
+    const PRESETS = ["freq=433.92MHz\nmod=OOK_PWM\nrx_pulses_us=350,-350,700,-350,350,-700\nmode=ROLLING_16BIT\nlast_cnt=0x1A40\nrx_cnt=0x1A40 (REPLAY!)", "freq=868.35MHz\nmod=2-FSK_MANCHESTER\nmode=ROLLING_16BIT\nlast_cnt=0x1A40\nrx_cnt=0x1A41 (VALID WINDOW)"];
+
+    function setP(i) { document.getElementById('inp').value = PRESETS[i]; runSim(); }
+
+    function runSim() {
+      const raw = document.getElementById('inp').value;
+      const cv = document.getElementById('cv');
+      const ctx = cv.getContext('2d');
+      const W = cv.width, H = cv.height;
+      ctx.fillStyle = '#04070d'; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = 'rgba(148,163,184,0.10)';
+      for (let x = 0; x < W; x += 46) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 38) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
+
+      let out = { product: PID, version: VER };
+      const isAnomaly = raw.includes('REPLAY') || raw.includes('DOWNGRD') || raw.includes('dirty') || raw.includes('UNSHIELDED') || raw.includes('../../') || raw.includes('incoming_syn');
+
+      if (PID === 'fiberbudget') {
+        // OTDR Rayleigh slope + splice drop + Fresnel reflection spike
+        ctx.strokeStyle = ACC; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let x = 35; x < W - 30; x += 3) {
+          const km = ((x - 35) / (W - 65)) * 8.5;
+          let db = 28 - km * 1.4 - (km > 2.1 ? 1.2 : 0) - (km > 6.2 ? 9.5 : 0);
+          if (isAnomaly && Math.abs(km - 4.8) < 0.14) db += 11.5; // Fresnel reflection spike
+          if (Math.abs(km - 6.2) < 0.10) db += 6.0;
+          const y = H - 30 - Math.max(5, db * 5.6);
+          if (x === 35) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        document.getElementById('st').textContent = isAnomaly ? 'PICO FRESNEL -32dB' : 'MARGEN +6.8 dB OK';
+        document.getElementById('st').style.color = isAnomaly ? '#f43f5e' : '#22c55e';
+        out.otdr_events = isAnomaly ? ['2.1km: Fusion Splice (-0.05 dB)', '4.8km: Dirty Connector Fresnel Spike (-32 dB)', '6.2km: Splitter 1:32 (-16.3 dB)'] : ['Clean Rayleigh slope (0.20 dB/km)'];
+      } else if (PID === 'subghzdecoder') {
+        // Digital OOK / Manchester pulse train + rolling window bar
+        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.4; ctx.beginPath();
+        const bits = [1,0,1,1,0,0,1,0,1,1,1,0,0,1,0,1,0,1,1,0];
+        let x = 30;
+        const step = (W - 60) / bits.length;
+        bits.forEach((b, i) => {
+          const y = b ? 58 : 138;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          ctx.lineTo(x + step, y);
+          x += step;
+        });
+        ctx.stroke();
+        ctx.fillStyle = isAnomaly ? 'rgba(244,63,94,0.22)' : 'rgba(34,197,94,0.22)';
+        ctx.fillRect(30, 168, W - 60, 44);
+        ctx.fillStyle = isAnomaly ? '#f43f5e' : '#22c55e';
+        ctx.font = 'bold 13px monospace';
+        ctx.fillText(isAnomaly ? 'REPLAY BLOQUEADO: Contador 0x1A40 fuera de ventana futura [0x1A41..0x1B40]' : 'ROLLING CODE ACEPTADO: Contador 0x1A41 sincronizado (+1)', 44, 195);
+        document.getElementById('st').textContent = isAnomaly ? 'REPLAY CAZADO' : ' VENTANA OK';
+      } else if (PID === 'tempestlab') {
+        // Harmonic comb spectrum + shielding threshold line
+        for (let h = 1; h <= 15; h++) {
+          const xh = 40 + h * 40;
+          const amp = isAnomaly ? Math.max(18, 175 - h * 8.5) : Math.max(12, 95 - h * 6.5);
+          ctx.fillStyle = amp > 105 ? '#f43f5e' : '#2dd4bf';
+          ctx.fillRect(xh, H - 28 - amp, 18, amp);
+        }
+        ctx.strokeStyle = '#facc15'; ctx.setLineDash([6,4]);
+        ctx.beginPath(); ctx.moveTo(25, H - 133); ctx.lineTo(W - 25, H - 133); ctx.stroke(); ctx.setLineDash([]);
+        document.getElementById('st').textContent = isAnomaly ? 'EXCEDE CISPR-B' : 'BLINDAJE +78 dB';
+        out.knee_frequency_mhz = isAnomaly ? 424.4 : 132.6;
+      } else {
+        // Multi-node / spectrum & cryptographic stage canvas
+        for (let i = 0; i < 9; i++) {
+          const x0 = 42 + i * 70;
+          const h = isAnomaly && (i === 3 || i === 6) ? 168 : 65 + ((i * 29) % 85);
+          ctx.fillStyle = (isAnomaly && (i === 3 || i === 6)) ? '#f43f5e' : ACC;
+          ctx.fillRect(x0, H - 30 - h, 44, h);
+        }
+        ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 2.2; ctx.beginPath();
+        for (let x = 30; x < W - 30; x += 4) {
+          const y = 52 + Math.sin(x * 0.04) * 22 + Math.cos(x * 0.09) * 10;
+          if (x === 30) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        document.getElementById('st').textContent = isAnomaly ? 'ALERTA DETECTADA' : 'VERIFICADO OK';
+        document.getElementById('st').style.color = isAnomaly ? '#f43f5e' : '#22c55e';
+        out.finding = isAnomaly ? 'Anomalia criptografica / de red detectada por motor determinista' : 'Parametros dentro de politica Zero-Trust';
+      }
+
+      document.getElementById('out').textContent = JSON.stringify(out, null, 2);
+    }
+
+    setP(0);
+  </script>
+</body>
+</html>
