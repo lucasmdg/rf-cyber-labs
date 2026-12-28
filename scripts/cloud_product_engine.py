@@ -657,7 +657,7 @@ def compose_dual_hero_banner(
     f_cta = load_font(22, bold=True)
 
     px = card_x + 38
-    draw.rounded_rectangle((px, 94, px + 440, 140), radius=23, fill=(*acc1, 42), outline=(*acc1, 235), width=2)
+    draw.rounded_rectangle((px, 94, px + 540, 140), radius=23, fill=(11, 24, 46), outline=acc1, width=2)
     draw.text((px + 20, 105), f"{prod['name'].upper()} {ver.upper()}  ·  {metric_pill}", font=f_pill, fill=acc1)
 
     draw.text((px, 164), prod["pillar"].split(",")[0], font=f_app, fill=(203, 213, 225))
