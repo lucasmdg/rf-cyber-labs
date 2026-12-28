@@ -13,8 +13,8 @@
     "17:30",
     "20:30"
   ],
-  "round_robin_index": 8,
-  "total_iterations_shipped": 17,
+  "round_robin_index": 9,
+  "total_iterations_shipped": 18,
   "products": [
     {
       "id": "signalcraft",
@@ -341,16 +341,12 @@
       "web_path": "docs/apps/fiberbudget/index.html",
       "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/fiberbudget/",
       "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/fiberbudget",
-      "current_version": "planned",
+      "current_version": "v0.1",
       "complexity_tier": 1,
-      "completed": [],
+      "completed": [
+        "v0.1: Traza OTDR interactiva (Rayleigh + Fresnel) + Presupuesto óptico GPON Clase B+/C+ con splitters 1:32 y 1:64"
+      ],
       "backlog_upgrades": [
-        {
-          "target_version": "v0.1",
-          "tier": 1,
-          "title": "Traza OTDR interactiva (Rayleigh + Fresnel) + Presupuesto óptico GPON Clase B+/C+ con splitters 1:32 y 1:64",
-          "spec": "1) Simulador físico de curva OTDR en dB frente a distancia con empalmes de fusión (0.05 dB), conectores SC/APC, macrocurvaturas y corte final; 2) Cálculo de margen de potencia OLT-ONT en 1490 nm / 1310 nm con splitters ópticos; 3) Diagnóstico automático de zonas muertas de evento y atenuación."
-        },
         {
           "target_version": "v0.2",
           "tier": 2,

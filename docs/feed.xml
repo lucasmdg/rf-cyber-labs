@@ -6,6 +6,27 @@
     <description>Lanzamientos e iteraciones continuas de productos de radiofrecuencia, redes y ciberseguridad defensiva.</description>
     <language>es-ES</language>
     <item>
+      <guid isPermaLink="false">release-fiberbudget-v0_1-20261228114731</guid>
+      <title>Empalme perfecto vs conector sucio a 4.2 km en un OTDR · FiberBudget v0.1</title>
+      <link>https://lucasmdg.github.io/rf-cyber-labs/apps/fiberbudget/</link>
+      <comments>Simulador interactivo abierto + código en Python · Comunicaciones Ópticas FTTH/GPON, Reflectometría OTDR &amp; Fotónica</comments>
+      <category>release</category>
+      <pubDate>Mon, 28 Dec 2026 11:47:31 GMT</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/lucasmdg/rf-cyber-labs/main/apps/fiberbudget/cover_v0_1.jpg" length="245000" type="image/jpeg" />
+      <description>¿Alguna vez te has parado a pensar cómo "ve" un OTDR lo que pasa dentro de un cable de fibra? 
+
+Hablemos del fenómeno real que ocurre a 1550 nm. En fibra monomodo G.652D, la luz sufre retrodispersión de Rayleigh continua, aproximadamente 0,20 dB/km a esta longitud de onda. Esta dispersión de fondo es la que permite "ver" la fibra, pero también esconde los pequeños detalles.
+
+Aquí está la clave técnica: Un empalme por fusión de 0,05 dB queda como un escalón casi imperceptible en la curva. Es tan pequeño que se disuelve en el fondo de Rayleigh. Sin embargo, un conector sucio o un corte aire-vidrio genera una reflexión de Fresnel de más de -35 dB. ¡Eso sí que es un "golpe"! Esa energía vuelve hacia el fuente y ciega el fotodiodo receptor, creando una zona muerta de varios metros donde nada se ve.
+
+Hoy he plasmado esto en la versión v0.1 de FiberBudget. El simulador traza la curva OTDR interactiva diferenciando con precisión el fondo de Rayleigh (-0,20 dB/km) frente a eventos de Fresnel agresivos. Puedes ver cómo un empalme de 0,05 dB apenas mueve la aguja, mientras que un conector SC/APC sucio colapsa la señal instantáneamente. Además, incluye cálculo de margen OLT-ONT con splitters 1:32 y 1:64, y diagnóstico automático de zonas muertas.
+
+ Simulador interactivo en navegador: https://lucasmdg.github.io/rf-cyber-labs/apps/fiberbudget/
+ Código y tests en GitHub: https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/fiberbudget
+
+¿Habéis trabajado alguna vez con curvas OTDR donde un evento tan pequeño como 0,05 dB pasa desapercibido? ¿Cómo lo solucionáis en campo? #FibraOptica #FTTH #Telecomunicaciones #Python</description>
+    </item>
+    <item>
       <guid isPermaLink="false">release-artifactshield-v0_2-20261225155538</guid>
       <title>ArtifactShield v0.2 — Extractor forense de IOCs/Strings + Detector de secciones UPX/Packed + Huellas SHA-256 (Demo Interactiva)</title>
       <link>https://lucasmdg.github.io/rf-cyber-labs/apps/artifactshield/</link>
