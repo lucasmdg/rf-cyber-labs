@@ -1,0 +1,53 @@
+{
+  "timestamp_utc": "2026-12-28T11:46:33.393777+00:00",
+  "results": [
+    {
+      "app": "artifactshield",
+      "version": "v0.2",
+      "mean_exec_ms": 0.0035,
+      "output_sha256_16": "354fb6d0839a6017"
+    },
+    {
+      "app": "echoradar",
+      "version": "v0.1",
+      "mean_exec_ms": 0.0094,
+      "output_sha256_16": "22d3be972e7223d2"
+    },
+    {
+      "app": "meshsim",
+      "version": "v0.1",
+      "mean_exec_ms": 0.0029,
+      "output_sha256_16": "35d2ada0ace9fed6"
+    },
+    {
+      "app": "netconfigguard",
+      "version": "v0.3",
+      "mean_exec_ms": 0.0306,
+      "output_sha256_16": "6aa358ac7d3bd3a9"
+    },
+    {
+      "app": "orbitlink",
+      "version": "v0.3",
+      "mean_exec_ms": 0.0334,
+      "output_sha256_16": "d505abec9c77a9c9"
+    },
+    {
+      "app": "packetlens",
+      "version": "v0.3",
+      "mean_exec_ms": 0.0298,
+      "output_sha256_16": "82e7f9e9e32a3a6a"
+    },
+    {
+      "app": "protoscope",
+      "version": "v0.1",
+      "mean_exec_ms": 0.0184,
+      "output_sha256_16": "bb7bb557c8d817e3"
+    },
+    {
+      "app": "signalcraft",
+      "version": "v0.3",
+      "mean_exec_ms": 0.0041,
+      "output_sha256_16": "5c38b44230d43ea7"
+    }
+  ]
+}

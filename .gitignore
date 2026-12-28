@@ -5,4 +5,8 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
+.last_release_meta.json
+.last_bench_file
 venv/
+.last_release_meta.json
+.last_bench_file

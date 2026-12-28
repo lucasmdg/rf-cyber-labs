@@ -13,7 +13,7 @@
     "17:30",
     "20:30"
   ],
-  "round_robin_index": 5,
+  "round_robin_index": 8,
   "total_iterations_shipped": 17,
   "products": [
     {
@@ -46,7 +46,9 @@
           "title": "Autenticación HMAC anti-replay + Lector Drag & Drop de capturas .wav + Modelo STRIDE",
           "spec": "1) Firma ligera truncada con contador monotónico contra ataques replay en radio; 2) Decodificador offline arrastrando archivos .wav al navegador; 3) Documentación de amenazas STRIDE."
         }
-      ]
+      ],
+      "cover_short_hook": "Curar bits rotos en pleno vuelo RF con Hamming(7,4) sin retransmitir",
+      "deep_tech_insight": "En enlaces de radio sin canal de retorno no puedes pedir retransmisión: al añadir 3 bits de paridad cruzada por cada 4 bits de datos con Hamming(7,4) y mezclar su orden con un interleaver matricial, una ráfaga de interferencia se reparte entre distintos bloques y el síndrome binario corrige cada bit invertido al vuelo."
     },
     {
       "id": "netconfigguard",
@@ -90,7 +92,9 @@
           "title": "Políticas y umbrales configurables + Asistente de mitigación + Tests adversarios (v0.7)",
           "spec": "1) Editor interactivo de umbrales de detección en cliente; 2) Guía paso a paso de remediación técnica por hallazgo; 3) Nuevos casos de borde en la suite de tests."
         }
-      ]
+      ],
+      "cover_short_hook": "Cómo un switch sin DAI ni DHCP Snooping cae ante ARP Spoofing en segundos",
+      "deep_tech_insight": "La tabla ARP de cualquier sistema operativo acepta respuestas gratuitas sin autenticar: si el switch de acceso no cruza las tramas ARP contra la base de datos de concesiones legítimas (DHCP Snooping Binding Table) mediante Dynamic ARP Inspection, basta un paquete Capa 2 para redirigir todo el tráfico de la VLAN."
     },
     {
       "id": "packetlens",
@@ -134,7 +138,9 @@
           "title": "Políticas y umbrales configurables + Asistente de mitigación + Tests adversarios (v0.7)",
           "spec": "1) Editor interactivo de umbrales de detección en cliente; 2) Guía paso a paso de remediación técnica por hallazgo; 3) Nuevos casos de borde en la suite de tests."
         }
-      ]
+      ],
+      "cover_short_hook": "Cazar exfiltración DNS y Beaconing C2 oculto con entropía y FFT",
+      "deep_tech_insight": "Los dominios humanos normales (api.ejemplo.es) rondan los 2.5-3.1 bits de entropía de Shannon, mientras que codificar datos robados en Base32/Hex dentro de subdominios dispara la entropía por encima de 4.2 bits y genera intervalos periódicos que resaltan como un pico limpio al aplicar una FFT sobre los tiempos entre paquetes."
     },
     {
       "id": "orbitlink",
@@ -178,7 +184,9 @@
           "title": "Políticas y umbrales configurables + Asistente de mitigación + Tests adversarios (v0.7)",
           "spec": "1) Editor interactivo de umbrales de detección en cliente; 2) Guía paso a paso de remediación técnica por hallazgo; 3) Nuevos casos de borde en la suite de tests."
         }
-      ]
+      ],
+      "cover_short_hook": "Por qué tener línea de vista visual NO garantiza que funcione un radioenlace",
+      "deep_tech_insight": "Las ondas de radio no viajan como un puntero láser infinito sino ocupando un volumen elipsoidal (zonas de Fresnel): si un edificio o colina invade más del 40 % del radio de la primera zona de Fresnel —aunque las antenas se vean entre sí—, las reflexiones desfasadas cancelan parcialmente la señal directa por difracción Knife-Edge."
     },
     {
       "id": "artifactshield",
@@ -221,7 +229,9 @@
           "title": "Políticas y umbrales configurables + Asistente de mitigación + Tests adversarios (v0.6)",
           "spec": "1) Editor interactivo de umbrales de detección en cliente; 2) Guía paso a paso de remediación técnica por hallazgo; 3) Nuevos casos de borde en la suite de tests."
         }
-      ]
+      ],
+      "cover_short_hook": "Detectar binarios camuflados y payloads cifrados mirando Magic Bytes y entropía",
+      "deep_tech_insight": "Cambiar la extensión de un ejecutable `.exe` a `.pdf` engaña al icono del sistema, pero nunca a los primeros bytes del fichero (`4D 5A` de cabecera DOS/PE frente a `25 50 44 46` de PDF) ni al mapa de entropía por bloques, donde el código comprimido o cifrado roza los 7.95 bits por byte frente a los ~5.0 del texto normal."
     },
     {
       "id": "echoradar",
@@ -251,7 +261,9 @@
           "title": "Detector CFAR adaptativo contra falsas alarmas + Modo sonar multi-objetivo",
           "spec": "1) Umbral adaptativo Cell-Averaging CFAR que se ajusta solo al piso de ruido acústico; 2) Seguimiento simultáneo de hasta 4 blancos con trazado de trayectoria; 3) Exportación de telemetría en JSON/CSV."
         }
-      ]
+      ],
+      "cover_short_hook": "Convertir el altavoz y micro de un portátil en un radar FMCW de centímetros",
+      "deep_tech_insight": "Emitiendo un barrido lineal de frecuencia (chirp FMCW de 16 a 20 kHz en 40 ms) y multiplicando el eco recibido por la señal transmitida, el retardo acústico de ida y vuelta se transforma directamente en una frecuencia de batido proporcional a la distancia, ganando más de 20 dB de relación señal-ruido frente a un pulso simple."
     },
     {
       "id": "meshsim",
@@ -281,7 +293,9 @@
           "title": "Cifrado de canal AES-CTR en malla + Detección de nodos egoístas o jamming localizado",
           "spec": "1) Simulador de aislamiento de zonas bajo interferencia RF (jamming) con rutas alternativas automáticas; 2) Inspección de cabeceras cifradas vs metadatos en claro; 3) Planificador óptimo de ubicación para un nodo repetidor solar."
         }
-      ]
+      ],
+      "cover_short_hook": "El límite físico del 1 % Duty-Cycle que decide si una malla LoRa sobrevive",
+      "deep_tech_insight": "En la banda libre europea EU868 la normativa ETSI limita cada transmisor a ocupar el canal como máximo el 1 % del tiempo (36 segundos por hora): con Spreading Factor alto (SF10-SF12) cada paquete dura cientos de milisegundos en el aire, por lo que retransmitir a ciegas sin priorizar por SNR colapsa toda la red mallada."
     },
     {
       "id": "protoscope",
@@ -310,6 +324,194 @@
           "tier": 3,
           "title": "Reconstructor de máquina de estados ( Handshake / ACK / Retry ) a partir de trazas bidireccionales",
           "spec": "1) Inferir automáticamente el diagrama de estados TX/RX entre dispositivo y controlador a partir de una sesión capturada; 2) Detectar estados huérfanos o transiciones sin autenticación; 3) Grafo interactivo de estados en Canvas."
+        }
+      ],
+      "cover_short_hook": "Destripar un protocolo binario desconocido alineando tramas hexadecimales",
+      "deep_tech_insight": "Cuando analizas varias tramas seguidas de un sensor o bus UART sin documentación, la estadística revela su estructura sola: entropía cero en los primeros bytes delata el Magic Header, incrementos exactos módulo 256 descubren el contador de secuencia, y un byte final que cambia drásticamente ante una variación mínima señala el CRC."
+    },
+    {
+      "id": "fiberbudget",
+      "name": "FiberBudget",
+      "pillar": "Comunicaciones Ópticas FTTH/GPON, Reflectometría OTDR & Fotónica",
+      "tagline": "Simulador de enlaces de fibra óptica GPON (1310/1490/1550 nm) y traza reflectométrica OTDR en tiempo real",
+      "cover_short_hook": "Empalme perfecto vs conector sucio a 4.2 km en un OTDR",
+      "hook_question": "¿Cómo distingue un reflectómetro óptico OTDR a 1550 nm un empalme por fusión de 0.05 dB frente a un conector sucio o una microcurvatura a kilómetros de distancia?",
+      "deep_tech_insight": "En una fibra monomodo G.652D la luz sufre retrodispersión de Rayleigh continua (~0.20 dB/km a 1550 nm): un empalme por fusión apenas deja un escalón limpio sin pico, mientras que un conector sucio o un corte aire-vidrio provoca una reflexión de Fresnel de más de -35 dB que ciega el fotodiodo receptor y crea una zona muerta de varios metros.",
+      "path": "apps/fiberbudget",
+      "web_path": "docs/apps/fiberbudget/index.html",
+      "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/fiberbudget/",
+      "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/fiberbudget",
+      "current_version": "planned",
+      "complexity_tier": 1,
+      "completed": [],
+      "backlog_upgrades": [
+        {
+          "target_version": "v0.1",
+          "tier": 1,
+          "title": "Traza OTDR interactiva (Rayleigh + Fresnel) + Presupuesto óptico GPON Clase B+/C+ con splitters 1:32 y 1:64",
+          "spec": "1) Simulador físico de curva OTDR en dB frente a distancia con empalmes de fusión (0.05 dB), conectores SC/APC, macrocurvaturas y corte final; 2) Cálculo de margen de potencia OLT-ONT en 1490 nm / 1310 nm con splitters ópticos; 3) Diagnóstico automático de zonas muertas de evento y atenuación."
+        },
+        {
+          "target_version": "v0.2",
+          "tier": 2,
+          "title": "Dispersión cromática en enlaces DWDM 10G/40G + Localizador automático de fallos por derivada segunda",
+          "spec": "1) Detector algorítmico de eventos reflectivos y no reflectivos sobre trazas OTDR ruidosas; 2) Cálculo de penalización de potencia por dispersión cromática ps/(nm·km); 3) Comparador de ventanas 1310 nm vs 1550 nm vs 1625 nm para cazar microcurvaturas en vivo."
+        },
+        {
+          "target_version": "v0.3",
+          "tier": 3,
+          "title": "Detección defensiva de Fiber Tapping (pinzado óptico espía) por anomalías sub-decibelio",
+          "spec": "1) Monitorización diferencial de línea base para cazar escuchas físicas por curvatura inducida (optical tapping >0.18 dB localizados en 1625 nm); 2) Alerta temprana con localización métrica exacta; 3) Exportación de certificación óptica firmada SHA-256."
+        }
+      ]
+    },
+    {
+      "id": "subghzdecoder",
+      "name": "SubGhzDecoder",
+      "pillar": "Seguridad RF Sub-GHz (433.92 / 868 MHz), OOK/Manchester & Rolling Codes",
+      "tagline": "Analizador visual de tramas Sub-GHz, vulnerabilidad Replay en códigos fijos y criptografía Rolling Code",
+      "cover_short_hook": "Por qué un mando RF de código fijo cae en 1 captura y cómo lo frena un Rolling Code",
+      "hook_question": "¿Qué diferencia exactamente a nivel de bits la señal de 433.92 MHz de un mando antiguo vulnerable a replay de un sistema moderno con Rolling Code?",
+      "deep_tech_insight": "En un mando OOK de 24 bits con PWM/Manchester fijo, capturar un solo pulso de 350 microsegundos basta para clonar la apertura, mientras que un Rolling Code cifra un contador sincronizado de 16 bits junto al número de serie: el receptor solo acepta códigos dentro de una ventana futura (ej. +256 pulsaciones) e invalida para siempre cualquier trama anterior.",
+      "path": "apps/subghzdecoder",
+      "web_path": "docs/apps/subghzdecoder/index.html",
+      "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/subghzdecoder/",
+      "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/subghzdecoder",
+      "current_version": "planned",
+      "complexity_tier": 1,
+      "completed": [],
+      "backlog_upgrades": [
+        {
+          "target_version": "v0.1",
+          "tier": 1,
+          "title": "Decodificador de trenes de pulsos OOK/Manchester + Comparador interactivo Código Fijo vs Rolling Code",
+          "spec": "1) Reconstructor de tiempos de pulso (µs) y decodificación Manchester/PWM sobre capturas simuladas de 433.92 MHz; 2) Simulador visual de ventana deslizante anti-replay de 16 bits; 3) Demostración defensiva de por qué fallan los contadores desincronizados o ataques tipo RollJam y cómo mitigarlos con Challenge-Response bidireccional."
+        },
+        {
+          "target_version": "v0.2",
+          "tier": 2,
+          "title": "Decodificador de sensores meteorológicos ISM 433 MHz + Verificación LFSR CRC-8",
+          "spec": "1) Desentramado de telemetría real de estaciones de temperatura/humedad ISM con validación CRC-8 polinomial; 2) Medidor de deriva de reloj y jitter de símbolo; 3) Inspector visual de ráfagas en Canvas."
+        }
+      ]
+    },
+    {
+      "id": "tlshandshakeviz",
+      "name": "TlsHandshakeViz",
+      "pillar": "Criptografía de Red, TLS 1.3 Internals, X25519 & Seguridad de Transporte",
+      "tagline": "Inspector byte a byte de TLS 1.3 Handshake, derivación HKDF, curvas elípticas X25519 y detección de Downgrade",
+      "cover_short_hook": "Cómo TLS 1.3 cierra claves seguras en 1-RTT y detecta un Downgrade oculto",
+      "hook_question": "¿Sabías que TLS 1.3 esconde un canario criptográfico de 8 bytes dentro del campo ServerHello.random para cazar ataques de downgrade a TLS 1.2?",
+      "deep_tech_insight": "En TLS 1.3 desaparece RSA estático para imponer Perfect Forward Secrecy con X25519/ECDHE en un solo viaje (1-RTT), y si un intermediario intenta forzar TLS 1.2, el servidor firma los últimos 8 bytes de su ServerHello.random con la cadena exacta 'DOWNGRD\\x01' (44 4F 57 4E 47 52 44 01) para que el cliente aborte la conexión al instante.",
+      "path": "apps/tlshandshakeviz",
+      "web_path": "docs/apps/tlshandshakeviz/index.html",
+      "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/tlshandshakeviz/",
+      "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/tlshandshakeviz",
+      "current_version": "planned",
+      "complexity_tier": 1,
+      "completed": [],
+      "backlog_upgrades": [
+        {
+          "target_version": "v0.1",
+          "tier": 1,
+          "title": "Simulador interactivo TLS 1.3 Key Schedule (HKDF) + Detector del canario DOWNGRD + Auditor de Cipher Suites",
+          "spec": "1) Trazador visual del Key Schedule de TLS 1.3 (Early Secret -> Handshake Secret -> Master Secret con HKDF-Expand-Label); 2) Inspector hexadecimal de ClientHello/ServerHello que detecta el centinela anti-downgrade RFC 8446; 3) Evaluador de riesgo de replay en datos 0-RTT."
+        },
+        {
+          "target_version": "v0.2",
+          "tier": 2,
+          "title": "Validador de cadenas X.509, Certificate Pinning, OCSP Stapling y detección de SANs maliciosos",
+          "spec": "1) Verificador de restricciones básicas CA:TRUE, expiración, algoritmos débiles SHA-1 y claves RSA <2048 bits; 2) Simulación de fallo de cadena intermedia; 3) Puntuación de postura criptográfica."
+        }
+      ]
+    },
+    {
+      "id": "honeyportstudio",
+      "name": "HoneyPortStudio",
+      "pillar": "Active Cyber Defense, Deception Engineering, Canary Tokens & SOC Triage",
+      "tagline": "Laboratorio defensivo de servicios señuelo TCP, Canary Tokens locales y detección instantánea de movimiento lateral",
+      "cover_short_hook": "Detectar un atacante interno en 1 solo paquete SYN con puertos señuelo",
+      "hook_question": "Mientras un IDS tradicional genera miles de falsos positivos al día, ¿por qué un puerto señuelo bien colocado en una VLAN interna tiene casi un 0 % de falsas alarmas?",
+      "deep_tech_insight": "Ningún usuario ni servicio legítimo tiene motivo para tocar una IP o puerto señuelo no anunciado en DNS (como un falso Redis 6379 o SMB 445 interno): el simple envío de un paquete TCP SYN revela al instante reconocimiento o movimiento lateral dentro de la red antes de que el atacante toque servidores críticos.",
+      "path": "apps/honeyportstudio",
+      "web_path": "docs/apps/honeyportstudio/index.html",
+      "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/honeyportstudio/",
+      "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/honeyportstudio",
+      "current_version": "planned",
+      "complexity_tier": 1,
+      "completed": [],
+      "backlog_upgrades": [
+        {
+          "target_version": "v0.1",
+          "tier": 1,
+          "title": "Diseñador de topología Deception por VLANs + Emulador de banners señuelo + Clasificador de escaneos internos",
+          "spec": "1) Simulador de despliegue estratégico de señuelos (SSH, SMB, RDP, Redis, Modbus OT) por subred con cálculo de tiempo medio de detección (MTTD); 2) Clasificador de huella del escáner (barrido horizontal vs vertical); 3) Generador de alertas SOC enriquecidas sin riesgo de pivote."
+        },
+        {
+          "target_version": "v0.2",
+          "tier": 2,
+          "title": "Generador ético de Canary Files / Credenciales señuelo con marca de agua única para auditorías Blue Team",
+          "spec": "1) Creación de tokens señuelo trazables por ubicación para detectar exfiltración de ficheros `.env` o backups; 2) Correlación automática de disparo con mapa MITRE ATT&CK; 3) Exportación JSON firmada."
+        }
+      ]
+    },
+    {
+      "id": "tempestlab",
+      "name": "TempestLab",
+      "pillar": "Compatibilidad Electromagnética (EMC), Emisiones Radiadas & Apantallamiento RF",
+      "tagline": "Simulador físico de emisiones electromagnéticas involuntarias en buses digitales y cálculo de blindaje Faraday",
+      "cover_short_hook": "Por qué un cable HDMI o bus sin apantallar radia como una antena en VHF/UHF",
+      "hook_question": "¿Por qué una pista de reloj digital con flancos de subida muy rápidos termina radiando armónicos de radiofrecuencia a decenas de metros?",
+      "deep_tech_insight": "Por la serie de Fourier, una onda cuadrada de reloj con tiempo de subida tr de 1 nanosegundo concentra energía significativa hasta f = 1/(pi·tr) ≈ 318 MHz: cualquier cable sin retorno de masa limpio actúa como antena monopolo involuntaria, salvo que se filtre y se aplique apantallamiento conductivo (reflexión + absorción por efecto pelicular).",
+      "path": "apps/tempestlab",
+      "web_path": "docs/apps/tempestlab/index.html",
+      "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/tempestlab/",
+      "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/tempestlab",
+      "current_version": "planned",
+      "complexity_tier": 1,
+      "completed": [],
+      "backlog_upgrades": [
+        {
+          "target_version": "v0.1",
+          "tier": 1,
+          "title": "Espectro de armónicos de onda trapezoidal (Fourier) + Calculadora de efectividad de blindaje (Schelkunoff) en dB",
+          "spec": "1) Cálculo espectral en dBµV/m de armónicos pares e impares según frecuencia de reloj y rise-time (ns); 2) Simulador de apantallamiento en cobre, aluminio y mu-metal (pérdidas por reflexión, absorción por skin-depth y penalización por ranuras de ventilación); 3) Comparativa frente a límites CISPR Class B."
+        },
+        {
+          "target_version": "v0.2",
+          "tier": 2,
+          "title": "Simulador de atenuación de guía de onda bajo corte y filtrado EMI en líneas de alimentación",
+          "spec": "1) Diseño de rejillas honeycomb y juntas conductivas para racks de comunicaciones; 2) Atenuación de modo común vs diferencial; 3) Visualización interactiva frecuencia-atenuación."
+        }
+      ]
+    },
+    {
+      "id": "zerotrustjwt",
+      "name": "ZeroTrustJWT",
+      "pillar": "Seguridad de Aplicaciones, Criptografía OAuth2/JWT & Zero-Trust Auth",
+      "tagline": "Auditor local de vulnerabilidades en tokens JWT (RS256/HS256 Key Confusion, alg:none, kid injection) y políticas Zero-Trust",
+      "cover_short_hook": "El fallo clásico de validación JWT que convierte una clave pública en llave maestra",
+      "hook_question": "¿Cómo puede un fallo de tres líneas al verificar un JWT permitir firmar tokens de administrador usando la propia clave pública RSA del servidor?",
+      "deep_tech_insight": "En el ataque de confusión de algoritmo RS256 -> HS256, si el backend confía en la cabecera 'alg' enviada por el cliente sin fijar el algoritmo esperado, reutiliza los bytes del certificado público RSA como secreto HMAC simétrico: cualquiera que descargue la clave pública de /jwks.json puede forjar firmas HMAC válidas.",
+      "path": "apps/zerotrustjwt",
+      "web_path": "docs/apps/zerotrustjwt/index.html",
+      "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/zerotrustjwt/",
+      "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/zerotrustjwt",
+      "current_version": "planned",
+      "complexity_tier": 1,
+      "completed": [],
+      "backlog_upgrades": [
+        {
+          "target_version": "v0.1",
+          "tier": 1,
+          "title": "Decodificador y auditor Zero-Upload de JWT + Detector de alg:none, Key Confusion, kid Path Traversal y tiempos exp/nbf",
+          "spec": "1) Disección local sin red de Header/Payload/Signature Base64URL; 2) Motor de 9 reglas de seguridad criptográfica (alg pinning, entropía de secretos HMAC, ventana exp excesiva, ausencia de aud/iss, inyección en kid); 3) Comparador interactivo de validador vulnerable vs validador endurecido."
+        },
+        {
+          "target_version": "v0.2",
+          "tier": 2,
+          "title": "Simulador de rotación JWKS sin corte de servicio, DPoP (RFC 9449) y revocación de Refresh Tokens",
+          "spec": "1) Modelado de tokens ligados a clave de dispositivo (DPoP) contra robo de cookies/Bearer; 2) Detección automática de reutilización de Refresh Token (Replay Family Revocation); 3) Suite completa de tests."
         }
       ]
     }

@@ -2,15 +2,18 @@ name: Cloud 24-7 Product Iteration Engine (4x Daily)
 
 on:
   schedule:
-    # 4 entregas al día (08:30, 12:30, 16:30, 19:30 UTC)
+    # 4 lanzamientos diarios con 5 commits atómicos reales por lanzamiento (~20 commits/día)
     - cron: "30 8,12,16,19 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
 concurrency:
-  group: cloud-product-builder
+  group: cloud-git-writer
   cancel-in-progress: false
 
 jobs:
@@ -28,27 +31,49 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install dependencies & Playwright headless Chromium for real UI screenshots
+      - name: Install dependencies & Playwright headless Chromium
         run: |
           pip install numpy scipy matplotlib pillow playwright requests
           playwright install chromium
 
-      - name: Evolve next product version, capture real UI screenshot & composite AI+UI banner
+      - name: Evolve product, capture real UI screenshot & composite vivid AI+UI banner
         run: python scripts/cloud_product_engine.py
 
       - name: Run full verification test suite
         run: python -m unittest discover -s tests -v
 
-      - name: Commit and push new release to GitHub & GitHub Pages
+      - name: Commit atomic engineering milestones (5 real commits) & push
         run: |
           git config user.name "Lucas Méndez Díez"
           git config user.email "lucasmendez1492@outlook.com"
-          git add apps assets docs roadmap scripts tests README.md
-          if git diff --cached --quiet; then
-            echo "No changes to commit."
+          if [ ! -f .last_release_meta.json ]; then
             exit 0
           fi
-          LAST_TITLE=$(python -c "import xml.etree.ElementTree as ET; r=ET.parse('docs/feed.xml').getroot(); print(r.find('./channel/item/title').text.split('(')[0].strip())")
-          git commit -m "feat(release): ${LAST_TITLE}"
+          APP_ID=$(python -c "import json; print(json.load(open('.last_release_meta.json'))['id'])")
+          APP_NAME=$(python -c "import json; print(json.load(open('.last_release_meta.json'))['name'])")
+          VER=$(python -c "import json; print(json.load(open('.last_release_meta.json'))['ver'])")
+          MOD_REL=$(python -c "import json; print(json.load(open('.last_release_meta.json'))['module_rel'])")
+          SUB_REL=$(python -c "import json; print(json.load(open('.last_release_meta.json'))['submod_rel'])")
+          WEB_REL=$(python -c "import json; print(json.load(open('.last_release_meta.json'))['web_rel'])")
+          TST_REL=$(python -c "import json; print(json.load(open('.last_release_meta.json'))['test_rel'])")
+          NOTE_REL=$(python -c "import json; print(json.load(open('.last_release_meta.json'))['note_rel'])")
+          APP_DIR=$(python -c "import json; print(json.load(open('.last_release_meta.json'))['app_dir'])")
+          rm -f .last_release_meta.json
+
+          git add "$MOD_REL" "$SUB_REL"
+          git diff --cached --quiet || git commit -m "feat(${APP_ID}): implement ${VER} core simulation & protocol engine"
+
+          git add "$WEB_REL"
+          git diff --cached --quiet || git commit -m "feat(${APP_ID}-ui): ship ${VER} interactive zero-upload web studio"
+
+          git add "$TST_REL"
+          git diff --cached --quiet || git commit -m "test(${APP_ID}): add ${VER} deterministic unit & invariant tests"
+
+          git add "$NOTE_REL" "${APP_DIR}/CHANGELOG.md" "${APP_DIR}/README.md"
+          git diff --cached --quiet || git commit -m "docs(${APP_ID}): add ${VER} technical deep-dive note & changelog"
+
+          git add "$APP_DIR" docs roadmap README.md
+          git diff --cached --quiet || git commit -m "chore(release): publish ${APP_NAME} ${VER} vivid visuals & feed"
+
           git pull --rebase origin main
           git push origin main

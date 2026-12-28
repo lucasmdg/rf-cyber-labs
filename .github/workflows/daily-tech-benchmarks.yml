@@ -1,0 +1,53 @@
+name: Daily Reproducible Engineering Benchmarks (Multi-Commit)
+
+on:
+  schedule:
+    # 4 ejecuciones diarias adicionales en horas intercaladas (8-12 commits técnicos extra/día sin tocar LinkedIn)
+    - cron: "15 7,11,15,21 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
+
+concurrency:
+  group: cloud-git-writer
+  cancel-in-progress: false
+
+jobs:
+  benchmark-and-record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run full unit test suite & latency benchmarks across all engines
+        run: |
+          python -m unittest discover -s tests -v
+          python scripts/run_daily_benchmarks.py
+
+      - name: Commit atomic telemetry & benchmark report
+        run: |
+          git config user.name "Lucas Méndez Díez"
+          git config user.email "lucasmendez1492@outlook.com"
+          RUN_F=$(cat .last_bench_file)
+          rm -f .last_bench_file
+
+          git add "$RUN_F"
+          git diff --cached --quiet || git commit -m "perf(telemetry): record reproducible latency & SHA-256 engine snapshot"
+
+          git add benchmarks/BENCHMARKS.md
+          git diff --cached --quiet || git commit -m "docs(benchmarks): update consolidated multi-engine performance table"
+
+          git pull --rebase origin main
+          git push origin main
