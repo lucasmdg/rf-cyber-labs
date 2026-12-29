@@ -6,6 +6,27 @@
     <description>Lanzamientos e iteraciones continuas de productos de radiofrecuencia, redes y ciberseguridad defensiva.</description>
     <language>es-ES</language>
     <item>
+      <guid isPermaLink="false">release-honeyportstudio-v0_1-20261229164320</guid>
+      <title>Detectar un atacante interno en 1 solo paquete SYN con puertos señuelo · HoneyPortStudio v0.1</title>
+      <link>https://lucasmdg.github.io/rf-cyber-labs/apps/honeyportstudio/</link>
+      <comments>Simulador interactivo abierto + código en Python · Active Cyber Defense, Deception Engineering, Canary Tokens &amp; SOC Triage</comments>
+      <category>release</category>
+      <pubDate>Tue, 29 Dec 2026 16:43:20 GMT</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/lucasmdg/rf-cyber-labs/main/apps/honeyportstudio/cover_v0_1.jpg" length="245000" type="image/jpeg" />
+      <description>¿Alguna vez te has preguntado por qué los sistemas de detección de intrusos (IDS) tradicionales parecen gritar lobo constantemente? Hoy he estado experimentando con HoneyPortStudio y la diferencia es abismal.
+
+Mientras un IDS estándar genera miles de falsos positivos al día, un puerto señuelo (honeypot) bien colocado en una VLAN interna tiene casi un 0 % de falsas alarmas. ¿El motivo físico y de protocolo? Ningún usuario ni servicio legítimo tiene motivo para tocar una IP o puerto no anunciado en DNS. Si un atacante envía un paquete TCP SYN a un puerto como un falso Redis 6379 o SMB 445 interno, el simple handshake revela reconocimiento o movimiento lateral *antes* de que toque servidores críticos.
+
+He actualizado el proyecto a HoneyPortStudio (v0.1). Lo interesante es cómo he plasmado esto en el simulador: permite diseñar topologías de engaño por VLANs, emular banners de servicios y clasificar escaneos internos. En concreto, esta versión incluye un diseñador de topología, un emulador de banners y un clasificador que distingue entre barrido horizontal vs vertical, además de generar alertas SOC enriquecidas sin riesgo de pivote.
+
+Simulador interactivo en navegador: https://lucasmdg.github.io/rf-cyber-labs/apps/honeyportstudio/
+Código y tests en GitHub: https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/honeyportstudio
+
+¿Habéis probado alguna vez a mezclar detección de firmas con deception technology en vuestros entornos? Me gustaría conocer vuestra experiencia.
+
+#Ciberseguridad #BlueTeam #Redes #SOC</description>
+    </item>
+    <item>
       <guid isPermaLink="false">release-tlshandshakeviz-v0_1-20261229023359</guid>
       <title>Cómo TLS 1.3 cierra claves seguras en 1-RTT y detecta un Downgrade oculto · TlsHandshakeViz v0.1</title>
       <link>https://lucasmdg.github.io/rf-cyber-labs/apps/tlshandshakeviz/</link>
