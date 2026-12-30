@@ -6,6 +6,26 @@
     <description>Lanzamientos e iteraciones continuas de productos de radiofrecuencia, redes y ciberseguridad defensiva.</description>
     <language>es-ES</language>
     <item>
+      <guid isPermaLink="false">release-tempestlab-v0_1-20261230005621</guid>
+      <title>Por qué un cable HDMI o bus sin apantallar radia como una antena en VHF/UHF · TempestLab v0.1</title>
+      <link>https://lucasmdg.github.io/rf-cyber-labs/apps/tempestlab/</link>
+      <comments>Simulador interactivo abierto + código en Python · Compatibilidad Electromagnética (EMC), Emisiones Radiadas &amp; Apantallamiento RF</comments>
+      <category>release</category>
+      <pubDate>Wed, 30 Dec 2026 00:56:21 GMT</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/lucasmdg/rf-cyber-labs/main/apps/tempestlab/cover_v0_1.jpg" length="245000" type="image/jpeg" />
+      <description>Soy nuevo en esto de la EMC y ayer estaba jugando con un osciloscopio de bajo costo conectado a una protoboard. Sorprende lo que pasa cuando subes la frecuencia del reloj a 50 MHz con un tiempo de subida de 1 ns: el espectro no es plano, tiene picos clarísimos a 318 MHz, 955 MHz y más. ¿Por qué? Porque una onda cuadrada perfecta es la suma infinita de sinusoides según la serie de Fourier, y la energía se concentra en armónicos que dependen inversamente del tiempo de flanco. Un cable de datos sin un retorno de masa continuo y bajo inductancia se convierte involuntariamente en un monopolo de radiofrecuencia radiante a decenas de metros, y eso que parece "señal digital limpia".
+
+Acabo de lanzar la versión 0.1 de TempestLab, un proyecto que monté para visualizar esto sin necesidad de hardware costoso. El simulador integra dos cosas que me apasionan: el cálculo espectral de armónicos pares e impares de una onda trapezoidal (Fourier) y un modelo de efectividad de blindaje Schelkunoff para cobre, aluminio y mu-metal, considerando pérdidas por skin-depth y penalizaciones por ranuras de ventilación. Todo cruzado con los límites CISPR Class B para ver si pasas o fallas.
+
+El objetivo es simple: que veas en tiempo real cómo un rise-time de 2 ns ya te deja por debajo de los límites, pero a 0.5 ns necesitas apantallamiento real. La calculadora de blindaje te dice exactamente cuántos dB de atenuación necesitas según el material y la frecuencia.
+
+Simulador interactivo en navegador: https://lucasmdg.github.io/rf-cyber-labs/apps/tempestlab/
+
+Código y tests en GitHub: https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/tempestlab
+
+¿Habéis trabajado alguna vez con límites de emisores espurios en diseños de bajo costo? ¿A qué frecuencia empezáis a preocuparos por el apantallamiento del cableado? #Radiofrecuencia #Electronica #EMC #Telecomunicaciones</description>
+    </item>
+    <item>
       <guid isPermaLink="false">release-honeyportstudio-v0_1-20261229164320</guid>
       <title>Detectar un atacante interno en 1 solo paquete SYN con puertos señuelo · HoneyPortStudio v0.1</title>
       <link>https://lucasmdg.github.io/rf-cyber-labs/apps/honeyportstudio/</link>
