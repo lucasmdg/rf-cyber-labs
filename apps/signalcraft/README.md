@@ -1,17 +1,15 @@
-# SignalCraft (`v0.3`)
+# SignalCraft (`v0.4`)
 
-<p align="center"><img src="cover.jpg" width="860" alt="SignalCraft v0.3 Hero"></p>
+<p align="center"><img src="cover.jpg" width="860" alt="SignalCraft v0.4"></p>
 
-**Probar Web App interactiva en directo:** [https://lucasmdg.github.io/rf-cyber-labs/apps/signalcraft/](https://lucasmdg.github.io/rf-cyber-labs/apps/signalcraft/)
+**Simulador interactivo en directo:** [https://lucasmdg.github.io/rf-cyber-labs/apps/signalcraft/](https://lucasmdg.github.io/rf-cyber-labs/apps/signalcraft/)
 
-## Novedades de `v0.3` — FEC Hamming(7,4) + Interleaver anti-ráfagas + Comparador visual BER en tiempo real
-1) Implementar corrección hacia adelante Hamming(7,4) capaz de curar bits dañados sin retransmitir; 2) Añadir entrelazador matricial (interleaver) contra ráfagas de ruido; 3) Añadir gráfica comparativa BER con y sin FEC en la Web App.
+## Fundamento Técnico
+En enlaces de radio sin canal de retorno no puedes pedir retransmisión: al añadir 3 bits de paridad cruzada por cada 4 bits de datos con Hamming(7,4) y mezclar su orden con un interleaver matricial, una ráfaga de interferencia se reparte entre distintos bloques y el síndrome binario corrige cada bit invertido al vuelo.
 
-## Captura real de la interfaz (`v0.3`)
+## Novedades `v0.4` — Tramas AX.25 / APRS reales (NRZI + Bit-Stuffing HDLC) + Decodificador de balizas GPS
+1) Codificación diferencial NRZI y bit-stuffing HDLC tras cinco unos seguidos; 2) Parser de coordenadas y telemetría APRS estándar; 3) Síntesis de audio Bell 202 lista para probar con receptores VHF.
 
-<p align="center"><img src="screenshot_v0_3.png" width="820" alt="Captura UI SignalCraft v0.3"></p>
+## Captura Real (`v0.4`)
 
-## Ejecución del motor en Python
-```bash
-python apps/signalcraft/signalcraft_engine.py
-```
+<p align="center"><img src="screenshot_v0_4.png" width="820" alt="UI SignalCraft"></p>
