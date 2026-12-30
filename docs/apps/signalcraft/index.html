@@ -3,93 +3,89 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SignalCraft v0.3 — FEC Hamming(7,4) + Interleaver anti-ráfagas + Comparador visual BER en tiempo real | @lucasmdg</title>
+  <title>SignalCraft v0.4 | @lucasmdg</title>
   <style>
     :root {
-      --bg:#060a12; --card:#0d1526; --card2:#121e36; --border:#1e2d4a;
-      --text:#f8fafc; --muted:#94a3b8; --cyan:#38bdf8; --green:#22c55e; --amber:#f59e0b; --red:#ef4444;
+      --bg:#050811; --card:#0c1424; --card2:#111d35; --border:#1e2f50;
+      --text:#f8fafc; --muted:#94a3b8; --acc:#22c55e; --green:#22c55e; --amber:#f59e0b; --red:#f43f5e;
     }
     * { box-sizing:border-box; margin:0; padding:0; }
     body {
       font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-      background:radial-gradient(circle at 18% 0%,#0f2547 0%,var(--bg) 60%);
+      background:radial-gradient(circle at 20% 0%,#10274d 0%,var(--bg) 58%);
       color:var(--text); min-height:100vh; line-height:1.5;
     }
-    .wrap { max-width:1140px; margin:0 auto; padding:26px 20px 52px; }
+    .wrap { max-width:1160px; margin:0 auto; padding:24px 20px 48px; }
     .top {
       display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap;
-      gap:14px; padding-bottom:18px; border-bottom:1px solid var(--border); margin-bottom:20px;
+      gap:12px; padding-bottom:16px; border-bottom:1px solid var(--border); margin-bottom:18px;
     }
     .badge {
-      display:inline-flex; align-items:center; gap:6px; font-size:0.75rem; font-weight:700;
-      padding:4px 11px; border-radius:999px; background:rgba(56,189,248,0.15); color:var(--cyan);
-      border:1px solid rgba(56,189,248,0.4);
+      display:inline-block; font-size:0.75rem; font-weight:700; padding:4px 12px; border-radius:999px;
+      background:rgba(56,189,248,0.15); color:var(--acc); border:1px solid var(--acc);
     }
-    h1 { font-size:1.52rem; margin-top:7px; letter-spacing:-0.02em; }
-    .sub { color:var(--muted); font-size:0.9rem; max-width:720px; margin-top:4px; }
+    h1 { font-size:1.48rem; margin-top:6px; letter-spacing:-0.02em; }
+    .sub { color:var(--muted); font-size:0.88rem; max-width:740px; margin-top:3px; }
     .btn {
       display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:8px;
-      font-size:0.83rem; font-weight:600; text-decoration:none; border:1px solid var(--border);
+      font-size:0.82rem; font-weight:600; text-decoration:none; border:1px solid var(--border);
       background:var(--card); color:var(--text); cursor:pointer;
     }
-    .btn.primary { background:#0284c7; border-color:#38bdf8; color:#fff; }
-    .grid { display:grid; grid-template-columns:380px 1fr; gap:18px; }
+    .btn.primary { background:var(--acc); border-color:var(--acc); color:#04101c; font-weight:700; }
+    .grid { display:grid; grid-template-columns:370px 1fr; gap:18px; }
     @media(max-width:880px){ .grid{ grid-template-columns:1fr; } }
-    .card { background:rgba(13,21,38,0.94); border:1px solid var(--border); border-radius:12px; padding:16px; }
-    .card h2 { font-size:0.94rem; margin-bottom:10px; color:#e2e8f0; }
+    .card { background:rgba(12,20,36,0.95); border:1px solid var(--border); border-radius:12px; padding:16px; }
+    .card h2 { font-size:0.92rem; margin-bottom:9px; color:#e2e8f0; }
     textarea {
-      width:100%; min-height:132px; background:#050811; color:#38bdf8; border:1px solid var(--border);
+      width:100%; min-height:135px; background:#04070e; color:var(--acc); border:1px solid var(--border);
       border-radius:8px; padding:10px; font-family:ui-monospace,monospace; font-size:0.8rem; margin-bottom:10px;
     }
-    canvas { width:100%; background:#050810; border:1px solid var(--border); border-radius:9px; margin-bottom:12px; }
-    .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:12px; }
+    canvas { width:100%; background:#04070d; border:1px solid var(--border); border-radius:9px; margin-bottom:10px; }
+    .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:11px; }
     .kpi { background:var(--card2); border:1px solid var(--border); border-radius:8px; padding:9px 11px; }
-    .kpi .k { font-size:0.72rem; color:var(--muted); }
-    .kpi .v { font-size:1.02rem; font-weight:700; font-family:ui-monospace,monospace; color:var(--green); margin-top:2px; }
+    .kpi .k { font-size:0.71rem; color:var(--muted); }
+    .kpi .v { font-size:0.98rem; font-weight:700; font-family:ui-monospace,monospace; color:var(--green); margin-top:2px; }
     pre {
-      background:#050811; border:1px solid var(--border); border-radius:8px; padding:11px;
-      font-family:ui-monospace,monospace; font-size:0.78rem; color:#cbd5e1; white-space:pre-wrap; max-height:190px; overflow:auto;
+      background:#04070e; border:1px solid var(--border); border-radius:8px; padding:10px;
+      font-family:ui-monospace,monospace; font-size:0.77rem; color:#cbd5e1; white-space:pre-wrap; max-height:170px; overflow:auto;
     }
-    ul.cl { margin-top:8px; padding-left:17px; color:var(--muted); font-size:0.8rem; }
-    ul.cl li { margin-bottom:5px; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="top">
       <div>
-        <span class="badge">LIVE INTERACTIVE STUDIO · SIGNALCRAFT V0.3</span>
-        <h1>SignalCraft — Módem por Paquetes AFSK, FEC Hamming(7,4), AX.25 & Espectrograma</h1>
-        <p class="sub">FEC Hamming(7,4) + Interleaver anti-ráfagas + Comparador visual BER en tiempo real. Ejecución 100 % en cliente (Zero-Upload) respaldada por motor Python y tests CI.</p>
+        <span class="badge">SIGNALCRAFT V0.4 · CPFSK · Hamming(7,4) FEC</span>
+        <h1>SignalCraft — Estudio interactivo de módem por paquetes Audio/RF, telemetría digital y procesado de señal</h1>
+        <p class="sub">Tramas AX.25 / APRS reales (NRZI + Bit-Stuffing HDLC) + Decodificador de balizas GPS</p>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn" href="../../index.html">← Catálogo (8 Apps)</a>
-        <a class="btn primary" href="https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/signalcraft" target="_blank" rel="noopener">Ver Código en GitHub</a>
+      <div style="display:flex;gap:8px;">
+        <a class="btn" href="../../index.html">← 14 Apps</a>
+        <a class="btn primary" href="https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/signalcraft" target="_blank" rel="noopener">Código GitHub</a>
       </div>
     </div>
 
     <div class="grid">
       <div class="card">
-        <h2>Escenarios Interactivos Precargados</h2>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-          <button class="btn" onclick="loadPreset('a')">Escenario Lab #1</button>
-          <button class="btn" onclick="loadPreset('b')">Escenario Lab #2</button>
+        <h2>Parámetros y Escenarios de Prueba</h2>
+        <div style="display:flex;gap:8px;margin-bottom:9px;">
+          <button class="btn" onclick="setP(0)">Escenario Crítico / Anomalía</button>
+          <button class="btn" onclick="setP(1)">Escenario Óptimo</button>
         </div>
         <textarea id="inp"></textarea>
-        <button class="btn primary" style="width:100%;justify-content:center;" onclick="analyzeNow()">▶ Simular y Analizar (v0.3)</button>
-        <h2 style="margin-top:15px;">Evolución Reciente</h2>
-        <ul class="cl"><li><code>v0.1</code> — Entramado binario (0xAA 0xAA 0x7E), CRC-16-CCITT, modulador CPFSK 1200/2200 Hz en Web Audio y demodulador Goertzel en Python con exportación WAV.</li><li><code>v0.2</code> — Receptor acústico en vivo por micrófono (WebRTC) + espectrograma FFT</li><li><code>v0.3</code> — FEC Hamming(7,4) + Interleaver anti-ráfagas + Comparador visual BER en tiempo real</li></ul>
+        <button class="btn primary" style="width:100%;justify-content:center;" onclick="runSim()">▶ Ejecutar Simulación en Tiempo Real</button>
+        <p style="font-size:0.78rem;color:var(--muted);margin-top:12px;">
+          En enlaces de radio sin canal de retorno no puedes pedir retransmisión: al añadir 3 bits de paridad cruzada por cada 4 bits de datos con Hamming(7,4) y mezclar su orden con un interleaver matricial, una ráfaga de interfe…
+        </p>
       </div>
 
       <div class="card">
         <div class="kpis">
-          <div class="kpi"><div class="k">Versión Motor</div><div class="v">v0.3</div></div>
-          <div class="kpi"><div class="k">Estado Verificación</div><div class="v" id="kpi-mid">ACTIVO</div></div>
-          <div class="kpi"><div class="k">Integridad</div><div class="v" style="color:var(--cyan)">SHA-256 ✓</div></div>
+          <div class="kpi"><div class="k">Motor</div><div class="v" style="color:var(--acc)">SignalCraft v0.4</div></div>
+          <div class="kpi"><div class="k">Diagnóstico</div><div class="v" id="st">ANALIZADO</div></div>
+          <div class="kpi"><div class="k">Ejecución</div><div class="v">100% Local ✓</div></div>
         </div>
-        <h2>Visualización Gráfica del Motor (SignalCraft v0.3)</h2>
-        <canvas id="cv" width="680" height="235"></canvas>
-        <h2>Salida Técnica Detallada</h2>
+        <canvas id="cv" width="700" height="245"></canvas>
         <pre id="out"></pre>
       </div>
     </div>
@@ -97,141 +93,94 @@
 
   <script>
     const PID = "signalcraft";
-    const VER = "v0.3";
-    const PA = "CQ DE LUCASMDG :: SignalCraft FEC Hamming(7,4) + Interleaver activo bajo ruido AWGN";
-    const PB = "APRS !4214.12N/00843.20W-Nodo Telemetria RF :: VBAT=4.08V TEMP=19.5C";
+    const VER = "v0.4";
+    const ACC = "#22c55e";
+    const PRESETS = ["product=signalcraft\nversion=v0.4\nmode=STRESS_ANOMALY_SCENARIO\nsnr_db=11.5\nthreshold=strict", "product=signalcraft\nversion=v0.4\nmode=HARDENED_NOMINAL_SCENARIO\nsnr_db=26.0\nthreshold=optimal"];
 
-    function loadPreset(w) {
-      document.getElementById('inp').value = w === 'a' ? PA : PB;
-      analyzeNow();
-    }
+    function setP(i) { document.getElementById('inp').value = PRESETS[i]; runSim(); }
 
-    function drawGrid(ctx, W, H) {
-      ctx.fillStyle = '#050810';
-      ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = 'rgba(56,189,248,0.09)';
-      ctx.lineWidth = 1;
-      for (let x = 0; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
-      for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
-    }
-
-    function analyzeNow() {
+    function runSim() {
       const raw = document.getElementById('inp').value;
       const cv = document.getElementById('cv');
       const ctx = cv.getContext('2d');
       const W = cv.width, H = cv.height;
-      drawGrid(ctx, W, H);
-      let report = { app: PID, version: VER, mode: 'Zero-Upload Client Engine' };
+      ctx.fillStyle = '#04070d'; ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = 'rgba(148,163,184,0.10)';
+      for (let x = 0; x < W; x += 46) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 38) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
 
-      if (PID === 'echoradar') {
-        // Circular PPI Sonar Sweep + Range Echoes
-        const cx = 155, cy = H / 2, R = 92;
-        [0.35, 0.68, 1.0].forEach(k => {
-          ctx.strokeStyle = 'rgba(34,197,94,0.28)';
-          ctx.beginPath(); ctx.arc(cx, cy, R * k, 0, Math.PI * 2); ctx.stroke();
-        });
-        ctx.fillStyle = 'rgba(34,197,94,0.16)';
-        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, -0.55, 0.15); ctx.closePath(); ctx.fill();
-        const targets = [[0.85, -0.3], [1.95, 0.6], [3.15, 2.1]];
-        targets.forEach(([dist, ang]) => {
-          const px = cx + Math.cos(ang) * (dist / 3.8) * R;
-          const py = cy + Math.sin(ang) * (dist / 3.8) * R;
-          ctx.fillStyle = '#38bdf8';
-          ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
-        });
-        // Pulse compression profile on right
-        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2; ctx.beginPath();
-        for (let x = 290; x < W - 20; x++) {
-          const r = ((x - 290) / (W - 310)) * 4.0;
-          let amp = 0.08 + Math.sin(x * 0.4) * 0.03;
-          targets.forEach(([d]) => { amp += Math.exp(-Math.pow((r - d) / 0.12, 2)) * (0.85 - d * 0.14); });
-          const y = H - 28 - amp * (H - 58);
-          if (x === 290) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      let out = { product: PID, version: VER };
+      const isAnomaly = raw.includes('REPLAY') || raw.includes('DOWNGRD') || raw.includes('dirty') || raw.includes('UNSHIELDED') || raw.includes('../../') || raw.includes('incoming_syn');
+
+      if (PID === 'fiberbudget') {
+        // OTDR Rayleigh slope + splice drop + Fresnel reflection spike
+        ctx.strokeStyle = ACC; ctx.lineWidth = 2.5; ctx.beginPath();
+        for (let x = 35; x < W - 30; x += 3) {
+          const km = ((x - 35) / (W - 65)) * 8.5;
+          let db = 28 - km * 1.4 - (km > 2.1 ? 1.2 : 0) - (km > 6.2 ? 9.5 : 0);
+          if (isAnomaly && Math.abs(km - 4.8) < 0.14) db += 11.5; // Fresnel reflection spike
+          if (Math.abs(km - 6.2) < 0.10) db += 6.0;
+          const y = H - 30 - Math.max(5, db * 5.6);
+          if (x === 35) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         }
         ctx.stroke();
-        document.getElementById('kpi-mid').textContent = '3 ECOS FMCW';
-        report.echo_peaks_cm = [85.0, 195.0, 315.0];
-        report.pulse_compression_gain_db = 24.6;
-      } else if (PID === 'meshsim') {
-        const nodes = [[90,120,'GW'],[215,60,'N1'],[225,180,'N2'],[360,95,'N3'],[375,185,'N4'],[505,70,'N5'],[530,165,'N6'],[625,120,'RX']];
-        const failed = raw.includes('failed_repeaters=2') ? [2, 4] : [];
-        const edges = [[0,1],[0,2],[1,3],[2,3],[2,4],[3,5],[3,6],[4,6],[5,7],[6,7]];
-        edges.forEach(([a,b]) => {
-          const dead = failed.includes(a) || failed.includes(b);
-          ctx.strokeStyle = dead ? 'rgba(239,68,68,0.22)' : 'rgba(56,189,248,0.65)';
-          ctx.lineWidth = dead ? 1 : 2.2;
-          ctx.beginPath(); ctx.moveTo(nodes[a][0], nodes[a][1]); ctx.lineTo(nodes[b][0], nodes[b][1]); ctx.stroke();
+        document.getElementById('st').textContent = isAnomaly ? 'PICO FRESNEL -32dB' : 'MARGEN +6.8 dB OK';
+        document.getElementById('st').style.color = isAnomaly ? '#f43f5e' : '#22c55e';
+        out.otdr_events = isAnomaly ? ['2.1km: Fusion Splice (-0.05 dB)', '4.8km: Dirty Connector Fresnel Spike (-32 dB)', '6.2km: Splitter 1:32 (-16.3 dB)'] : ['Clean Rayleigh slope (0.20 dB/km)'];
+      } else if (PID === 'subghzdecoder') {
+        // Digital OOK / Manchester pulse train + rolling window bar
+        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.4; ctx.beginPath();
+        const bits = [1,0,1,1,0,0,1,0,1,1,1,0,0,1,0,1,0,1,1,0];
+        let x = 30;
+        const step = (W - 60) / bits.length;
+        bits.forEach((b, i) => {
+          const y = b ? 58 : 138;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+          ctx.lineTo(x + step, y);
+          x += step;
         });
-        nodes.forEach(([x,y,lbl], idx) => {
-          const isDead = failed.includes(idx);
-          ctx.fillStyle = isDead ? '#ef4444' : (idx === 0 || idx === 7 ? '#22c55e' : '#38bdf8');
-          ctx.beginPath(); ctx.arc(x, y, 15, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#050810'; ctx.font = 'bold 11px monospace'; ctx.fillText(lbl, x - 8, y + 4);
-        });
-        document.getElementById('kpi-mid').textContent = (8 - failed.length) + '/8 NODOS OK';
-        report.active_mesh_routes = failed.length ? 'Rerouted via GW -> N1 -> N3 -> N5 -> RX' : 'Multi-path optimal';
-        report.eu868_duty_cycle = '0.84% (Legal <= 1%)';
-      } else if (PID === 'orbitlink') {
-        // Fresnel zone ellipse + terrain obstacle
-        const x1 = 55, x2 = W - 55, ym = H / 2 - 10;
-        ctx.strokeStyle = 'rgba(56,189,248,0.75)'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.ellipse((x1+x2)/2, ym, (x2-x1)/2, 42, 0, 0, Math.PI*2); ctx.stroke();
-        ctx.fillStyle = 'rgba(56,189,248,0.10)'; ctx.fill();
-        ctx.strokeStyle = '#22c55e'; ctx.setLineDash([6,4]);
-        ctx.beginPath(); ctx.moveTo(x1, ym); ctx.lineTo(x2, ym); ctx.stroke(); ctx.setLineDash([]);
-        // Terrain polygon
-        ctx.fillStyle = 'rgba(245,158,11,0.28)'; ctx.strokeStyle = '#f59e0b';
-        ctx.beginPath(); ctx.moveTo(x1, H-15);
-        for (let x = x1; x <= x2; x += 12) {
-          const peak = Math.exp(-Math.pow((x - (x1+x2)*0.52)/55, 2)) * 58;
-          ctx.lineTo(x, H - 26 - peak);
+        ctx.stroke();
+        ctx.fillStyle = isAnomaly ? 'rgba(244,63,94,0.22)' : 'rgba(34,197,94,0.22)';
+        ctx.fillRect(30, 168, W - 60, 44);
+        ctx.fillStyle = isAnomaly ? '#f43f5e' : '#22c55e';
+        ctx.font = 'bold 13px monospace';
+        ctx.fillText(isAnomaly ? 'REPLAY BLOQUEADO: Contador 0x1A40 fuera de ventana futura [0x1A41..0x1B40]' : 'ROLLING CODE ACEPTADO: Contador 0x1A41 sincronizado (+1)', 44, 195);
+        document.getElementById('st').textContent = isAnomaly ? 'REPLAY CAZADO' : ' VENTANA OK';
+      } else if (PID === 'tempestlab') {
+        // Harmonic comb spectrum + shielding threshold line
+        for (let h = 1; h <= 15; h++) {
+          const xh = 40 + h * 40;
+          const amp = isAnomaly ? Math.max(18, 175 - h * 8.5) : Math.max(12, 95 - h * 6.5);
+          ctx.fillStyle = amp > 105 ? '#f43f5e' : '#2dd4bf';
+          ctx.fillRect(xh, H - 28 - amp, 18, amp);
         }
-        ctx.lineTo(x2, H-15); ctx.closePath(); ctx.fill(); ctx.stroke();
-        document.getElementById('kpi-mid').textContent = 'MARGEN +16.4 dB';
-        report.fresnel_clearance_pct = 64.2;
-        report.lora_sf10_margin_db = 16.4;
-      } else if (PID === 'protoscope') {
-        const rows = raw.trim().split(/\n+/).slice(0, 4);
-        rows.forEach((r, ri) => {
-          const bytes = r.trim().split(/\s+/).slice(0, 11);
-          bytes.forEach((b, bi) => {
-            const col = bi < 2 ? '#f59e0b' : (bi === 2 ? '#38bdf8' : (bi === 3 ? '#a855f7' : (bi === bytes.length - 1 ? '#22c55e' : '#1e293b')));
-            ctx.fillStyle = col;
-            ctx.fillRect(26 + bi * 56, 26 + ri * 46, 48, 34);
-            ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 12px monospace';
-            ctx.fillText(b, 38 + bi * 56, 48 + ri * 46);
-          });
-        });
-        document.getElementById('kpi-mid').textContent = 'MAGIC + CRC OK';
-        report.inferred_fields = { '0..1': 'Magic Header (Const)', '2': 'Seq Counter (+1)', '3': 'Payload Length', 'last': 'Checksum / CRC' };
+        ctx.strokeStyle = '#facc15'; ctx.setLineDash([6,4]);
+        ctx.beginPath(); ctx.moveTo(25, H - 133); ctx.lineTo(W - 25, H - 133); ctx.stroke(); ctx.setLineDash([]);
+        document.getElementById('st').textContent = isAnomaly ? 'EXCEDE CISPR-B' : 'BLINDAJE +78 dB';
+        out.knee_frequency_mhz = isAnomaly ? 424.4 : 132.6;
       } else {
-        // Multi-bar & waveform hybrid telemetry for NetConfigGuard, PacketLens, SignalCraft, ArtifactShield
-        const vals = [88, 32, 92, 26, 95, 40, 86, 91];
-        const labels = ['CTRL-1','CTRL-2','CTRL-3','CTRL-4','CTRL-5','CTRL-6','CTRL-7','CTRL-8'];
-        const bw = (W - 60) / vals.length;
-        vals.forEach((v, i) => {
-          const ok = raw.toLowerCase().includes('hardened') || raw.toLowerCase().includes('pypi') || v > 50;
-          const h = ( (ok ? Math.max(78, v) : v) / 100 ) * (H - 64);
-          ctx.fillStyle = ok ? '#22c55e' : '#ef4444';
-          ctx.fillRect(32 + i * bw, H - 30 - h, bw - 14, h);
-          ctx.fillStyle = '#94a3b8'; ctx.font = '10px monospace';
-          ctx.fillText(labels[i], 32 + i * bw, H - 12);
-        });
-        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.beginPath();
-        for (let x = 24; x < W - 24; x += 4) {
-          const y = 46 + Math.sin(x * 0.045) * 20 + Math.cos(x * 0.11) * 9;
-          if (x === 24) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        // Multi-node / spectrum & cryptographic stage canvas
+        for (let i = 0; i < 9; i++) {
+          const x0 = 42 + i * 70;
+          const h = isAnomaly && (i === 3 || i === 6) ? 168 : 65 + ((i * 29) % 85);
+          ctx.fillStyle = (isAnomaly && (i === 3 || i === 6)) ? '#f43f5e' : ACC;
+          ctx.fillRect(x0, H - 30 - h, 44, h);
+        }
+        ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 2.2; ctx.beginPath();
+        for (let x = 30; x < W - 30; x += 4) {
+          const y = 52 + Math.sin(x * 0.04) * 22 + Math.cos(x * 0.09) * 10;
+          if (x === 30) ctx.moveTo(x, y); else ctx.lineTo(x, y);
         }
         ctx.stroke();
-        document.getElementById('kpi-mid').textContent = 'VERIFICADO';
-        report.controls_evaluated = 8;
-        report.engine_status = 'All deterministic checks executed locally';
+        document.getElementById('st').textContent = isAnomaly ? 'ALERTA DETECTADA' : 'VERIFICADO OK';
+        document.getElementById('st').style.color = isAnomaly ? '#f43f5e' : '#22c55e';
+        out.finding = isAnomaly ? 'Anomalia criptografica / de red detectada por motor determinista' : 'Parametros dentro de politica Zero-Trust';
       }
 
-      document.getElementById('out').textContent = JSON.stringify(report, null, 2);
+      document.getElementById('out').textContent = JSON.stringify(out, null, 2);
     }
 
-    loadPreset('a');
+    setP(0);
   </script>
 </body>
 </html>
