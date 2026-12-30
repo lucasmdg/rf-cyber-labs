@@ -13,8 +13,8 @@
     "17:30",
     "20:30"
   ],
-  "round_robin_index": 0,
-  "total_iterations_shipped": 23,
+  "round_robin_index": 1,
+  "total_iterations_shipped": 24,
   "products": [
     {
       "id": "signalcraft",
@@ -26,25 +26,38 @@
       "web_path": "docs/apps/signalcraft/index.html",
       "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/signalcraft/",
       "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/signalcraft",
-      "current_version": "v0.3",
-      "complexity_tier": 2,
+      "current_version": "v0.4",
+      "complexity_tier": 3,
       "completed": [
         "v0.1: Entramado binario (0xAA 0xAA 0x7E), CRC-16-CCITT, modulador CPFSK 1200/2200 Hz en Web Audio y demodulador Goertzel en Python con exportación WAV.",
         "v0.2: Receptor acústico en vivo por micrófono (WebRTC) + espectrograma FFT",
-        "v0.3: FEC Hamming(7,4) + Interleaver anti-ráfagas + Comparador visual BER en tiempo real"
+        "v0.3: FEC Hamming(7,4) + Interleaver anti-ráfagas + Comparador visual BER en tiempo real",
+        "v0.4: Tramas AX.25 / APRS reales (NRZI + Bit-Stuffing HDLC) + Decodificador de balizas GPS"
       ],
       "backlog_upgrades": [
-        {
-          "target_version": "v0.4",
-          "tier": 3,
-          "title": "Tramas AX.25 / APRS reales (NRZI + Bit-Stuffing HDLC) + Decodificador de balizas GPS",
-          "spec": "1) Codificación diferencial NRZI y bit-stuffing HDLC tras cinco unos seguidos; 2) Parser de coordenadas y telemetría APRS estándar; 3) Síntesis de audio Bell 202 lista para probar con receptores VHF."
-        },
         {
           "target_version": "v0.5",
           "tier": 3,
           "title": "Autenticación HMAC anti-replay + Lector Drag & Drop de capturas .wav + Modelo STRIDE",
           "spec": "1) Firma ligera truncada con contador monotónico contra ataques replay en radio; 2) Decodificador offline arrastrando archivos .wav al navegador; 3) Documentación de amenazas STRIDE."
+        },
+        {
+          "target_version": "v0.6",
+          "tier": 3,
+          "title": "Exportación forense firmada SHA-256 + Comparador diferencial A/B en vivo (v0.6)",
+          "spec": "1) Firma criptográfica SHA-256 verificable en cada informe exportado; 2) Comparación lado a lado entre dos capturas o parámetros; 3) Endurecimiento frente a entradas truncadas."
+        },
+        {
+          "target_version": "v0.7",
+          "tier": 3,
+          "title": "Simulación Monte Carlo multi-escenario + Telemetría de latencia y SNR límite (v0.7)",
+          "spec": "1) Barrido paramétrico automático para localizar el umbral exacto de fallo físico o detección; 2) Gráfica de sensibilidad en tiempo real; 3) Exportación JSON limpia para CI."
+        },
+        {
+          "target_version": "v0.8",
+          "tier": 3,
+          "title": "Motor de reglas personalizables en navegador + Diagnóstico guiado paso a paso (v0.8)",
+          "spec": "1) Ajuste interactivo de umbrales físicos y políticas de seguridad en cliente; 2) Explicación automática de causa raíz y mitigación; 3) Suite ampliada de tests de borde."
         }
       ],
       "cover_short_hook": "Curar bits rotos en pleno vuelo RF con Hamming(7,4) sin retransmitir",

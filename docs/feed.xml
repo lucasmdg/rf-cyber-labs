@@ -6,6 +6,28 @@
     <description>Lanzamientos e iteraciones continuas de productos de radiofrecuencia, redes y ciberseguridad defensiva.</description>
     <language>es-ES</language>
     <item>
+      <guid isPermaLink="false">release-signalcraft-v0_4-20261230222044</guid>
+      <title>Curar bits rotos en pleno vuelo RF con Hamming(7,4) sin retransmitir · SignalCraft v0.4</title>
+      <link>https://lucasmdg.github.io/rf-cyber-labs/apps/signalcraft/</link>
+      <comments>Simulador interactivo abierto + código en Python · Radiofrecuencia, DSP &amp; Protocolos Binarios</comments>
+      <category>release</category>
+      <pubDate>Wed, 30 Dec 2026 22:20:44 GMT</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/lucasmdg/rf-cyber-labs/main/apps/signalcraft/cover_v0_4.jpg" length="245000" type="image/jpeg" />
+      <description>Hola a todos. Soy Lucas, estudiante de Ingeniería de Telecomunicaciones y apasionado por la radio definida por software.
+
+Hoy me he encontrado con una limitación física que todo Radioaficionado conoce: cuando el enlace es simplex, no hay vuelta atrás. Si una ráfaga de ruido toca la señal, el paquete se pierde. O, al menos, eso creía hasta que probé la arquitectura de corrección de errores de SignalCraft v0.4.
+
+La clave está en cómo distribuimos la información. Aplicamos un código Hamming(7,4): por cada 4 bits útiles, insertamos 3 bits de paridad cruzada. Pero eso no es suficiente si el ruido es impulsivo. Por eso, antes de la codificación, los bits pasan por un *interleaver* matricial. Piénsenlo como reordenar las cartas de una baraja: una misma ráfaga de interferencia que corrompiera un bloque entero de 4 bits, ahora se dispersa, afectando un bit aquí y otro allá. Al llegar al decodificador, el síndrome binario identifica exactamente qué posición está invertida y la corrige al vuelo.
+
+El resultado es que una trama de radio puede tolerar múltiples bits rotos siempre que no sean del mismo bloque original, manteniendo la integridad del mensaje sin necesidad de canal de retorno.
+
+Acabo de subir la v0.4 a Simulador interactivo en navegador. Incluye tramas AX.25/APRS reales con NRZI y bit-stuffing HDLC, parser de coordenadas y síntesis de audio Bell 202. Probarla en https://lucasmdg.github.io/rf-cyber-labs/apps/signalcraft/ y revisar el Código y tests en GitHub: https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/signalcraft.
+
+¿Habéis trabajado alguna vez con códigos de corrección en enlaces simplex? ¿Cómo gestionáis la integridad sin ACKs?
+
+#Telecomunicaciones #DSP #Radiofrecuencia #Python</description>
+    </item>
+    <item>
       <guid isPermaLink="false">release-zerotrustjwt-v0_1-20261230162618</guid>
       <title>El fallo clásico de validación JWT que convierte una clave pública en llave maestra · ZeroTrustJWT v0.1</title>
       <link>https://lucasmdg.github.io/rf-cyber-labs/apps/zerotrustjwt/</link>
