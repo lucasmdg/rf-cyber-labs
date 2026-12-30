@@ -6,6 +6,33 @@
     <description>Lanzamientos e iteraciones continuas de productos de radiofrecuencia, redes y ciberseguridad defensiva.</description>
     <language>es-ES</language>
     <item>
+      <guid isPermaLink="false">release-zerotrustjwt-v0_1-20261230162618</guid>
+      <title>El fallo clásico de validación JWT que convierte una clave pública en llave maestra · ZeroTrustJWT v0.1</title>
+      <link>https://lucasmdg.github.io/rf-cyber-labs/apps/zerotrustjwt/</link>
+      <comments>Simulador interactivo abierto + código en Python · Seguridad de Aplicaciones, Criptografía OAuth2/JWT &amp; Zero-Trust Auth</comments>
+      <category>release</category>
+      <pubDate>Wed, 30 Dec 2026 16:26:18 GMT</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/lucasmdg/rf-cyber-labs/main/apps/zerotrustjwt/cover_v0_1.jpg" length="245000" type="image/jpeg" />
+      <description>¿Cómo puede un fallo de tres líneas al verificar un JWT permitir firmar tokens de administrador usando la propia clave pública RSA del servidor?
+
+En el ataque de confusión de algoritmo RS256 -&gt; HS256, si el backend confía en la cabecera 'alg' enviada por el cliente sin fijar el algoritmo esperado, reutiliza los bytes del certificado público RSA como secreto HMAC simétrico: cualquiera que descargue la clave pública de /jwks.json puede forjar firmas HMAC válidas.
+
+Para no quedarme solo en la teoría y poder tocar parámetros viendo dónde rompe exactamente, hoy acabo de estrenar ZeroTrustJWT (Decodificador y auditor Zero-Upload de JWT + Detector de alg:none, Key Confusion, kid Path Traversal y tiempos exp/nbf):
+- Disección local sin red de Header/Payload/Signature Base64URL.
+- Motor de 9 reglas de seguridad criptográfica (alg pinning, entropía de secretos HMAC, ventana exp excesiva, ausencia de aud/iss, inyección en kid).
+- Comparador interactivo de validador vulnerable vs validador endurecido.
+
+Podéis mover los valores en directo desde el navegador sin instalar nada (ya lleva un escenario con anomalía precargado):
+https://lucasmdg.github.io/rf-cyber-labs/apps/zerotrustjwt/
+
+Y si queréis destripar el motor en Python o los tests unitarios:
+https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/zerotrustjwt
+
+¿Os habéis encontrado este comportamiento alguna vez trasteando en laboratorio o en producción?
+
+#Ciberseguridad #AppSec #OAuth2 #DesarrolloSeguro</description>
+    </item>
+    <item>
       <guid isPermaLink="false">release-tempestlab-v0_1-20261230005621</guid>
       <title>Por qué un cable HDMI o bus sin apantallar radia como una antena en VHF/UHF · TempestLab v0.1</title>
       <link>https://lucasmdg.github.io/rf-cyber-labs/apps/tempestlab/</link>
