@@ -1,5 +1,5 @@
 """
-PacketLens v0.3 — Adversarial Boundary Fuzzer & Standards Compliance Auditor
+PacketLens v0.4 — Adversarial Boundary Fuzzer & Standards Compliance Auditor
 Referencia normativa: MITRE ATT&CK T1071/T1048
 """
 
@@ -10,7 +10,7 @@ import hashlib
 import json
 
 STANDARD = 'MITRE ATT&CK T1071/T1048'
-VERSION = "v0.3"
+VERSION = "v0.4"
 
 
 def run_adversarial_fuzz_suite() -> dict:
