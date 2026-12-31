@@ -3,235 +3,370 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OrbitLink v0.3 — Simulador de pases satelitales LEO (NOAA/ISS) + Curva Doppler SDR + Atenuación por lluvia | @lucasmdg</title>
+  <title>OrbitLink v0.3 — Herramienta Funcional | @lucasmdg</title>
   <style>
     :root {
-      --bg:#060a12; --card:#0d1526; --card2:#121e36; --border:#1e2d4a;
-      --text:#f8fafc; --muted:#94a3b8; --cyan:#38bdf8; --green:#22c55e; --amber:#f59e0b; --red:#ef4444;
+      --bg:#050917; --card:#0b142b; --card2:#111f42; --border:#1f366d;
+      --acc:#38bdf8; --acc2:#fbbf24; --grid:rgba(56,189,248,0.12);
+      --text:#f8fafc; --muted:#94a3b8; --ok:#10b981; --warn:#f59e0b; --err:#f43f5e;
     }
     * { box-sizing:border-box; margin:0; padding:0; }
     body {
       font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-      background:radial-gradient(circle at 18% 0%,#0f2547 0%,var(--bg) 60%);
+      background:radial-gradient(circle at 14% 0%, var(--card2) 0%, var(--bg) 64%);
       color:var(--text); min-height:100vh; line-height:1.5;
     }
-    .wrap { max-width:1140px; margin:0 auto; padding:26px 20px 52px; }
-    .top {
+    .wrap { max-width:1260px; margin:0 auto; padding:20px 18px 56px; }
+    .hdr {
       display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap;
-      gap:14px; padding-bottom:18px; border-bottom:1px solid var(--border); margin-bottom:20px;
+      gap:14px; padding-bottom:15px; border-bottom:1px solid var(--border); margin-bottom:18px;
     }
-    .badge {
-      display:inline-flex; align-items:center; gap:6px; font-size:0.75rem; font-weight:700;
-      padding:4px 11px; border-radius:999px; background:rgba(56,189,248,0.15); color:var(--cyan);
-      border:1px solid rgba(56,189,248,0.4);
+    .pill {
+      display:inline-flex; align-items:center; gap:8px; font-size:0.74rem; font-weight:700;
+      padding:4px 12px; border-radius:999px; background:rgba(255,255,255,0.05);
+      color:var(--acc); border:1px solid var(--acc); letter-spacing:0.04em;
     }
-    h1 { font-size:1.52rem; margin-top:7px; letter-spacing:-0.02em; }
-    .sub { color:var(--muted); font-size:0.9rem; max-width:720px; margin-top:4px; }
+    h1 { font-size:1.45rem; margin-top:6px; letter-spacing:-0.02em; }
+    .sub { color:var(--muted); font-size:0.86rem; max-width:800px; margin-top:3px; }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
     .btn {
-      display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:8px;
-      font-size:0.83rem; font-weight:600; text-decoration:none; border:1px solid var(--border);
-      background:var(--card); color:var(--text); cursor:pointer;
+      display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:8px 13px;
+      border-radius:8px; font-size:0.81rem; font-weight:600; text-decoration:none;
+      border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer;
+      transition:border-color 0.15s, transform 0.08s;
     }
-    .btn.primary { background:#0284c7; border-color:#38bdf8; color:#fff; }
-    .grid { display:grid; grid-template-columns:380px 1fr; gap:18px; }
-    @media(max-width:880px){ .grid{ grid-template-columns:1fr; } }
-    .card { background:rgba(13,21,38,0.94); border:1px solid var(--border); border-radius:12px; padding:16px; }
-    .card h2 { font-size:0.94rem; margin-bottom:10px; color:#e2e8f0; }
-    textarea {
-      width:100%; min-height:132px; background:#050811; color:#38bdf8; border:1px solid var(--border);
-      border-radius:8px; padding:10px; font-family:ui-monospace,monospace; font-size:0.8rem; margin-bottom:10px;
+    .btn:hover { border-color:var(--acc); }
+    .btn:active { transform:translateY(1px); }
+    .btn.primary { background:var(--acc); border-color:var(--acc); color:#040810; font-weight:700; }
+    .btn.accent2 { background:var(--acc2); border-color:var(--acc2); color:#040810; font-weight:700; }
+    .btn.sm { padding:5px 10px; font-size:0.76rem; }
+
+    .layout { display:grid; grid-template-columns:390px 1fr; gap:18px; align-items:start; }
+    @media(max-width:960px){ .layout { grid-template-columns:1fr; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:13px; padding:16px; }
+    .card h2 {
+      font-size:0.82rem; text-transform:uppercase; letter-spacing:0.05em;
+      color:var(--muted); margin-bottom:11px; display:flex; justify-content:space-between; align-items:center;
     }
-    canvas { width:100%; background:#050810; border:1px solid var(--border); border-radius:9px; margin-bottom:12px; }
-    .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:12px; }
-    .kpi { background:var(--card2); border:1px solid var(--border); border-radius:8px; padding:9px 11px; }
-    .kpi .k { font-size:0.72rem; color:var(--muted); }
-    .kpi .v { font-size:1.02rem; font-weight:700; font-family:ui-monospace,monospace; color:var(--green); margin-top:2px; }
+    .field { margin-bottom:11px; }
+    .field label {
+      display:flex; justify-content:space-between; font-size:0.8rem;
+      color:#cbd5e1; margin-bottom:4px; font-weight:500;
+    }
+    .field label span.val { font-family:ui-monospace,monospace; color:var(--acc); font-weight:700; }
+    input[type=range] { width:100%; accent-color:var(--acc); cursor:pointer; }
+    input[type=text], input[type=number], select, textarea {
+      width:100%; background:#04070e; color:var(--text); border:1px solid var(--border);
+      border-radius:8px; padding:8px 10px; font-family:ui-monospace,monospace; font-size:0.8rem;
+    }
+    input:focus, select:focus, textarea:focus { outline:none; border-color:var(--acc); }
+    textarea { min-height:130px; resize:vertical; line-height:1.42; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+    .row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+
+    .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:13px; }
+    @media(max-width:700px){ .kpis { grid-template-columns:repeat(2,1fr); } }
+    .kpi { background:var(--card2); border:1px solid var(--border); border-radius:9px; padding:9px 11px; }
+    .kpi .k { font-size:0.69rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.03em; }
+    .kpi .v { font-size:1.02rem; font-weight:700; font-family:ui-monospace,monospace; margin-top:3px; color:var(--acc); }
+
+    canvas {
+      width:100%; background:#03060c; border:1px solid var(--border);
+      border-radius:10px; margin-bottom:11px; display:block;
+    }
     pre {
-      background:#050811; border:1px solid var(--border); border-radius:8px; padding:11px;
-      font-family:ui-monospace,monospace; font-size:0.78rem; color:#cbd5e1; white-space:pre-wrap; max-height:190px; overflow:auto;
+      background:#04070e; border:1px solid var(--border); border-radius:9px; padding:11px;
+      font-family:ui-monospace,monospace; font-size:0.77rem; color:#cbd5e1;
+      white-space:pre-wrap; word-break:break-word; max-height:230px; overflow:auto;
     }
-    ul.cl { margin-top:8px; padding-left:17px; color:var(--muted); font-size:0.8rem; }
-    ul.cl li { margin-bottom:5px; }
+    table { width:100%; border-collapse:collapse; font-size:0.79rem; margin-bottom:11px; }
+    th, td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-size:0.71rem; text-transform:uppercase; }
+    .tag-ok { color:#10b981; font-weight:700; }
+    .tag-warn { color:#f59e0b; font-weight:700; }
+    .tag-err { color:#f43f5e; font-weight:700; }
+    .dropzone {
+      border:2px dashed var(--border); border-radius:10px; padding:15px; text-align:center;
+      background:rgba(255,255,255,0.02); cursor:pointer; margin-bottom:11px; font-size:0.81rem; color:var(--muted);
+    }
+    .dropzone:hover { border-color:var(--acc); color:var(--text); }
+    details.hist { margin-top:16px; background:var(--card); border:1px solid var(--border); border-radius:11px; padding:11px 15px; }
+    details.hist summary { cursor:pointer; font-size:0.81rem; font-weight:600; color:var(--muted); }
+    .hist-row { display:flex; gap:10px; font-size:0.78rem; color:var(--muted); margin-top:8px; }
+    .hist-row .hv { font-family:ui-monospace,monospace; color:var(--acc2); font-weight:700; min-width:42px; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="top">
+    <div class="hdr">
       <div>
-        <span class="badge">LIVE INTERACTIVE STUDIO · ORBITLINK V0.3</span>
-        <h1>OrbitLink — Radioenlace LoRa/UHF, Elipse de Fresnel, Difracción & Doppler LEO</h1>
-        <p class="sub">Simulador de pases satelitales LEO (NOAA/ISS) + Curva Doppler SDR + Atenuación por lluvia. Ejecución 100 % en cliente (Zero-Upload) respaldada por motor Python y tests CI.</p>
+        <span class="pill">ORBITLINK V0.3 · ITU-R P.526 · Fresnel & Knife-Edge RF · 100% FUNCIONAL EN NAVEGADOR</span>
+        <h1>OrbitLink — Planificador visual de enlaces LoRa/UHF, perfil de terreno con zonas de Fresnel y Doppler LEO</h1>
+        <p class="sub">Simulador de pases satelitales LEO (NOAA/ISS) + Curva Doppler SDR + Atenuación por lluvia</p>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn" href="../../index.html">← Catálogo (8 Apps)</a>
-        <a class="btn primary" href="https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/orbitlink" target="_blank" rel="noopener">Ver Código en GitHub</a>
+      <div class="actions">
+        <a class="btn" href="../../index.html">← Hub (14 Apps)</a>
+        <button class="btn" onclick="exportAppReport()">⬇ Exportar JSON SHA-256</button>
+        <a class="btn primary" href="https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/orbitlink" target="_blank" rel="noopener">Código Python + CLI</a>
       </div>
     </div>
 
-    <div class="grid">
+    
+    <div class="layout">
       <div class="card">
-        <h2>Escenarios Interactivos Precargados</h2>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-          <button class="btn" onclick="loadPreset('a')">Escenario Lab #1</button>
-          <button class="btn" onclick="loadPreset('b')">Escenario Lab #2</button>
+        <h2>Radioenlace, Elipsoide de Fresnel &amp; Antenas</h2>
+        <div class="row2">
+          <div class="field">
+            <label>Banda / Frecuencia</label>
+            <select id="ol-freq" onchange="olCalc()">
+              <option value="145.8">145.8 MHz (VHF / ISS Amateur)</option>
+              <option value="433.92">433.92 MHz (UHF LoRa / CubeSat)</option>
+              <option value="868.1" selected>868.1 MHz (EU868 LoRaWAN)</option>
+              <option value="2450">2450 MHz (Enlaces 2.4 GHz)</option>
+              <option value="5800">5800 MHz (PtP 5.8 GHz)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Modulación / Sensibilidad RX</label>
+            <select id="ol-sens" onchange="olCalc()">
+              <option value="-137" selected>LoRa SF12 / 125kHz (-137 dBm)</option>
+              <option value="-129">LoRa SF9 / 125kHz (-129 dBm)</option>
+              <option value="-123">LoRa SF7 / 125kHz (-123 dBm)</option>
+              <option value="-108">FSK 9600 bps Sat (-108 dBm)</option>
+              <option value="-92">Wi-Fi PtP MCS0 (-92 dBm)</option>
+            </select>
+          </div>
         </div>
-        <textarea id="inp"></textarea>
-        <button class="btn primary" style="width:100%;justify-content:center;" onclick="analyzeNow()">▶ Simular y Analizar (v0.3)</button>
-        <h2 style="margin-top:15px;">Evolución Reciente</h2>
-        <ul class="cl"><li><code>v0.1</code> — MVP Calculadora interactiva de radioenlace LoRa/UHF + visualizador de elipse de Fresnel</li><li><code>v0.2</code> — Pérdidas por difracción en filo de cuchillo (Knife-Edge) con obstáculos editables</li><li><code>v0.3</code> — Simulador de pases satelitales LEO (NOAA/ISS) + Curva Doppler SDR + Atenuación por lluvia</li></ul>
+
+        <div class="field">
+          <label>Distancia del Enlace <span class="val" id="ol-dist-v">14.0 km</span></label>
+          <input type="range" id="ol-dist" min="0.5" max="80" step="0.5" value="14" oninput="olCalc()" />
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label>Potencia TX <span class="val" id="ol-tx-v">14 dBm</span></label>
+            <input type="range" id="ol-tx" min="0" max="33" step="1" value="14" oninput="olCalc()" />
+          </div>
+          <div class="field">
+            <label>Ganancia Antenas TX+RX <span class="val" id="ol-g-v">10 dBi</span></label>
+            <input type="range" id="ol-g" min="2" max="36" step="1" value="10" oninput="olCalc()" />
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label>Altura Torre TX (m) <span class="val" id="ol-h1-v">28 m</span></label>
+            <input type="range" id="ol-h1" min="2" max="140" value="28" oninput="olCalc()" />
+          </div>
+          <div class="field">
+            <label>Altura Torre RX (m) <span class="val" id="ol-h2-v">22 m</span></label>
+            <input type="range" id="ol-h2" min="2" max="140" value="22" oninput="olCalc()" />
+          </div>
+        </div>
+
+        <h2 style="margin-top:10px;">Obstáculo Topográfico Intermedio</h2>
+        <div class="field">
+          <label>Posición del Obstáculo en Ruta <span class="val" id="ol-opos-v">48%</span></label>
+          <input type="range" id="ol-opos" min="10" max="90" value="48" oninput="olCalc()" />
+        </div>
+        <div class="field">
+          <label>Altura del Obstáculo sobre nivel base <span class="val" id="ol-oh-v">21 m</span></label>
+          <input type="range" id="ol-oh" min="0" max="130" value="21" oninput="olCalc()" />
+        </div>
       </div>
 
       <div class="card">
         <div class="kpis">
-          <div class="kpi"><div class="k">Versión Motor</div><div class="v">v0.3</div></div>
-          <div class="kpi"><div class="k">Estado Verificación</div><div class="v" id="kpi-mid">ACTIVO</div></div>
-          <div class="kpi"><div class="k">Integridad</div><div class="v" style="color:var(--cyan)">SHA-256 ✓</div></div>
+          <div class="kpi"><div class="k">FSPL + Difracción</div><div class="v" id="ol-k-loss">0 dB</div></div>
+          <div class="kpi"><div class="k">Radio 1ª Fresnel F1</div><div class="v" id="ol-k-f1">0 m</div></div>
+          <div class="kpi"><div class="k">Potencia Recibida</div><div class="v" id="ol-k-rx">0 dBm</div></div>
+          <div class="kpi"><div class="k">Margen de Enlace</div><div class="v" id="ol-k-m">0 dB</div></div>
         </div>
-        <h2>Visualización Gráfica del Motor (OrbitLink v0.3)</h2>
-        <canvas id="cv" width="680" height="235"></canvas>
-        <h2>Salida Técnica Detallada</h2>
-        <pre id="out"></pre>
+
+        <h2>Perfil de Terreno + Curvatura Terrestre (k=4/3) + 1ª Zona de Fresnel</h2>
+        <canvas id="ol-cv" width="800" height="275"></canvas>
+
+        <h2>Dimensionado Físico de Antena (mm) &amp; Presupuesto ITU-R P.526</h2>
+        <pre id="ol-out"></pre>
       </div>
     </div>
+    
+
+    <details class="hist">
+      <summary>Historial evolutivo de ingeniería (3 versiones desplegadas) y comando CLI Python reproducible</summary>
+      <div class='hist-row'><span class='hv'>v0.1</span><span>MVP Calculadora interactiva de radioenlace LoRa/UHF + visualizador de elipse de Fresnel</span></div><div class='hist-row'><span class='hv'>v0.2</span><span>Pérdidas por difracción en filo de cuchillo (Knife-Edge) con obstáculos editables</span></div><div class='hist-row'><span class='hv'>v0.3</span><span>Simulador de pases satelitales LEO (NOAA/ISS) + Curva Doppler SDR + Atenuación por lluvia</span></div>
+      <div class="hist-row"><span class="hv">CLI</span><span><code>python apps/orbitlink/cli.py --simulate --sweep --fuzz</code></span></div>
+    </details>
   </div>
 
   <script>
-    const PID = "orbitlink";
-    const VER = "v0.3";
-    const PA = "freq_mhz=868.0\ndist_km=11.4\ntx_dbm=14.0\nobstacle_fresnel_ratio=0.58\nsat_elev_deg=42";
-    const PB = "freq_mhz=433.0\ndist_km=6.2\ntx_dbm=20.0\nobstacle_fresnel_ratio=0.15\nsat_elev_deg=68";
+    const APP_ID = "orbitlink";
+    const APP_VER = "v0.3";
+    const THEME_ACC = "#38bdf8";
+    const THEME_ACC2 = "#fbbf24";
+    const THEME_GRID = "rgba(56,189,248,0.12)";
+    window.__APP_REPORT__ = { app: APP_ID, version: APP_VER };
 
-    function loadPreset(w) {
-      document.getElementById('inp').value = w === 'a' ? PA : PB;
-      analyzeNow();
-    }
-
-    function drawGrid(ctx, W, H) {
-      ctx.fillStyle = '#050810';
-      ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = 'rgba(56,189,248,0.09)';
-      ctx.lineWidth = 1;
-      for (let x = 0; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
-      for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
-    }
-
-    function analyzeNow() {
-      const raw = document.getElementById('inp').value;
-      const cv = document.getElementById('cv');
+    function clearGridCanvas(id) {
+      const cv = document.getElementById(id);
       const ctx = cv.getContext('2d');
       const W = cv.width, H = cv.height;
-      drawGrid(ctx, W, H);
-      let report = { app: PID, version: VER, mode: 'Zero-Upload Client Engine' };
-
-      if (PID === 'echoradar') {
-        // Circular PPI Sonar Sweep + Range Echoes
-        const cx = 155, cy = H / 2, R = 92;
-        [0.35, 0.68, 1.0].forEach(k => {
-          ctx.strokeStyle = 'rgba(34,197,94,0.28)';
-          ctx.beginPath(); ctx.arc(cx, cy, R * k, 0, Math.PI * 2); ctx.stroke();
-        });
-        ctx.fillStyle = 'rgba(34,197,94,0.16)';
-        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, -0.55, 0.15); ctx.closePath(); ctx.fill();
-        const targets = [[0.85, -0.3], [1.95, 0.6], [3.15, 2.1]];
-        targets.forEach(([dist, ang]) => {
-          const px = cx + Math.cos(ang) * (dist / 3.8) * R;
-          const py = cy + Math.sin(ang) * (dist / 3.8) * R;
-          ctx.fillStyle = '#38bdf8';
-          ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
-        });
-        // Pulse compression profile on right
-        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2; ctx.beginPath();
-        for (let x = 290; x < W - 20; x++) {
-          const r = ((x - 290) / (W - 310)) * 4.0;
-          let amp = 0.08 + Math.sin(x * 0.4) * 0.03;
-          targets.forEach(([d]) => { amp += Math.exp(-Math.pow((r - d) / 0.12, 2)) * (0.85 - d * 0.14); });
-          const y = H - 28 - amp * (H - 58);
-          if (x === 290) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-        document.getElementById('kpi-mid').textContent = '3 ECOS FMCW';
-        report.echo_peaks_cm = [85.0, 195.0, 315.0];
-        report.pulse_compression_gain_db = 24.6;
-      } else if (PID === 'meshsim') {
-        const nodes = [[90,120,'GW'],[215,60,'N1'],[225,180,'N2'],[360,95,'N3'],[375,185,'N4'],[505,70,'N5'],[530,165,'N6'],[625,120,'RX']];
-        const failed = raw.includes('failed_repeaters=2') ? [2, 4] : [];
-        const edges = [[0,1],[0,2],[1,3],[2,3],[2,4],[3,5],[3,6],[4,6],[5,7],[6,7]];
-        edges.forEach(([a,b]) => {
-          const dead = failed.includes(a) || failed.includes(b);
-          ctx.strokeStyle = dead ? 'rgba(239,68,68,0.22)' : 'rgba(56,189,248,0.65)';
-          ctx.lineWidth = dead ? 1 : 2.2;
-          ctx.beginPath(); ctx.moveTo(nodes[a][0], nodes[a][1]); ctx.lineTo(nodes[b][0], nodes[b][1]); ctx.stroke();
-        });
-        nodes.forEach(([x,y,lbl], idx) => {
-          const isDead = failed.includes(idx);
-          ctx.fillStyle = isDead ? '#ef4444' : (idx === 0 || idx === 7 ? '#22c55e' : '#38bdf8');
-          ctx.beginPath(); ctx.arc(x, y, 15, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#050810'; ctx.font = 'bold 11px monospace'; ctx.fillText(lbl, x - 8, y + 4);
-        });
-        document.getElementById('kpi-mid').textContent = (8 - failed.length) + '/8 NODOS OK';
-        report.active_mesh_routes = failed.length ? 'Rerouted via GW -> N1 -> N3 -> N5 -> RX' : 'Multi-path optimal';
-        report.eu868_duty_cycle = '0.84% (Legal <= 1%)';
-      } else if (PID === 'orbitlink') {
-        // Fresnel zone ellipse + terrain obstacle
-        const x1 = 55, x2 = W - 55, ym = H / 2 - 10;
-        ctx.strokeStyle = 'rgba(56,189,248,0.75)'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.ellipse((x1+x2)/2, ym, (x2-x1)/2, 42, 0, 0, Math.PI*2); ctx.stroke();
-        ctx.fillStyle = 'rgba(56,189,248,0.10)'; ctx.fill();
-        ctx.strokeStyle = '#22c55e'; ctx.setLineDash([6,4]);
-        ctx.beginPath(); ctx.moveTo(x1, ym); ctx.lineTo(x2, ym); ctx.stroke(); ctx.setLineDash([]);
-        // Terrain polygon
-        ctx.fillStyle = 'rgba(245,158,11,0.28)'; ctx.strokeStyle = '#f59e0b';
-        ctx.beginPath(); ctx.moveTo(x1, H-15);
-        for (let x = x1; x <= x2; x += 12) {
-          const peak = Math.exp(-Math.pow((x - (x1+x2)*0.52)/55, 2)) * 58;
-          ctx.lineTo(x, H - 26 - peak);
-        }
-        ctx.lineTo(x2, H-15); ctx.closePath(); ctx.fill(); ctx.stroke();
-        document.getElementById('kpi-mid').textContent = 'MARGEN +16.4 dB';
-        report.fresnel_clearance_pct = 64.2;
-        report.lora_sf10_margin_db = 16.4;
-      } else if (PID === 'protoscope') {
-        const rows = raw.trim().split(/\n+/).slice(0, 4);
-        rows.forEach((r, ri) => {
-          const bytes = r.trim().split(/\s+/).slice(0, 11);
-          bytes.forEach((b, bi) => {
-            const col = bi < 2 ? '#f59e0b' : (bi === 2 ? '#38bdf8' : (bi === 3 ? '#a855f7' : (bi === bytes.length - 1 ? '#22c55e' : '#1e293b')));
-            ctx.fillStyle = col;
-            ctx.fillRect(26 + bi * 56, 26 + ri * 46, 48, 34);
-            ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 12px monospace';
-            ctx.fillText(b, 38 + bi * 56, 48 + ri * 46);
-          });
-        });
-        document.getElementById('kpi-mid').textContent = 'MAGIC + CRC OK';
-        report.inferred_fields = { '0..1': 'Magic Header (Const)', '2': 'Seq Counter (+1)', '3': 'Payload Length', 'last': 'Checksum / CRC' };
-      } else {
-        // Multi-bar & waveform hybrid telemetry for NetConfigGuard, PacketLens, SignalCraft, ArtifactShield
-        const vals = [88, 32, 92, 26, 95, 40, 86, 91];
-        const labels = ['CTRL-1','CTRL-2','CTRL-3','CTRL-4','CTRL-5','CTRL-6','CTRL-7','CTRL-8'];
-        const bw = (W - 60) / vals.length;
-        vals.forEach((v, i) => {
-          const ok = raw.toLowerCase().includes('hardened') || raw.toLowerCase().includes('pypi') || v > 50;
-          const h = ( (ok ? Math.max(78, v) : v) / 100 ) * (H - 64);
-          ctx.fillStyle = ok ? '#22c55e' : '#ef4444';
-          ctx.fillRect(32 + i * bw, H - 30 - h, bw - 14, h);
-          ctx.fillStyle = '#94a3b8'; ctx.font = '10px monospace';
-          ctx.fillText(labels[i], 32 + i * bw, H - 12);
-        });
-        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.beginPath();
-        for (let x = 24; x < W - 24; x += 4) {
-          const y = 46 + Math.sin(x * 0.045) * 20 + Math.cos(x * 0.11) * 9;
-          if (x === 24) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-        document.getElementById('kpi-mid').textContent = 'VERIFICADO';
-        report.controls_evaluated = 8;
-        report.engine_status = 'All deterministic checks executed locally';
-      }
-
-      document.getElementById('out').textContent = JSON.stringify(report, null, 2);
+      ctx.fillStyle = '#03060c';
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = THEME_GRID;
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 44) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      return { cv, ctx, W, H };
     }
 
-    loadPreset('a');
+    async function sha256HexBytes(uint8) {
+      const digest = await crypto.subtle.digest('SHA-256', uint8);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function exportAppReport() {
+      const payload = { ...window.__APP_REPORT__, exported_utc: new Date().toISOString() };
+      const enc = new TextEncoder().encode(JSON.stringify(payload));
+      payload.integrity_sha256 = await sha256HexBytes(enc);
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${APP_ID}_${APP_VER}_report.json`;
+      a.click();
+    }
+
+    
+    function olCalc() {
+      const fMhz = +document.getElementById('ol-freq').value;
+      const sens = +document.getElementById('ol-sens').value;
+      const dKm = +document.getElementById('ol-dist').value;
+      const txDbm = +document.getElementById('ol-tx').value;
+      const gTot = +document.getElementById('ol-g').value;
+      const h1 = +document.getElementById('ol-h1').value;
+      const h2 = +document.getElementById('ol-h2').value;
+      const oPct = +document.getElementById('ol-opos').value / 100;
+      const oH = +document.getElementById('ol-oh').value;
+
+      document.getElementById('ol-dist-v').textContent = dKm.toFixed(1) + ' km';
+      document.getElementById('ol-tx-v').textContent = txDbm + ' dBm';
+      document.getElementById('ol-g-v').textContent = gTot + ' dBi';
+      document.getElementById('ol-h1-v').textContent = h1 + ' m';
+      document.getElementById('ol-h2-v').textContent = h2 + ' m';
+      document.getElementById('ol-opos-v').textContent = Math.round(oPct * 100) + '% (' + (dKm * oPct).toFixed(1) + ' km)';
+      document.getElementById('ol-oh-v').textContent = oH + ' m';
+
+      const lambdaM = 299.792458 / fMhz;
+      const dM = dKm * 1000;
+      const d1 = dM * oPct, d2 = dM * (1 - oPct);
+      const R_eff = 8495000; // 4/3 radio terrestre en metros
+
+      const bulgeAtObs = (d1 * d2) / (2 * R_eff);
+      const losAtObs = h1 + (h2 - h1) * oPct;
+      const f1AtObs = Math.sqrt((lambdaM * d1 * d2) / (d1 + d2));
+      const obsTop = oH + bulgeAtObs;
+      const hDiff = obsTop - losAtObs; // Positivo si corta línea de vista
+      const nu = hDiff * Math.sqrt((2 * (d1 + d2)) / (lambdaM * d1 * d2));
+      const knifeDb = nu > -0.78 ? +(6.9 + 20 * Math.log10(Math.sqrt(Math.pow(nu - 0.1, 2) + 1) + nu - 0.1)).toFixed(2) : 0.0;
+
+      const fspl = +(32.44 + 20 * Math.log10(dKm) + 20 * Math.log10(fMhz)).toFixed(2);
+      const cableLoss = 2.2;
+      const rxDbm = +(txDbm + gTot - cableLoss - fspl - knifeDb).toFixed(2);
+      const margin = +(rxDbm - sens).toFixed(2);
+      const clearancePct = Math.round(((losAtObs - obsTop) / Math.max(0.1, f1AtObs)) * 100);
+
+      document.getElementById('ol-k-loss').textContent = `${(fspl + knifeDb).toFixed(1)} dB`;
+      document.getElementById('ol-k-f1').textContent = f1AtObs.toFixed(1) + ' m';
+      document.getElementById('ol-k-rx').textContent = rxDbm + ' dBm';
+      const mEl = document.getElementById('ol-k-m');
+      mEl.textContent = (margin >= 0 ? '+' : '') + margin + ' dB';
+      mEl.style.color = margin >= 10 ? '#10b981' : (margin >= 0 ? '#f59e0b' : '#f43f5e');
+
+      // Dibujar perfil topográfico + abultamiento terrestre + elipse de Fresnel
+      const { ctx, W, H } = clearGridCanvas('ol-cv');
+      const padL = 46, padR = 46, padT = 26, padB = 30;
+      const maxH = Math.max(h1, h2, obsTop + f1AtObs, losAtObs + f1AtObs) * 1.18 + 5;
+      const xOf = u => padL + u * (W - padL - padR);
+      const yOf = hm => H - padB - (hm / maxH) * (H - padT - padB);
+
+      // Abultamiento terrestre
+      ctx.fillStyle = '#111c33'; ctx.beginPath();
+      ctx.moveTo(xOf(0), H - padB);
+      for (let i = 0; i <= 80; i++) {
+        const u = i / 80;
+        const b = (dM * u * dM * (1 - u)) / (2 * R_eff);
+        ctx.lineTo(xOf(u), yOf(b));
+      }
+      ctx.lineTo(xOf(1), H - padB); ctx.closePath(); ctx.fill();
+
+      // Elipse 1ª Zona de Fresnel (60% y 100%)
+      ctx.strokeStyle = 'rgba(56,189,248,0.45)'; ctx.lineWidth = 1.4;
+      [1, -1].forEach(sign => {
+        ctx.beginPath();
+        for (let i = 0; i <= 80; i++) {
+          const u = i / 80;
+          const r = Math.sqrt((lambdaM * (dM * u) * (dM * (1 - u))) / Math.max(1, dM));
+          const los = h1 + (h2 - h1) * u;
+          const px = xOf(u), py = yOf(los + sign * r);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+      });
+
+      // Línea de vista directa
+      ctx.strokeStyle = clearancePct >= 60 ? '#10b981' : '#f59e0b';
+      ctx.lineWidth = 2.2; ctx.beginPath();
+      ctx.moveTo(xOf(0), yOf(h1)); ctx.lineTo(xOf(1), yOf(h2)); ctx.stroke();
+
+      // Torres TX y RX
+      ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(xOf(0), yOf(0)); ctx.lineTo(xOf(0), yOf(h1)); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(xOf(1), yOf(0)); ctx.lineTo(xOf(1), yOf(h2)); ctx.stroke();
+
+      // Obstáculo
+      const ox = xOf(oPct);
+      ctx.fillStyle = knifeDb > 1.0 ? '#f43f5e' : '#fbbf24';
+      ctx.beginPath();
+      ctx.moveTo(ox - 24, yOf(bulgeAtObs));
+      ctx.lineTo(ox, yOf(obsTop));
+      ctx.lineTo(ox + 24, yOf(bulgeAtObs));
+      ctx.closePath(); ctx.fill();
+
+      ctx.fillStyle = '#e2e8f0'; ctx.font = '11px monospace';
+      ctx.fillText(`TX (${h1}m)`, xOf(0) - 18, yOf(h1) - 8);
+      ctx.fillText(`RX (${h2}m)`, xOf(1) - 22, yOf(h2) - 8);
+      ctx.fillText(`Despejamiento Fresnel: ${clearancePct}% · Knife-Edge: -${knifeDb} dB`, padL + 8, 18);
+
+      // Dimensionado físico de antena media onda / cuarto de onda / Yagi 3 elem
+      const halfDipoleMm = +(lambdaM * 0.5 * 0.95 * 1000).toFixed(1);
+      const quarterGpMm = +(lambdaM * 0.25 * 0.95 * 1000).toFixed(1);
+      const leoDopplerKhz = +((fMhz * 1e6 * 7600) / 299792458 / 1000).toFixed(2);
+
+      const summary = {
+        frequency_mhz: fMhz,
+        wavelength_cm: +(lambdaM * 100).toFixed(2),
+        distance_km: dKm,
+        earth_bulge_at_obstacle_m: +bulgeAtObs.toFixed(2),
+        fresnel_r1_at_obstacle_m: +f1AtObs.toFixed(2),
+        fresnel_clearance_pct: clearancePct,
+        itu_p526_nu: +nu.toFixed(3),
+        knife_edge_diffraction_loss_db: knifeDb,
+        free_space_path_loss_db: fspl,
+        rx_power_dbm: rxDbm,
+        fade_margin_db: margin,
+        antenna_dimensions_mm: {
+          half_wave_dipole_total_mm: halfDipoleMm,
+          quarter_wave_monopole_mm: quarterGpMm,
+          yagi_reflector_mm: +(lambdaM * 0.495 * 1000).toFixed(1),
+          yagi_director1_mm: +(lambdaM * 0.440 * 1000).toFixed(1)
+        },
+        leo_pass_max_doppler_shift_khz: `±${leoDopplerKhz} kHz`
+      };
+      window.__APP_REPORT__ = summary;
+      document.getElementById('ol-out').textContent = JSON.stringify(summary, null, 2);
+    }
+
+    olCalc();
+    
   </script>
 </body>
 </html>

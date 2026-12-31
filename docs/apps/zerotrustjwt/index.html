@@ -3,184 +3,356 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZeroTrustJWT v0.1 | @lucasmdg</title>
+  <title>ZeroTrustJWT v0.1 — Herramienta Funcional | @lucasmdg</title>
   <style>
     :root {
-      --bg:#050811; --card:#0c1424; --card2:#111d35; --border:#1e2f50;
-      --text:#f8fafc; --muted:#94a3b8; --acc:#38bdf8; --green:#22c55e; --amber:#f59e0b; --red:#f43f5e;
+      --bg:#080711; --card:#121024; --card2:#1a1735; --border:#322c5c;
+      --acc:#a855f7; --acc2:#34d399; --grid:rgba(168,85,247,0.12);
+      --text:#f8fafc; --muted:#94a3b8; --ok:#10b981; --warn:#f59e0b; --err:#f43f5e;
     }
     * { box-sizing:border-box; margin:0; padding:0; }
     body {
       font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-      background:radial-gradient(circle at 20% 0%,#10274d 0%,var(--bg) 58%);
+      background:radial-gradient(circle at 14% 0%, var(--card2) 0%, var(--bg) 64%);
       color:var(--text); min-height:100vh; line-height:1.5;
     }
-    .wrap { max-width:1160px; margin:0 auto; padding:24px 20px 48px; }
-    .top {
+    .wrap { max-width:1260px; margin:0 auto; padding:20px 18px 56px; }
+    .hdr {
       display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap;
-      gap:12px; padding-bottom:16px; border-bottom:1px solid var(--border); margin-bottom:18px;
+      gap:14px; padding-bottom:15px; border-bottom:1px solid var(--border); margin-bottom:18px;
     }
-    .badge {
-      display:inline-block; font-size:0.75rem; font-weight:700; padding:4px 12px; border-radius:999px;
-      background:rgba(56,189,248,0.15); color:var(--acc); border:1px solid var(--acc);
+    .pill {
+      display:inline-flex; align-items:center; gap:8px; font-size:0.74rem; font-weight:700;
+      padding:4px 12px; border-radius:999px; background:rgba(255,255,255,0.05);
+      color:var(--acc); border:1px solid var(--acc); letter-spacing:0.04em;
     }
-    h1 { font-size:1.48rem; margin-top:6px; letter-spacing:-0.02em; }
-    .sub { color:var(--muted); font-size:0.88rem; max-width:740px; margin-top:3px; }
+    h1 { font-size:1.45rem; margin-top:6px; letter-spacing:-0.02em; }
+    .sub { color:var(--muted); font-size:0.86rem; max-width:800px; margin-top:3px; }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
     .btn {
-      display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:8px;
-      font-size:0.82rem; font-weight:600; text-decoration:none; border:1px solid var(--border);
-      background:var(--card); color:var(--text); cursor:pointer;
+      display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:8px 13px;
+      border-radius:8px; font-size:0.81rem; font-weight:600; text-decoration:none;
+      border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer;
+      transition:border-color 0.15s, transform 0.08s;
     }
-    .btn.primary { background:var(--acc); border-color:var(--acc); color:#04101c; font-weight:700; }
-    .grid { display:grid; grid-template-columns:370px 1fr; gap:18px; }
-    @media(max-width:880px){ .grid{ grid-template-columns:1fr; } }
-    .card { background:rgba(12,20,36,0.95); border:1px solid var(--border); border-radius:12px; padding:16px; }
-    .card h2 { font-size:0.92rem; margin-bottom:9px; color:#e2e8f0; }
-    textarea {
-      width:100%; min-height:135px; background:#04070e; color:var(--acc); border:1px solid var(--border);
-      border-radius:8px; padding:10px; font-family:ui-monospace,monospace; font-size:0.8rem; margin-bottom:10px;
+    .btn:hover { border-color:var(--acc); }
+    .btn:active { transform:translateY(1px); }
+    .btn.primary { background:var(--acc); border-color:var(--acc); color:#040810; font-weight:700; }
+    .btn.accent2 { background:var(--acc2); border-color:var(--acc2); color:#040810; font-weight:700; }
+    .btn.sm { padding:5px 10px; font-size:0.76rem; }
+
+    .layout { display:grid; grid-template-columns:390px 1fr; gap:18px; align-items:start; }
+    @media(max-width:960px){ .layout { grid-template-columns:1fr; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:13px; padding:16px; }
+    .card h2 {
+      font-size:0.82rem; text-transform:uppercase; letter-spacing:0.05em;
+      color:var(--muted); margin-bottom:11px; display:flex; justify-content:space-between; align-items:center;
     }
-    canvas { width:100%; background:#04070d; border:1px solid var(--border); border-radius:9px; margin-bottom:10px; }
-    .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:11px; }
-    .kpi { background:var(--card2); border:1px solid var(--border); border-radius:8px; padding:9px 11px; }
-    .kpi .k { font-size:0.71rem; color:var(--muted); }
-    .kpi .v { font-size:0.98rem; font-weight:700; font-family:ui-monospace,monospace; color:var(--green); margin-top:2px; }
+    .field { margin-bottom:11px; }
+    .field label {
+      display:flex; justify-content:space-between; font-size:0.8rem;
+      color:#cbd5e1; margin-bottom:4px; font-weight:500;
+    }
+    .field label span.val { font-family:ui-monospace,monospace; color:var(--acc); font-weight:700; }
+    input[type=range] { width:100%; accent-color:var(--acc); cursor:pointer; }
+    input[type=text], input[type=number], select, textarea {
+      width:100%; background:#04070e; color:var(--text); border:1px solid var(--border);
+      border-radius:8px; padding:8px 10px; font-family:ui-monospace,monospace; font-size:0.8rem;
+    }
+    input:focus, select:focus, textarea:focus { outline:none; border-color:var(--acc); }
+    textarea { min-height:130px; resize:vertical; line-height:1.42; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+    .row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+
+    .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:13px; }
+    @media(max-width:700px){ .kpis { grid-template-columns:repeat(2,1fr); } }
+    .kpi { background:var(--card2); border:1px solid var(--border); border-radius:9px; padding:9px 11px; }
+    .kpi .k { font-size:0.69rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.03em; }
+    .kpi .v { font-size:1.02rem; font-weight:700; font-family:ui-monospace,monospace; margin-top:3px; color:var(--acc); }
+
+    canvas {
+      width:100%; background:#03060c; border:1px solid var(--border);
+      border-radius:10px; margin-bottom:11px; display:block;
+    }
     pre {
-      background:#04070e; border:1px solid var(--border); border-radius:8px; padding:10px;
-      font-family:ui-monospace,monospace; font-size:0.77rem; color:#cbd5e1; white-space:pre-wrap; max-height:170px; overflow:auto;
+      background:#04070e; border:1px solid var(--border); border-radius:9px; padding:11px;
+      font-family:ui-monospace,monospace; font-size:0.77rem; color:#cbd5e1;
+      white-space:pre-wrap; word-break:break-word; max-height:230px; overflow:auto;
     }
+    table { width:100%; border-collapse:collapse; font-size:0.79rem; margin-bottom:11px; }
+    th, td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-size:0.71rem; text-transform:uppercase; }
+    .tag-ok { color:#10b981; font-weight:700; }
+    .tag-warn { color:#f59e0b; font-weight:700; }
+    .tag-err { color:#f43f5e; font-weight:700; }
+    .dropzone {
+      border:2px dashed var(--border); border-radius:10px; padding:15px; text-align:center;
+      background:rgba(255,255,255,0.02); cursor:pointer; margin-bottom:11px; font-size:0.81rem; color:var(--muted);
+    }
+    .dropzone:hover { border-color:var(--acc); color:var(--text); }
+    details.hist { margin-top:16px; background:var(--card); border:1px solid var(--border); border-radius:11px; padding:11px 15px; }
+    details.hist summary { cursor:pointer; font-size:0.81rem; font-weight:600; color:var(--muted); }
+    .hist-row { display:flex; gap:10px; font-size:0.78rem; color:var(--muted); margin-top:8px; }
+    .hist-row .hv { font-family:ui-monospace,monospace; color:var(--acc2); font-weight:700; min-width:42px; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="top">
+    <div class="hdr">
       <div>
-        <span class="badge">ZEROTRUSTJWT V0.1 · RS256 vs HS256 · Zero-Trust</span>
-        <h1>ZeroTrustJWT — Auditor Criptográfico JWT/OAuth2: Key Confusion RS256→HS256 & kid</h1>
+        <span class="pill">ZEROTRUSTJWT V0.1 · RFC 8725 JWT BCP · Live HMAC & Attack Lab · 100% FUNCIONAL EN NAVEGADOR</span>
+        <h1>ZeroTrustJWT — Auditor local de vulnerabilidades en tokens JWT (RS256/HS256 Key Confusion, alg:none, kid injection) y políticas Zero-Trust</h1>
         <p class="sub">Decodificador y auditor Zero-Upload de JWT + Detector de alg:none, Key Confusion, kid Path Traversal y tiempos exp/nbf</p>
       </div>
-      <div style="display:flex;gap:8px;">
-        <a class="btn" href="../../index.html">← 14 Apps</a>
-        <a class="btn primary" href="https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/zerotrustjwt" target="_blank" rel="noopener">Código GitHub</a>
+      <div class="actions">
+        <a class="btn" href="../../index.html">← Hub (14 Apps)</a>
+        <button class="btn" onclick="exportAppReport()">⬇ Exportar JSON SHA-256</button>
+        <a class="btn primary" href="https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/zerotrustjwt" target="_blank" rel="noopener">Código Python + CLI</a>
       </div>
     </div>
 
-    <div class="grid">
+    
+    <div class="layout">
       <div class="card">
-        <h2>Parámetros y Escenarios de Prueba</h2>
-        <div style="display:flex;gap:8px;margin-bottom:9px;">
-          <button class="btn" onclick="setP(0)">Escenario Crítico / Anomalía</button>
-          <button class="btn" onclick="setP(1)">Escenario Óptimo</button>
+        <h2>Token JWT en Vivo &amp; Laboratorio de Ataques RFC 8725</h2>
+        <div class="field">
+          <label>Token JWT (`header.payload.signature` — pega cualquier JWT real)</label>
+          <textarea id="jw-tok" style="min-height:92px;" oninput="jwDecodeFromToken()"></textarea>
         </div>
-        <textarea id="inp"></textarea>
-        <button class="btn primary" style="width:100%;justify-content:center;" onclick="runSim()">▶ Ejecutar Simulación en Tiempo Real</button>
-        <p style="font-size:0.78rem;color:var(--muted);margin-top:12px;">
-          En el ataque de confusión de algoritmo RS256 -> HS256, si el backend confía en la cabecera 'alg' enviada por el cliente sin fijar el algoritmo esperado, reutiliza los bytes del certificado público RSA como secreto HMAC s…
-        </p>
+
+        <div class="row2">
+          <div class="field">
+            <label>Header JSON</label>
+            <textarea id="jw-hdr" style="min-height:92px;" oninput="jwMintAndAudit()"></textarea>
+          </div>
+          <div class="field">
+            <label>Payload JSON</label>
+            <textarea id="jw-pay" style="min-height:92px;" oninput="jwMintAndAudit()"></textarea>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Secreto HMAC (`HS256`) para Firma / Verificación WebCrypto</label>
+          <input type="text" id="jw-sec" value="clave_super_secreta_zero_trust_2026_32bytes!" oninput="jwVerifyOnly()" />
+        </div>
+
+        <h2>Simular Ataques Clásicos contra Verificador API</h2>
+        <div class="row2" style="gap:7px;">
+          <button class="btn sm" onclick="jwAttack('none')">Ataque `alg: none`</button>
+          <button class="btn sm" onclick="jwAttack('confusion')">Confusión `RS256→HS256`</button>
+          <button class="btn sm" onclick="jwAttack('kid')">Path Traversal `kid`</button>
+          <button class="btn primary sm" onclick="jwAttack('hardened')">Emitir JWT Endurecido</button>
+        </div>
       </div>
 
       <div class="card">
         <div class="kpis">
-          <div class="kpi"><div class="k">Motor</div><div class="v" style="color:var(--acc)">ZeroTrustJWT v0.1</div></div>
-          <div class="kpi"><div class="k">Diagnóstico</div><div class="v" id="st">ANALIZADO</div></div>
-          <div class="kpi"><div class="k">Ejecución</div><div class="v">100% Local ✓</div></div>
+          <div class="kpi"><div class="k">Firma HMAC-SHA256</div><div class="v" id="jw-k-sig">VÁLIDA</div></div>
+          <div class="kpi"><div class="k">Entropía Secreto</div><div class="v" id="jw-k-ent">0 bits</div></div>
+          <div class="kpi"><div class="k">API Ingenua</div><div class="v" id="jw-k-naive">ACEPTA</div></div>
+          <div class="kpi"><div class="k">API RFC 8725</div><div class="v" id="jw-k-rfc">ACEPTA</div></div>
         </div>
-        <canvas id="cv" width="700" height="245"></canvas>
-        <pre id="out"></pre>
+
+        <h2>Comparativa de Verificación: Backend Legacy vs Validador Zero-Trust (RFC 8725)</h2>
+        <table>
+          <thead><tr><th>Control de Seguridad JWT</th><th>Valor en Token</th><th>Estado</th></tr></thead>
+          <tbody id="jw-rows"></tbody>
+        </table>
+
+        <h2>Diagnóstico Criptográfico &amp; Política Recomendada</h2>
+        <pre id="jw-out" style="max-height:265px;"></pre>
       </div>
     </div>
+    
+
+    <details class="hist">
+      <summary>Historial evolutivo de ingeniería (1 versiones desplegadas) y comando CLI Python reproducible</summary>
+      <div class='hist-row'><span class='hv'>v0.1</span><span>Decodificador y auditor Zero-Upload de JWT + Detector de alg:none, Key Confusion, kid Path Traversal y tiempos exp/nbf</span></div>
+      <div class="hist-row"><span class="hv">CLI</span><span><code>python apps/zerotrustjwt/cli.py --simulate --sweep --fuzz</code></span></div>
+    </details>
   </div>
 
   <script>
-    const PID = "zerotrustjwt";
-    const VER = "v0.1";
-    const ACC = "#38bdf8";
-    const PRESETS = ["{\"alg\":\"HS256\",\"kid\":\"../../etc/hostname\",\"typ\":\"JWT\"}\n{\"sub\":\"admin\",\"role\":\"root\",\"iat\":1798000000}\nEXPECTED_SERVER_ALG=RS256", "{\"alg\":\"RS256\",\"kid\":\"key-2026-q4\",\"typ\":\"JWT\"}\n{\"sub\":\"student_42\",\"aud\":\"api.internal\",\"exp\":1798003600}\nEXPECTED_SERVER_ALG=RS256"];
+    const APP_ID = "zerotrustjwt";
+    const APP_VER = "v0.1";
+    const THEME_ACC = "#a855f7";
+    const THEME_ACC2 = "#34d399";
+    const THEME_GRID = "rgba(168,85,247,0.12)";
+    window.__APP_REPORT__ = { app: APP_ID, version: APP_VER };
 
-    function setP(i) { document.getElementById('inp').value = PRESETS[i]; runSim(); }
-
-    function runSim() {
-      const raw = document.getElementById('inp').value;
-      const cv = document.getElementById('cv');
+    function clearGridCanvas(id) {
+      const cv = document.getElementById(id);
       const ctx = cv.getContext('2d');
       const W = cv.width, H = cv.height;
-      ctx.fillStyle = '#04070d'; ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = 'rgba(148,163,184,0.10)';
-      for (let x = 0; x < W; x += 46) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
-      for (let y = 0; y < H; y += 38) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
-
-      let out = { product: PID, version: VER };
-      const isAnomaly = raw.includes('REPLAY') || raw.includes('DOWNGRD') || raw.includes('dirty') || raw.includes('UNSHIELDED') || raw.includes('../../') || raw.includes('incoming_syn');
-
-      if (PID === 'fiberbudget') {
-        // OTDR Rayleigh slope + splice drop + Fresnel reflection spike
-        ctx.strokeStyle = ACC; ctx.lineWidth = 2.5; ctx.beginPath();
-        for (let x = 35; x < W - 30; x += 3) {
-          const km = ((x - 35) / (W - 65)) * 8.5;
-          let db = 28 - km * 1.4 - (km > 2.1 ? 1.2 : 0) - (km > 6.2 ? 9.5 : 0);
-          if (isAnomaly && Math.abs(km - 4.8) < 0.14) db += 11.5; // Fresnel reflection spike
-          if (Math.abs(km - 6.2) < 0.10) db += 6.0;
-          const y = H - 30 - Math.max(5, db * 5.6);
-          if (x === 35) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-        document.getElementById('st').textContent = isAnomaly ? 'PICO FRESNEL -32dB' : 'MARGEN +6.8 dB OK';
-        document.getElementById('st').style.color = isAnomaly ? '#f43f5e' : '#22c55e';
-        out.otdr_events = isAnomaly ? ['2.1km: Fusion Splice (-0.05 dB)', '4.8km: Dirty Connector Fresnel Spike (-32 dB)', '6.2km: Splitter 1:32 (-16.3 dB)'] : ['Clean Rayleigh slope (0.20 dB/km)'];
-      } else if (PID === 'subghzdecoder') {
-        // Digital OOK / Manchester pulse train + rolling window bar
-        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.4; ctx.beginPath();
-        const bits = [1,0,1,1,0,0,1,0,1,1,1,0,0,1,0,1,0,1,1,0];
-        let x = 30;
-        const step = (W - 60) / bits.length;
-        bits.forEach((b, i) => {
-          const y = b ? 58 : 138;
-          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-          ctx.lineTo(x + step, y);
-          x += step;
-        });
-        ctx.stroke();
-        ctx.fillStyle = isAnomaly ? 'rgba(244,63,94,0.22)' : 'rgba(34,197,94,0.22)';
-        ctx.fillRect(30, 168, W - 60, 44);
-        ctx.fillStyle = isAnomaly ? '#f43f5e' : '#22c55e';
-        ctx.font = 'bold 13px monospace';
-        ctx.fillText(isAnomaly ? 'REPLAY BLOQUEADO: Contador 0x1A40 fuera de ventana futura [0x1A41..0x1B40]' : 'ROLLING CODE ACEPTADO: Contador 0x1A41 sincronizado (+1)', 44, 195);
-        document.getElementById('st').textContent = isAnomaly ? 'REPLAY CAZADO' : ' VENTANA OK';
-      } else if (PID === 'tempestlab') {
-        // Harmonic comb spectrum + shielding threshold line
-        for (let h = 1; h <= 15; h++) {
-          const xh = 40 + h * 40;
-          const amp = isAnomaly ? Math.max(18, 175 - h * 8.5) : Math.max(12, 95 - h * 6.5);
-          ctx.fillStyle = amp > 105 ? '#f43f5e' : '#2dd4bf';
-          ctx.fillRect(xh, H - 28 - amp, 18, amp);
-        }
-        ctx.strokeStyle = '#facc15'; ctx.setLineDash([6,4]);
-        ctx.beginPath(); ctx.moveTo(25, H - 133); ctx.lineTo(W - 25, H - 133); ctx.stroke(); ctx.setLineDash([]);
-        document.getElementById('st').textContent = isAnomaly ? 'EXCEDE CISPR-B' : 'BLINDAJE +78 dB';
-        out.knee_frequency_mhz = isAnomaly ? 424.4 : 132.6;
-      } else {
-        // Multi-node / spectrum & cryptographic stage canvas
-        for (let i = 0; i < 9; i++) {
-          const x0 = 42 + i * 70;
-          const h = isAnomaly && (i === 3 || i === 6) ? 168 : 65 + ((i * 29) % 85);
-          ctx.fillStyle = (isAnomaly && (i === 3 || i === 6)) ? '#f43f5e' : ACC;
-          ctx.fillRect(x0, H - 30 - h, 44, h);
-        }
-        ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 2.2; ctx.beginPath();
-        for (let x = 30; x < W - 30; x += 4) {
-          const y = 52 + Math.sin(x * 0.04) * 22 + Math.cos(x * 0.09) * 10;
-          if (x === 30) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-        document.getElementById('st').textContent = isAnomaly ? 'ALERTA DETECTADA' : 'VERIFICADO OK';
-        document.getElementById('st').style.color = isAnomaly ? '#f43f5e' : '#22c55e';
-        out.finding = isAnomaly ? 'Anomalia criptografica / de red detectada por motor determinista' : 'Parametros dentro de politica Zero-Trust';
-      }
-
-      document.getElementById('out').textContent = JSON.stringify(out, null, 2);
+      ctx.fillStyle = '#03060c';
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = THEME_GRID;
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 44) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      return { cv, ctx, W, H };
     }
 
-    setP(0);
+    async function sha256HexBytes(uint8) {
+      const digest = await crypto.subtle.digest('SHA-256', uint8);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function exportAppReport() {
+      const payload = { ...window.__APP_REPORT__, exported_utc: new Date().toISOString() };
+      const enc = new TextEncoder().encode(JSON.stringify(payload));
+      payload.integrity_sha256 = await sha256HexBytes(enc);
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${APP_ID}_${APP_VER}_report.json`;
+      a.click();
+    }
+
+    
+    function b64uEncStr(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = '';
+      bytes.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    function b64uEncBytes(u8) {
+      let bin = '';
+      u8.forEach(b => bin += String.fromCharCode(b));
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    function b64uDecStr(b64u) {
+      const pad = b64u.replace(/-/g, '+').replace(/_/g, '/');
+      const bin = atob(pad + '='.repeat((4 - (pad.length % 4)) % 4));
+      const u8 = Uint8Array.from(bin, c => c.charCodeAt(0));
+      return new TextDecoder().decode(u8);
+    }
+
+    async function signHs256(signingInput, secret) {
+      const key = await crypto.subtle.importKey(
+        'raw', new TextEncoder().encode(secret || 'x'),
+        { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']
+      );
+      const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(signingInput));
+      return b64uEncBytes(new Uint8Array(sig));
+    }
+
+    async function jwAttack(kind) {
+      const now = Math.floor(Date.now() / 1000);
+      if (kind === 'none') {
+        const h = { alg: 'none', typ: 'JWT' };
+        const p = { sub: 'admin', role: 'superuser', iat: now };
+        document.getElementById('jw-hdr').value = JSON.stringify(h, null, 2);
+        document.getElementById('jw-pay').value = JSON.stringify(p, null, 2);
+        document.getElementById('jw-tok').value = `${b64uEncStr(JSON.stringify(h))}.${b64uEncStr(JSON.stringify(p))}.`;
+        jwVerifyOnly();
+      } else if (kind === 'confusion') {
+        const h = { alg: 'HS256', typ: 'JWT', note: 'Server esperaba RS256 public key' };
+        const p = { sub: 'admin', aud: 'internal-api', exp: now + 3600 };
+        document.getElementById('jw-hdr').value = JSON.stringify(h, null, 2);
+        document.getElementById('jw-pay').value = JSON.stringify(p, null, 2);
+        document.getElementById('jw-sec').value = '-----BEGIN PUBLIC KEY-----MIIBIjANBg...';
+        await jwMintAndAudit();
+      } else if (kind === 'kid') {
+        const h = { alg: 'HS256', typ: 'JWT', kid: '../../../../dev/null' };
+        const p = { sub: 'root', scope: 'all', exp: now + 3600 };
+        document.getElementById('jw-hdr').value = JSON.stringify(h, null, 2);
+        document.getElementById('jw-pay').value = JSON.stringify(p, null, 2);
+        document.getElementById('jw-sec').value = '';
+        await jwMintAndAudit();
+      } else {
+        const h = { alg: 'HS256', typ: 'JWT', kid: 'key-2026-q4' };
+        const p = { iss: 'https://auth.rf-cyber-labs.es', sub: 'lucasmdg', aud: 'telemetry-api', iat: now, exp: now + 900, jti: '9b1deb4d-3b7d' };
+        document.getElementById('jw-hdr').value = JSON.stringify(h, null, 2);
+        document.getElementById('jw-pay').value = JSON.stringify(p, null, 2);
+        document.getElementById('jw-sec').value = 'clave_super_secreta_zero_trust_2026_32bytes!';
+        await jwMintAndAudit();
+      }
+    }
+
+    async function jwMintAndAudit() {
+      try {
+        const h = JSON.parse(document.getElementById('jw-hdr').value);
+        const p = JSON.parse(document.getElementById('jw-pay').value);
+        const sec = document.getElementById('jw-sec').value;
+        const headB = b64uEncStr(JSON.stringify(h));
+        const payB = b64uEncStr(JSON.stringify(p));
+        const sig = String(h.alg).toLowerCase() === 'none' ? '' : await signHs256(`${headB}.${payB}`, sec);
+        document.getElementById('jw-tok').value = `${headB}.${payB}.${sig}`;
+        await jwVerifyOnly();
+      } catch (_) {}
+    }
+
+    async function jwDecodeFromToken() {
+      const parts = document.getElementById('jw-tok').value.trim().split('.');
+      if (parts.length >= 2) {
+        try {
+          document.getElementById('jw-hdr').value = JSON.stringify(JSON.parse(b64uDecStr(parts[0])), null, 2);
+          document.getElementById('jw-pay').value = JSON.stringify(JSON.parse(b64uDecStr(parts[1])), null, 2);
+        } catch (_) {}
+      }
+      await jwVerifyOnly();
+    }
+
+    async function jwVerifyOnly() {
+      const tok = document.getElementById('jw-tok').value.trim();
+      const sec = document.getElementById('jw-sec').value;
+      const parts = tok.split('.');
+      if (parts.length < 2) return;
+      let h = {}, p = {};
+      try { h = JSON.parse(b64uDecStr(parts[0])); p = JSON.parse(b64uDecStr(parts[1])); } catch (_) { return; }
+
+      const expectedSig = await signHs256(`${parts[0]}.${parts[1]}`, sec);
+      const sigMatches = (parts[2] || '') === expectedSig && (parts[2] || '').length > 0;
+      const now = Math.floor(Date.now() / 1000);
+      const secretBits = sec.length * 6;
+
+      const isAlgNone = String(h.alg || '').toLowerCase() === 'none';
+      const isPubKeyConfusion = sec.includes('PUBLIC KEY');
+      const isKidTraversal = /\.\.|\/|\\|select\s/i.test(String(h.kid || ''));
+      const hasValidExp = typeof p.exp === 'number' && p.exp > now && (p.exp - (p.iat || now)) <= 86400;
+      const hasAudIss = Boolean(p.aud && p.iss);
+      const strongSecret = secretBits >= 192 && !isPubKeyConfusion;
+
+      const checks = [
+        { name: 'Algoritmo explícito fijado (bloqueo alg:none)', val: String(h.alg), ok: !isAlgNone },
+        { name: 'Firma criptográfica WebCrypto HMAC-SHA256', val: sigMatches ? 'Firma coincide' : 'Firma inválida/vacía', ok: sigMatches },
+        { name: 'Aislamiento asimétrico/simétrico (sin clave pública como HMAC)', val: isPubKeyConfusion ? 'Confusión RS256→HS256 !' : 'Clave aislada', ok: !isPubKeyConfusion },
+        { name: 'Sanitización estricta de cabecera kid', val: String(h.kid || '(sin kid)'), ok: !isKidTraversal },
+        { name: 'Expiración corta válida (exp presente y ≤ 24h)', val: p.exp ? `TTL ${p.exp - now}s` : 'SIN EXP !', ok: hasValidExp },
+        { name: 'Claims aud + iss + secreto ≥ 192 bits', val: `${secretBits} bits / aud:${p.aud || '—'}`, ok: hasAudIss && strongSecret }
+      ];
+
+      const rfcPass = checks.every(c => c.ok);
+      const naiveAccepts = isAlgNone || sigMatches; // Verificador ingenuo obedece header.alg
+
+      const sEl = document.getElementById('jw-k-sig');
+      sEl.textContent = sigMatches ? 'VÁLIDA ✓' : 'INVÁLIDA ✕';
+      sEl.style.color = sigMatches ? '#10b981' : '#f43f5e';
+      document.getElementById('jw-k-ent').textContent = secretBits + ' bits';
+
+      const nEl = document.getElementById('jw-k-naive');
+      nEl.textContent = (naiveAccepts && !rfcPass) ? 'VULNERADO !' : (naiveAccepts ? 'ACEPTA' : 'RECHAZA');
+      nEl.style.color = (naiveAccepts && !rfcPass) ? '#f43f5e' : '#10b981';
+
+      const rEl = document.getElementById('jw-k-rfc');
+      rEl.textContent = rfcPass ? 'ACEPTA ✓' : 'BLOQUEA 🛡';
+      rEl.style.color = rfcPass ? '#10b981' : '#38bdf8';
+
+      document.getElementById('jw-rows').innerHTML = checks.map(c => `
+        <tr>
+          <td>${c.name}</td>
+          <td><code>${c.val}</code></td>
+          <td class="${c.ok ? 'tag-ok' : 'tag-err'}">${c.ok ? 'CUMPLIDO ✓' : 'FALLO ✕'}</td>
+        </tr>`).join('');
+
+      const report = { header: h, payload: p, hmac_signature_valid: sigMatches, naive_verifier_exploited: naiveAccepts && !rfcPass, rfc8725_zero_trust_accepted: rfcPass, failed_controls: checks.filter(c => !c.ok).map(c => c.name) };
+      window.__APP_REPORT__ = report;
+      document.getElementById('jw-out').textContent = JSON.stringify(report, null, 2);
+    }
+
+    jwAttack('none');
+    
   </script>
 </body>
 </html>

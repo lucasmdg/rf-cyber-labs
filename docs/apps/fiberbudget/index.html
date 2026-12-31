@@ -3,184 +3,464 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FiberBudget v0.1 | @lucasmdg</title>
+  <title>FiberBudget v0.1 — Herramienta Funcional | @lucasmdg</title>
   <style>
     :root {
-      --bg:#050811; --card:#0c1424; --card2:#111d35; --border:#1e2f50;
-      --text:#f8fafc; --muted:#94a3b8; --acc:#38bdf8; --green:#22c55e; --amber:#f59e0b; --red:#f43f5e;
+      --bg:#050917; --card:#0b142b; --card2:#111f42; --border:#1f366d;
+      --acc:#38bdf8; --acc2:#fbbf24; --grid:rgba(56,189,248,0.12);
+      --text:#f8fafc; --muted:#94a3b8; --ok:#10b981; --warn:#f59e0b; --err:#f43f5e;
     }
     * { box-sizing:border-box; margin:0; padding:0; }
     body {
       font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-      background:radial-gradient(circle at 20% 0%,#10274d 0%,var(--bg) 58%);
+      background:radial-gradient(circle at 14% 0%, var(--card2) 0%, var(--bg) 64%);
       color:var(--text); min-height:100vh; line-height:1.5;
     }
-    .wrap { max-width:1160px; margin:0 auto; padding:24px 20px 48px; }
-    .top {
+    .wrap { max-width:1260px; margin:0 auto; padding:20px 18px 56px; }
+    .hdr {
       display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap;
-      gap:12px; padding-bottom:16px; border-bottom:1px solid var(--border); margin-bottom:18px;
+      gap:14px; padding-bottom:15px; border-bottom:1px solid var(--border); margin-bottom:18px;
     }
-    .badge {
-      display:inline-block; font-size:0.75rem; font-weight:700; padding:4px 12px; border-radius:999px;
-      background:rgba(56,189,248,0.15); color:var(--acc); border:1px solid var(--acc);
+    .pill {
+      display:inline-flex; align-items:center; gap:8px; font-size:0.74rem; font-weight:700;
+      padding:4px 12px; border-radius:999px; background:rgba(255,255,255,0.05);
+      color:var(--acc); border:1px solid var(--acc); letter-spacing:0.04em;
     }
-    h1 { font-size:1.48rem; margin-top:6px; letter-spacing:-0.02em; }
-    .sub { color:var(--muted); font-size:0.88rem; max-width:740px; margin-top:3px; }
+    h1 { font-size:1.45rem; margin-top:6px; letter-spacing:-0.02em; }
+    .sub { color:var(--muted); font-size:0.86rem; max-width:800px; margin-top:3px; }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
     .btn {
-      display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:8px;
-      font-size:0.82rem; font-weight:600; text-decoration:none; border:1px solid var(--border);
-      background:var(--card); color:var(--text); cursor:pointer;
+      display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:8px 13px;
+      border-radius:8px; font-size:0.81rem; font-weight:600; text-decoration:none;
+      border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer;
+      transition:border-color 0.15s, transform 0.08s;
     }
-    .btn.primary { background:var(--acc); border-color:var(--acc); color:#04101c; font-weight:700; }
-    .grid { display:grid; grid-template-columns:370px 1fr; gap:18px; }
-    @media(max-width:880px){ .grid{ grid-template-columns:1fr; } }
-    .card { background:rgba(12,20,36,0.95); border:1px solid var(--border); border-radius:12px; padding:16px; }
-    .card h2 { font-size:0.92rem; margin-bottom:9px; color:#e2e8f0; }
-    textarea {
-      width:100%; min-height:135px; background:#04070e; color:var(--acc); border:1px solid var(--border);
-      border-radius:8px; padding:10px; font-family:ui-monospace,monospace; font-size:0.8rem; margin-bottom:10px;
+    .btn:hover { border-color:var(--acc); }
+    .btn:active { transform:translateY(1px); }
+    .btn.primary { background:var(--acc); border-color:var(--acc); color:#040810; font-weight:700; }
+    .btn.accent2 { background:var(--acc2); border-color:var(--acc2); color:#040810; font-weight:700; }
+    .btn.sm { padding:5px 10px; font-size:0.76rem; }
+
+    .layout { display:grid; grid-template-columns:390px 1fr; gap:18px; align-items:start; }
+    @media(max-width:960px){ .layout { grid-template-columns:1fr; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:13px; padding:16px; }
+    .card h2 {
+      font-size:0.82rem; text-transform:uppercase; letter-spacing:0.05em;
+      color:var(--muted); margin-bottom:11px; display:flex; justify-content:space-between; align-items:center;
     }
-    canvas { width:100%; background:#04070d; border:1px solid var(--border); border-radius:9px; margin-bottom:10px; }
-    .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:11px; }
-    .kpi { background:var(--card2); border:1px solid var(--border); border-radius:8px; padding:9px 11px; }
-    .kpi .k { font-size:0.71rem; color:var(--muted); }
-    .kpi .v { font-size:0.98rem; font-weight:700; font-family:ui-monospace,monospace; color:var(--green); margin-top:2px; }
+    .field { margin-bottom:11px; }
+    .field label {
+      display:flex; justify-content:space-between; font-size:0.8rem;
+      color:#cbd5e1; margin-bottom:4px; font-weight:500;
+    }
+    .field label span.val { font-family:ui-monospace,monospace; color:var(--acc); font-weight:700; }
+    input[type=range] { width:100%; accent-color:var(--acc); cursor:pointer; }
+    input[type=text], input[type=number], select, textarea {
+      width:100%; background:#04070e; color:var(--text); border:1px solid var(--border);
+      border-radius:8px; padding:8px 10px; font-family:ui-monospace,monospace; font-size:0.8rem;
+    }
+    input:focus, select:focus, textarea:focus { outline:none; border-color:var(--acc); }
+    textarea { min-height:130px; resize:vertical; line-height:1.42; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+    .row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+
+    .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:13px; }
+    @media(max-width:700px){ .kpis { grid-template-columns:repeat(2,1fr); } }
+    .kpi { background:var(--card2); border:1px solid var(--border); border-radius:9px; padding:9px 11px; }
+    .kpi .k { font-size:0.69rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.03em; }
+    .kpi .v { font-size:1.02rem; font-weight:700; font-family:ui-monospace,monospace; margin-top:3px; color:var(--acc); }
+
+    canvas {
+      width:100%; background:#03060c; border:1px solid var(--border);
+      border-radius:10px; margin-bottom:11px; display:block;
+    }
     pre {
-      background:#04070e; border:1px solid var(--border); border-radius:8px; padding:10px;
-      font-family:ui-monospace,monospace; font-size:0.77rem; color:#cbd5e1; white-space:pre-wrap; max-height:170px; overflow:auto;
+      background:#04070e; border:1px solid var(--border); border-radius:9px; padding:11px;
+      font-family:ui-monospace,monospace; font-size:0.77rem; color:#cbd5e1;
+      white-space:pre-wrap; word-break:break-word; max-height:230px; overflow:auto;
     }
+    table { width:100%; border-collapse:collapse; font-size:0.79rem; margin-bottom:11px; }
+    th, td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-size:0.71rem; text-transform:uppercase; }
+    .tag-ok { color:#10b981; font-weight:700; }
+    .tag-warn { color:#f59e0b; font-weight:700; }
+    .tag-err { color:#f43f5e; font-weight:700; }
+    .dropzone {
+      border:2px dashed var(--border); border-radius:10px; padding:15px; text-align:center;
+      background:rgba(255,255,255,0.02); cursor:pointer; margin-bottom:11px; font-size:0.81rem; color:var(--muted);
+    }
+    .dropzone:hover { border-color:var(--acc); color:var(--text); }
+    details.hist { margin-top:16px; background:var(--card); border:1px solid var(--border); border-radius:11px; padding:11px 15px; }
+    details.hist summary { cursor:pointer; font-size:0.81rem; font-weight:600; color:var(--muted); }
+    .hist-row { display:flex; gap:10px; font-size:0.78rem; color:var(--muted); margin-top:8px; }
+    .hist-row .hv { font-family:ui-monospace,monospace; color:var(--acc2); font-weight:700; min-width:42px; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="top">
+    <div class="hdr">
       <div>
-        <span class="badge">FIBERBUDGET V0.1 · OTDR 1550 nm · 0.05 dB</span>
-        <h1>FiberBudget — Reflectometría Óptica OTDR (1550 nm) & Presupuesto FTTH GPON</h1>
+        <span class="pill">FIBERBUDGET V0.1 · ITU-T G.984 / G.652D · OTDR Reflectometry · 100% FUNCIONAL EN NAVEGADOR</span>
+        <h1>FiberBudget — Simulador de enlaces de fibra óptica GPON (1310/1490/1550 nm) y traza reflectométrica OTDR en tiempo real</h1>
         <p class="sub">Traza OTDR interactiva (Rayleigh + Fresnel) + Presupuesto óptico GPON Clase B+/C+ con splitters 1:32 y 1:64</p>
       </div>
-      <div style="display:flex;gap:8px;">
-        <a class="btn" href="../../index.html">← 14 Apps</a>
-        <a class="btn primary" href="https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/fiberbudget" target="_blank" rel="noopener">Código GitHub</a>
+      <div class="actions">
+        <a class="btn" href="../../index.html">← Hub (14 Apps)</a>
+        <button class="btn" onclick="exportAppReport()">⬇ Exportar JSON SHA-256</button>
+        <a class="btn primary" href="https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/fiberbudget" target="_blank" rel="noopener">Código Python + CLI</a>
       </div>
     </div>
 
-    <div class="grid">
+    
+    <div class="layout">
       <div class="card">
-        <h2>Parámetros y Escenarios de Prueba</h2>
-        <div style="display:flex;gap:8px;margin-bottom:9px;">
-          <button class="btn" onclick="setP(0)">Escenario Crítico / Anomalía</button>
-          <button class="btn" onclick="setP(1)">Escenario Óptimo</button>
+        <h2>Parámetros Físicos de Planta FTTH / OTDR</h2>
+        <div class="row2">
+          <div class="field">
+            <label>Longitud de onda</label>
+            <select id="fb-wl" onchange="fbCalc()">
+              <option value="1310">1310 nm (0.35 dB/km · Upstream)</option>
+              <option value="1490">1490 nm (0.22 dB/km · GPON Down)</option>
+              <option value="1550" selected>1550 nm (0.20 dB/km · OTDR / RF)</option>
+              <option value="1577">1577 nm (0.21 dB/km · XGS-PON)</option>
+              <option value="1625">1625 nm (0.23 dB/km · Mant. Vivo)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Estándar PON</label>
+            <select id="fb-std" onchange="fbCalc()">
+              <option value="-28" selected>GPON Clase B+ (Sens -28 dBm)</option>
+              <option value="-32">GPON Clase C+ (Sens -32 dBm)</option>
+              <option value="-29">XGS-PON N1 (Sens -29 dBm)</option>
+            </select>
+          </div>
         </div>
-        <textarea id="inp"></textarea>
-        <button class="btn primary" style="width:100%;justify-content:center;" onclick="runSim()">▶ Ejecutar Simulación en Tiempo Real</button>
-        <p style="font-size:0.78rem;color:var(--muted);margin-top:12px;">
-          En una fibra monomodo G.652D la luz sufre retrodispersión de Rayleigh continua (~0.20 dB/km a 1550 nm): un empalme por fusión apenas deja un escalón limpio sin pico, mientras que un conector sucio o un corte aire-vidrio …
-        </p>
+
+        <div class="field">
+          <label>Longitud total de fibra G.652D <span class="val" id="fb-len-v">12.5 km</span></label>
+          <input type="range" id="fb-len" min="1" max="40" step="0.5" value="12.5" oninput="fbCalc()" />
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label>Potencia OLT TX <span class="val" id="fb-tx-v">+3.5 dBm</span></label>
+            <input type="range" id="fb-tx" min="-1" max="7" step="0.5" value="3.5" oninput="fbCalc()" />
+          </div>
+          <div class="field">
+            <label>Ancho pulso OTDR</label>
+            <select id="fb-pulse" onchange="fbCalc()">
+              <option value="10">10 ns (Zona muerta 1.0 m)</option>
+              <option value="30">30 ns (Zona muerta 3.1 m)</option>
+              <option value="100" selected>100 ns (Zona muerta 10.2 m)</option>
+              <option value="500">500 ns (Largo alcance)</option>
+            </select>
+          </div>
+        </div>
+
+        <h2 style="margin-top:12px;">Añadir Evento Físico al Tramo</h2>
+        <div class="row3" style="margin-bottom:8px;">
+          <input type="number" id="ev-km" value="4.8" step="0.2" min="0.1" max="39" placeholder="km" />
+          <select id="ev-type">
+            <option value="splice">Fusión (0.06 dB)</option>
+            <option value="apc">Conector APC (0.25 dB / -62 dB)</option>
+            <option value="dirty" selected>Conector UPC Sucio (0.85 dB / -32 dB)</option>
+            <option value="bend">Macrocurvatura (1.9 dB)</option>
+            <option value="split8">Splitter PLC 1:8 (10.2 dB)</option>
+            <option value="split32">Splitter PLC 1:32 (16.5 dB)</option>
+            <option value="split64">Splitter PLC 1:64 (19.8 dB)</option>
+          </select>
+          <button class="btn primary sm" onclick="fbAddEvent()">+ Añadir</button>
+        </div>
+        <div style="display:flex;gap:7px;margin-bottom:10px;">
+          <button class="btn sm" style="flex:1" onclick="fbLoadPreset('dirty')">Cargar Avería Reflectiva</button>
+          <button class="btn sm" style="flex:1" onclick="fbLoadPreset('clean')">Cargar FTTH Nominal 1:32</button>
+        </div>
+
+        <table>
+          <thead><tr><th>Dist.</th><th>Evento en Planta</th><th>Pérdida</th><th></th></tr></thead>
+          <tbody id="fb-ev-rows"></tbody>
+        </table>
       </div>
 
       <div class="card">
         <div class="kpis">
-          <div class="kpi"><div class="k">Motor</div><div class="v" style="color:var(--acc)">FiberBudget v0.1</div></div>
-          <div class="kpi"><div class="k">Diagnóstico</div><div class="v" id="st">ANALIZADO</div></div>
-          <div class="kpi"><div class="k">Ejecución</div><div class="v">100% Local ✓</div></div>
+          <div class="kpi"><div class="k">Pérdida Total Enlace</div><div class="v" id="fb-k-loss">0 dB</div></div>
+          <div class="kpi"><div class="k">Potencia RX en ONT</div><div class="v" id="fb-k-rx">0 dBm</div></div>
+          <div class="kpi"><div class="k">Margen Óptico</div><div class="v" id="fb-k-margin">0 dB</div></div>
+          <div class="kpi"><div class="k">Zona Muerta OTDR</div><div class="v" id="fb-k-dz">0 m</div></div>
         </div>
-        <canvas id="cv" width="700" height="245"></canvas>
-        <pre id="out"></pre>
+
+        <h2>Traza Reflectométrica OTDR Interactiva (Pasa el ratón o haz clic para medir km y dB) <span id="fb-cursor" style="color:var(--acc);font-family:monospace;"></span></h2>
+        <canvas id="fb-cv" width="800" height="295" style="cursor:crosshair"></canvas>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <h2 style="margin:0;">Presupuesto Óptico Detallado &amp; Diagnóstico ITU-T G.984</h2>
+          <button class="btn sm" onclick="fbExportCSV()">⬇ Descargar Traza CSV</button>
+        </div>
+        <pre id="fb-out"></pre>
       </div>
     </div>
+    
+
+    <details class="hist">
+      <summary>Historial evolutivo de ingeniería (1 versiones desplegadas) y comando CLI Python reproducible</summary>
+      <div class='hist-row'><span class='hv'>v0.1</span><span>Traza OTDR interactiva (Rayleigh + Fresnel) + Presupuesto óptico GPON Clase B+/C+ con splitters 1:32 y 1:64</span></div>
+      <div class="hist-row"><span class="hv">CLI</span><span><code>python apps/fiberbudget/cli.py --simulate --sweep --fuzz</code></span></div>
+    </details>
   </div>
 
   <script>
-    const PID = "fiberbudget";
-    const VER = "v0.1";
-    const ACC = "#38bdf8";
-    const PRESETS = ["wavelength_nm=1550\nfiber_km=7.4\nfusion_splice_km=2.1 (0.05dB)\ndirty_connector_km=4.8 (refl=-32dB)\nsplitter=1:32", "wavelength_nm=1310\nfiber_km=5.0\nfusion_splice_km=2.5 (0.04dB)\nclean_apc_connector=on\nsplitter=1:16"];
+    const APP_ID = "fiberbudget";
+    const APP_VER = "v0.1";
+    const THEME_ACC = "#38bdf8";
+    const THEME_ACC2 = "#fbbf24";
+    const THEME_GRID = "rgba(56,189,248,0.12)";
+    window.__APP_REPORT__ = { app: APP_ID, version: APP_VER };
 
-    function setP(i) { document.getElementById('inp').value = PRESETS[i]; runSim(); }
-
-    function runSim() {
-      const raw = document.getElementById('inp').value;
-      const cv = document.getElementById('cv');
+    function clearGridCanvas(id) {
+      const cv = document.getElementById(id);
       const ctx = cv.getContext('2d');
       const W = cv.width, H = cv.height;
-      ctx.fillStyle = '#04070d'; ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = 'rgba(148,163,184,0.10)';
-      for (let x = 0; x < W; x += 46) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
-      for (let y = 0; y < H; y += 38) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
-
-      let out = { product: PID, version: VER };
-      const isAnomaly = raw.includes('REPLAY') || raw.includes('DOWNGRD') || raw.includes('dirty') || raw.includes('UNSHIELDED') || raw.includes('../../') || raw.includes('incoming_syn');
-
-      if (PID === 'fiberbudget') {
-        // OTDR Rayleigh slope + splice drop + Fresnel reflection spike
-        ctx.strokeStyle = ACC; ctx.lineWidth = 2.5; ctx.beginPath();
-        for (let x = 35; x < W - 30; x += 3) {
-          const km = ((x - 35) / (W - 65)) * 8.5;
-          let db = 28 - km * 1.4 - (km > 2.1 ? 1.2 : 0) - (km > 6.2 ? 9.5 : 0);
-          if (isAnomaly && Math.abs(km - 4.8) < 0.14) db += 11.5; // Fresnel reflection spike
-          if (Math.abs(km - 6.2) < 0.10) db += 6.0;
-          const y = H - 30 - Math.max(5, db * 5.6);
-          if (x === 35) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-        document.getElementById('st').textContent = isAnomaly ? 'PICO FRESNEL -32dB' : 'MARGEN +6.8 dB OK';
-        document.getElementById('st').style.color = isAnomaly ? '#f43f5e' : '#22c55e';
-        out.otdr_events = isAnomaly ? ['2.1km: Fusion Splice (-0.05 dB)', '4.8km: Dirty Connector Fresnel Spike (-32 dB)', '6.2km: Splitter 1:32 (-16.3 dB)'] : ['Clean Rayleigh slope (0.20 dB/km)'];
-      } else if (PID === 'subghzdecoder') {
-        // Digital OOK / Manchester pulse train + rolling window bar
-        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.4; ctx.beginPath();
-        const bits = [1,0,1,1,0,0,1,0,1,1,1,0,0,1,0,1,0,1,1,0];
-        let x = 30;
-        const step = (W - 60) / bits.length;
-        bits.forEach((b, i) => {
-          const y = b ? 58 : 138;
-          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-          ctx.lineTo(x + step, y);
-          x += step;
-        });
-        ctx.stroke();
-        ctx.fillStyle = isAnomaly ? 'rgba(244,63,94,0.22)' : 'rgba(34,197,94,0.22)';
-        ctx.fillRect(30, 168, W - 60, 44);
-        ctx.fillStyle = isAnomaly ? '#f43f5e' : '#22c55e';
-        ctx.font = 'bold 13px monospace';
-        ctx.fillText(isAnomaly ? 'REPLAY BLOQUEADO: Contador 0x1A40 fuera de ventana futura [0x1A41..0x1B40]' : 'ROLLING CODE ACEPTADO: Contador 0x1A41 sincronizado (+1)', 44, 195);
-        document.getElementById('st').textContent = isAnomaly ? 'REPLAY CAZADO' : ' VENTANA OK';
-      } else if (PID === 'tempestlab') {
-        // Harmonic comb spectrum + shielding threshold line
-        for (let h = 1; h <= 15; h++) {
-          const xh = 40 + h * 40;
-          const amp = isAnomaly ? Math.max(18, 175 - h * 8.5) : Math.max(12, 95 - h * 6.5);
-          ctx.fillStyle = amp > 105 ? '#f43f5e' : '#2dd4bf';
-          ctx.fillRect(xh, H - 28 - amp, 18, amp);
-        }
-        ctx.strokeStyle = '#facc15'; ctx.setLineDash([6,4]);
-        ctx.beginPath(); ctx.moveTo(25, H - 133); ctx.lineTo(W - 25, H - 133); ctx.stroke(); ctx.setLineDash([]);
-        document.getElementById('st').textContent = isAnomaly ? 'EXCEDE CISPR-B' : 'BLINDAJE +78 dB';
-        out.knee_frequency_mhz = isAnomaly ? 424.4 : 132.6;
-      } else {
-        // Multi-node / spectrum & cryptographic stage canvas
-        for (let i = 0; i < 9; i++) {
-          const x0 = 42 + i * 70;
-          const h = isAnomaly && (i === 3 || i === 6) ? 168 : 65 + ((i * 29) % 85);
-          ctx.fillStyle = (isAnomaly && (i === 3 || i === 6)) ? '#f43f5e' : ACC;
-          ctx.fillRect(x0, H - 30 - h, 44, h);
-        }
-        ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 2.2; ctx.beginPath();
-        for (let x = 30; x < W - 30; x += 4) {
-          const y = 52 + Math.sin(x * 0.04) * 22 + Math.cos(x * 0.09) * 10;
-          if (x === 30) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-        document.getElementById('st').textContent = isAnomaly ? 'ALERTA DETECTADA' : 'VERIFICADO OK';
-        document.getElementById('st').style.color = isAnomaly ? '#f43f5e' : '#22c55e';
-        out.finding = isAnomaly ? 'Anomalia criptografica / de red detectada por motor determinista' : 'Parametros dentro de politica Zero-Trust';
-      }
-
-      document.getElementById('out').textContent = JSON.stringify(out, null, 2);
+      ctx.fillStyle = '#03060c';
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = THEME_GRID;
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 44) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      return { cv, ctx, W, H };
     }
 
-    setP(0);
+    async function sha256HexBytes(uint8) {
+      const digest = await crypto.subtle.digest('SHA-256', uint8);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function exportAppReport() {
+      const payload = { ...window.__APP_REPORT__, exported_utc: new Date().toISOString() };
+      const enc = new TextEncoder().encode(JSON.stringify(payload));
+      payload.integrity_sha256 = await sha256HexBytes(enc);
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${APP_ID}_${APP_VER}_report.json`;
+      a.click();
+    }
+
+    
+    const EV_CATALOG = {
+      splice:  { label: 'Empalme Fusión', loss: 0.06, refl: -72 },
+      apc:     { label: 'Conector SC/APC limpio', loss: 0.25, refl: -62 },
+      dirty:   { label: 'Conector UPC sucio (Fresnel)', loss: 0.85, refl: -32 },
+      bend:    { label: 'Macrocurvatura en arqueta', loss: 1.90, refl: -70 },
+      split8:  { label: 'Splitter PLC 1:8', loss: 10.20, refl: -55 },
+      split32: { label: 'Splitter PLC 1:32', loss: 16.50, refl: -55 },
+      split64: { label: 'Splitter PLC 1:64', loss: 19.80, refl: -55 }
+    };
+    let fbEvents = [];
+    let fbTracePoints = [];
+    let hoverKm = null;
+
+    function fbLoadPreset(mode) {
+      if (mode === 'dirty') {
+        document.getElementById('fb-wl').value = '1550';
+        document.getElementById('fb-len').value = '12.5';
+        fbEvents = [
+          { km: 2.2, type: 'splice' },
+          { km: 4.8, type: 'dirty' },
+          { km: 7.4, type: 'bend' },
+          { km: 9.6, type: 'split32' }
+        ];
+      } else {
+        document.getElementById('fb-wl').value = '1490';
+        document.getElementById('fb-len').value = '8.5';
+        fbEvents = [
+          { km: 2.0, type: 'splice' },
+          { km: 4.5, type: 'apc' },
+          { km: 6.8, type: 'split32' }
+        ];
+      }
+      fbCalc();
+    }
+
+    function fbAddEvent() {
+      const km = parseFloat(document.getElementById('ev-km').value);
+      const maxKm = parseFloat(document.getElementById('fb-len').value);
+      const type = document.getElementById('ev-type').value;
+      if (isNaN(km) || km <= 0 || km >= maxKm) return;
+      fbEvents.push({ km: +km.toFixed(2), type });
+      fbEvents.sort((a, b) => a.km - b.km);
+      fbCalc();
+    }
+
+    function fbDelEvent(idx) {
+      fbEvents.splice(idx, 1);
+      fbCalc();
+    }
+
+    function alphaForWl(wl, type) {
+      const map = { '1310': 0.35, '1490': 0.22, '1550': 0.20, '1577': 0.21, '1625': 0.23 };
+      return map[String(wl)] || 0.20;
+    }
+
+    function fbCalc() {
+      const wl = +document.getElementById('fb-wl').value;
+      const sens = +document.getElementById('fb-std').value;
+      const lenKm = +document.getElementById('fb-len').value;
+      const txDbm = +document.getElementById('fb-tx').value;
+      const pulseNs = +document.getElementById('fb-pulse').value;
+
+      document.getElementById('fb-len-v').textContent = lenKm.toFixed(1) + ' km';
+      document.getElementById('fb-tx-v').textContent = (txDbm >= 0 ? '+' : '') + txDbm.toFixed(1) + ' dBm';
+
+      const alpha = alphaForWl(wl);
+      const bendMultiplier = wl >= 1550 ? 1.35 : 0.75; // Macrocurvaturas penalizan mucho más en 1550/1625 nm
+      const nEff = 1.4677;
+      const deadZoneM = +((299792458 * (pulseNs * 1e-9)) / (2 * nEff)).toFixed(2);
+
+      const validEvents = fbEvents.filter(e => e.km < lenKm);
+      document.getElementById('fb-ev-rows').innerHTML = validEvents.map((e, i) => {
+        const info = EV_CATALOG[e.type];
+        const eLoss = e.type === 'bend' ? +(info.loss * bendMultiplier).toFixed(2) : info.loss;
+        return `<tr><td><code>${e.km} km</code></td><td>${info.label}</td><td>-${eLoss} dB</td><td><button class="btn sm" onclick="fbDelEvent(${i})">✕</button></td></tr>`;
+      }).join('') || '<tr><td colspan="4" style="color:var(--muted)">Sin eventos puntuales (solo atenuación Rayleigh)</td></tr>';
+
+      let evLossSum = 0;
+      validEvents.forEach(e => {
+        const info = EV_CATALOG[e.type];
+        evLossSum += (e.type === 'bend' ? info.loss * bendMultiplier : info.loss);
+      });
+      const fiberAtten = lenKm * alpha;
+      const totalLoss = +(fiberAtten + evLossSum).toFixed(2);
+      const rxPower = +(txDbm - totalLoss).toFixed(2);
+      const margin = +(rxPower - sens).toFixed(2);
+      const ok = margin >= 3.0;
+
+      document.getElementById('fb-k-loss').textContent = totalLoss + ' dB';
+      document.getElementById('fb-k-rx').textContent = rxPower + ' dBm';
+      const mEl = document.getElementById('fb-k-margin');
+      mEl.textContent = (margin >= 0 ? '+' : '') + margin + ' dB';
+      mEl.style.color = ok ? '#10b981' : (margin >= 0 ? '#f59e0b' : '#f43f5e');
+      document.getElementById('fb-k-dz').textContent = deadZoneM + ' m';
+
+      // Generar puntos físicos reales de traza OTDR
+      const { ctx, W, H } = clearGridCanvas('fb-cv');
+      const padL = 48, padR = 24, padT = 22, padB = 32;
+      const maxPlotKm = Math.max(lenKm * 1.12, lenKm + 1.0);
+      const pulseWidthKm = Math.max(0.06, deadZoneM / 1000 * 3.5);
+      const noiseFloor = -34 - Math.log10(pulseNs) * 4.5;
+
+      fbTracePoints = [];
+      const N = 360;
+      for (let i = 0; i <= N; i++) {
+        const z = (i / N) * maxPlotKm;
+        let lvl = 0;
+        if (z <= lenKm) {
+          lvl = -z * alpha;
+          validEvents.forEach(e => {
+            const info = EV_CATALOG[e.type];
+            const eLoss = e.type === 'bend' ? info.loss * bendMultiplier : info.loss;
+            if (z >= e.km) lvl -= eLoss;
+            if (info.refl > -60 && Math.abs(z - e.km) <= pulseWidthKm) {
+              const shape = Math.exp(-Math.pow((z - e.km) / (pulseWidthKm * 0.45), 2));
+              lvl += ((info.refl + 68) * 0.34) * shape;
+            }
+          });
+          // Pico Fresnel final de corte vidrio-aire al terminar la fibra
+          if (Math.abs(z - lenKm) <= pulseWidthKm) {
+            lvl += 9.5 * Math.exp(-Math.pow((z - lenKm) / (pulseWidthKm * 0.4), 2));
+          }
+        } else {
+          lvl = noiseFloor + Math.sin(i * 7.3) * 1.3 + Math.cos(i * 13.1) * 0.9;
+        }
+        lvl = Math.max(noiseFloor - 2, lvl);
+        fbTracePoints.push({ km: +z.toFixed(3), db: +lvl.toFixed(2) });
+      }
+
+      const minDb = -46, maxDb = 12;
+      const xOf = km => padL + (km / maxPlotKm) * (W - padL - padR);
+      const yOf = db => padT + ((maxDb - db) / (maxDb - minDb)) * (H - padT - padB);
+
+      // Ejes
+      ctx.fillStyle = '#94a3b8'; ctx.font = '11px monospace';
+      for (let db = -40; db <= 10; db += 10) {
+        const y = yOf(db);
+        ctx.fillText(db + 'dB', 6, y + 4);
+      }
+      for (let k = 0; k <= maxPlotKm; k += Math.max(1, Math.round(maxPlotKm / 8))) {
+        ctx.fillText(k + 'km', xOf(k) - 10, H - 9);
+      }
+
+      // Dibujar curva OTDR
+      ctx.strokeStyle = THEME_ACC; ctx.lineWidth = 2.3; ctx.beginPath();
+      fbTracePoints.forEach((pt, idx) => {
+        const px = xOf(pt.km), py = yOf(pt.db);
+        if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      });
+      ctx.stroke();
+
+      // Marcar eventos sobre la curva
+      validEvents.forEach(e => {
+        const ex = xOf(e.km);
+        ctx.strokeStyle = e.type === 'dirty' || e.type === 'bend' ? '#f43f5e' : '#fbbf24';
+        ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(ex, padT); ctx.lineTo(ex, H - padB); ctx.stroke();
+        ctx.setLineDash([]);
+      });
+
+      if (hoverKm !== null) {
+        const nearest = fbTracePoints.reduce((best, p) => Math.abs(p.km - hoverKm) < Math.abs(best.km - hoverKm) ? p : best, fbTracePoints[0]);
+        const cx = xOf(nearest.km), cy = yOf(nearest.db);
+        ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(cx, padT); ctx.lineTo(cx, H - padB); ctx.stroke();
+        ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(cx, cy, 4.5, 0, Math.PI * 2); ctx.fill();
+        document.getElementById('fb-cursor').textContent = `Cursor: ${nearest.km.toFixed(2)} km → ${nearest.db.toFixed(2)} dB`;
+      }
+
+      const dirtyAlerts = validEvents.filter(e => e.type === 'dirty').map(e => `⚠ Pico Fresnel (-32 dB) en ${e.km} km: limpiar férula UPC o migrar a SC/APC.`);
+      const bendAlerts = validEvents.filter(e => e.type === 'bend').map(e => `⚠ Macrocurvatura detectada en ${e.km} km (sensible a λ=${wl} nm).`);
+
+      const summary = {
+        wavelength_nm: wl,
+        attenuation_coeff_db_km: alpha,
+        fiber_length_km: lenKm,
+        fiber_rayleigh_loss_db: +fiberAtten.toFixed(2),
+        events_loss_db: +evLossSum.toFixed(2),
+        total_link_loss_db: totalLoss,
+        olt_tx_dbm: txDbm,
+        ont_rx_dbm: rxPower,
+        receiver_sensitivity_dbm: sens,
+        power_margin_db: margin,
+        otdr_event_dead_zone_m: deadZoneM,
+        itu_g984_compliant: ok,
+        diagnostics: [
+          ok ? '✓ Margen óptico ≥ 3.0 dB cumple diseño FTTH con reserva de envejecimiento.' : '✕ Margen insuficiente (< 3.0 dB): reducir nivel de splitting, limpiar conectores o usar óptica C+.',
+          ...dirtyAlerts,
+          ...bendAlerts
+        ]
+      };
+      window.__APP_REPORT__ = summary;
+      document.getElementById('fb-out').textContent = JSON.stringify(summary, null, 2);
+    }
+
+    function fbExportCSV() {
+      const rows = ['km,backscatter_db', ...fbTracePoints.map(p => `${p.km},${p.db}`)].join('\n');
+      const blob = new Blob([rows], { type: 'text/csv' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'otdr_trace_fiberbudget.csv';
+      a.click();
+    }
+
+    document.getElementById('fb-cv').addEventListener('mousemove', ev => {
+      const rect = ev.target.getBoundingClientRect();
+      const relX = ((ev.clientX - rect.left) / rect.width) * ev.target.width;
+      const lenKm = +document.getElementById('fb-len').value;
+      const maxPlotKm = Math.max(lenKm * 1.12, lenKm + 1.0);
+      hoverKm = Math.max(0, Math.min(maxPlotKm, ((relX - 48) / (ev.target.width - 72)) * maxPlotKm));
+      fbCalc();
+    });
+
+    fbLoadPreset('dirty');
+    
   </script>
 </body>
 </html>

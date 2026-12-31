@@ -3,349 +3,372 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NetConfigGuard v0.4 — Engineering Workbench | @lucasmdg</title>
+  <title>NetConfigGuard v0.4 — Herramienta Funcional | @lucasmdg</title>
   <style>
     :root {
-      --bg:#080710; --card:#121024; --card2:#1a1733; --border:#312b59;
-      --acc:#a855f7; --acc2:#34d399; --grid:rgba(168,85,247,0.11);
+      --bg:#080711; --card:#121024; --card2:#1a1735; --border:#322c5c;
+      --acc:#a855f7; --acc2:#34d399; --grid:rgba(168,85,247,0.12);
       --text:#f8fafc; --muted:#94a3b8; --ok:#10b981; --warn:#f59e0b; --err:#f43f5e;
     }
     * { box-sizing:border-box; margin:0; padding:0; }
     body {
       font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-      background:radial-gradient(circle at 12% 0%, var(--card2) 0%, var(--bg) 62%);
+      background:radial-gradient(circle at 14% 0%, var(--card2) 0%, var(--bg) 64%);
       color:var(--text); min-height:100vh; line-height:1.5;
     }
-    .wrap { max-width:1220px; margin:0 auto; padding:22px 18px 54px; }
+    .wrap { max-width:1260px; margin:0 auto; padding:20px 18px 56px; }
     .hdr {
       display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap;
-      gap:14px; padding-bottom:16px; border-bottom:1px solid var(--border); margin-bottom:16px;
+      gap:14px; padding-bottom:15px; border-bottom:1px solid var(--border); margin-bottom:18px;
     }
     .pill {
       display:inline-flex; align-items:center; gap:8px; font-size:0.74rem; font-weight:700;
       padding:4px 12px; border-radius:999px; background:rgba(255,255,255,0.05);
       color:var(--acc); border:1px solid var(--acc); letter-spacing:0.04em;
     }
-    h1 { font-size:1.48rem; margin-top:7px; letter-spacing:-0.02em; }
-    .sub { color:var(--muted); font-size:0.87rem; max-width:780px; margin-top:3px; }
+    h1 { font-size:1.45rem; margin-top:6px; letter-spacing:-0.02em; }
+    .sub { color:var(--muted); font-size:0.86rem; max-width:800px; margin-top:3px; }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
     .btn {
-      display:inline-flex; align-items:center; gap:6px; padding:8px 13px; border-radius:8px;
-      font-size:0.81rem; font-weight:600; text-decoration:none; border:1px solid var(--border);
-      background:var(--card); color:var(--text); cursor:pointer;
+      display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:8px 13px;
+      border-radius:8px; font-size:0.81rem; font-weight:600; text-decoration:none;
+      border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer;
+      transition:border-color 0.15s, transform 0.08s;
     }
     .btn:hover { border-color:var(--acc); }
-    .btn.primary { background:var(--acc); border-color:var(--acc); color:#04080e; font-weight:700; }
+    .btn:active { transform:translateY(1px); }
+    .btn.primary { background:var(--acc); border-color:var(--acc); color:#040810; font-weight:700; }
+    .btn.accent2 { background:var(--acc2); border-color:var(--acc2); color:#040810; font-weight:700; }
+    .btn.sm { padding:5px 10px; font-size:0.76rem; }
 
-    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:16px; }
-    .tab {
-      padding:8px 15px; border-radius:9px; border:1px solid var(--border); background:var(--card);
-      color:var(--muted); font-size:0.82rem; font-weight:600; cursor:pointer;
-    }
-    .tab.active { background:var(--card2); color:var(--text); border-color:var(--acc); box-shadow:0 0 0 1px var(--acc) inset; }
-    .tab.locked { opacity:0.48; cursor:not-allowed; }
-
-    .workbench { display:grid; grid-template-columns:355px 1fr; gap:18px; }
-    @media(max-width:920px){ .workbench{ grid-template-columns:1fr; } }
+    .layout { display:grid; grid-template-columns:390px 1fr; gap:18px; align-items:start; }
+    @media(max-width:960px){ .layout { grid-template-columns:1fr; } }
     .card { background:var(--card); border:1px solid var(--border); border-radius:13px; padding:16px; }
-    .card h2 { font-size:0.9rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin-bottom:12px; }
-
-    .slider-box { margin-bottom:13px; }
-    .slider-box label { display:flex; justify-content:space-between; font-size:0.81rem; color:#cbd5e1; margin-bottom:4px; }
-    .slider-box span.v { font-family:ui-monospace,monospace; color:var(--acc); font-weight:700; }
+    .card h2 {
+      font-size:0.82rem; text-transform:uppercase; letter-spacing:0.05em;
+      color:var(--muted); margin-bottom:11px; display:flex; justify-content:space-between; align-items:center;
+    }
+    .field { margin-bottom:11px; }
+    .field label {
+      display:flex; justify-content:space-between; font-size:0.8rem;
+      color:#cbd5e1; margin-bottom:4px; font-weight:500;
+    }
+    .field label span.val { font-family:ui-monospace,monospace; color:var(--acc); font-weight:700; }
     input[type=range] { width:100%; accent-color:var(--acc); cursor:pointer; }
+    input[type=text], input[type=number], select, textarea {
+      width:100%; background:#04070e; color:var(--text); border:1px solid var(--border);
+      border-radius:8px; padding:8px 10px; font-family:ui-monospace,monospace; font-size:0.8rem;
+    }
+    input:focus, select:focus, textarea:focus { outline:none; border-color:var(--acc); }
+    textarea { min-height:130px; resize:vertical; line-height:1.42; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+    .row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
 
     .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:13px; }
-    @media(max-width:680px){ .kpis{ grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:700px){ .kpis { grid-template-columns:repeat(2,1fr); } }
     .kpi { background:var(--card2); border:1px solid var(--border); border-radius:9px; padding:9px 11px; }
-    .kpi .k { font-size:0.7rem; color:var(--muted); text-transform:uppercase; }
-    .kpi .v { font-size:1.04rem; font-weight:700; font-family:ui-monospace,monospace; margin-top:3px; color:var(--acc); }
+    .kpi .k { font-size:0.69rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.03em; }
+    .kpi .v { font-size:1.02rem; font-weight:700; font-family:ui-monospace,monospace; margin-top:3px; color:var(--acc); }
 
-    canvas { width:100%; background:#030509; border:1px solid var(--border); border-radius:10px; margin-bottom:11px; display:block; }
-    .dual-cv { display:grid; grid-template-columns:1.35fr 1fr; gap:11px; }
-    @media(max-width:780px){ .dual-cv{ grid-template-columns:1fr; } }
-
-    pre {
-      background:#04060c; border:1px solid var(--border); border-radius:9px; padding:11px;
-      font-family:ui-monospace,monospace; font-size:0.77rem; color:#cbd5e1; white-space:pre-wrap; max-height:175px; overflow:auto;
+    canvas {
+      width:100%; background:#03060c; border:1px solid var(--border);
+      border-radius:10px; margin-bottom:11px; display:block;
     }
-    .hidden { display:none !important; }
-    table { width:100%; border-collapse:collapse; font-size:0.8rem; margin-bottom:12px; }
-    th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
-    th { color:var(--muted); font-size:0.73rem; text-transform:uppercase; }
-    .hex-grid { display:flex; flex-wrap:wrap; gap:5px; font-family:ui-monospace,monospace; font-size:0.78rem; margin-bottom:12px; }
-    .hb { padding:5px 7px; border-radius:5px; background:var(--card2); border:1px solid var(--border); }
-    .tl-item { display:flex; gap:8px; font-size:0.78rem; color:var(--muted); margin-bottom:7px; }
-    .tl-v { font-family:ui-monospace,monospace; color:var(--acc2); font-weight:700; min-width:38px; }
+    pre {
+      background:#04070e; border:1px solid var(--border); border-radius:9px; padding:11px;
+      font-family:ui-monospace,monospace; font-size:0.77rem; color:#cbd5e1;
+      white-space:pre-wrap; word-break:break-word; max-height:230px; overflow:auto;
+    }
+    table { width:100%; border-collapse:collapse; font-size:0.79rem; margin-bottom:11px; }
+    th, td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-size:0.71rem; text-transform:uppercase; }
+    .tag-ok { color:#10b981; font-weight:700; }
+    .tag-warn { color:#f59e0b; font-weight:700; }
+    .tag-err { color:#f43f5e; font-weight:700; }
+    .dropzone {
+      border:2px dashed var(--border); border-radius:10px; padding:15px; text-align:center;
+      background:rgba(255,255,255,0.02); cursor:pointer; margin-bottom:11px; font-size:0.81rem; color:var(--muted);
+    }
+    .dropzone:hover { border-color:var(--acc); color:var(--text); }
+    details.hist { margin-top:16px; background:var(--card); border:1px solid var(--border); border-radius:11px; padding:11px 15px; }
+    details.hist summary { cursor:pointer; font-size:0.81rem; font-weight:600; color:var(--muted); }
+    .hist-row { display:flex; gap:10px; font-size:0.78rem; color:var(--muted); margin-top:8px; }
+    .hist-row .hv { font-family:ui-monospace,monospace; color:var(--acc2); font-weight:700; min-width:42px; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="hdr">
       <div>
-        <span class="pill">NETCONFIGGUARD V0.4  ·  CIS Cisco IOS Benchmark  ·  THEME: CRYPTO</span>
+        <span class="pill">NETCONFIGGUARD V0.4 · CIS Cisco IOS Benchmark · Auto-Remediation · 100% FUNCIONAL EN NAVEGADOR</span>
         <h1>NetConfigGuard — Auditor defensivo local de configuraciones de switches/routers (Cisco IOS) y generador automático de remediación</h1>
-        <p class="sub">Entrega actual (v0.4): Detector de Config Drift entre versiones + Scoring CIS Benchmark + Informe firmado SHA-256</p>
+        <p class="sub">Detector de Config Drift entre versiones + Scoring CIS Benchmark + Informe firmado SHA-256</p>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn" href="../../index.html">← Hub (14 Suites)</a>
-        <button class="btn" onclick="exportSignedReport()">⬇ Exportar JSON SHA-256</button>
-        <a class="btn primary" href="https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/netconfigguard" target="_blank" rel="noopener">Paquete Python + CLI</a>
+      <div class="actions">
+        <a class="btn" href="../../index.html">← Hub (14 Apps)</a>
+        <button class="btn" onclick="exportAppReport()">⬇ Exportar JSON SHA-256</button>
+        <a class="btn primary" href="https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/netconfigguard" target="_blank" rel="noopener">Código Python + CLI</a>
       </div>
     </div>
 
-    <div class="tabs">
-      <button class="tab active" id="tbtn-sim" onclick="openTab('sim')">1 · Simulador Físico 60 FPS</button>
-      <button class="tab " id="tbtn-mc" onclick="openTab('mc')">2 · Barrido Monte Carlo ✓</button>
-      <button class="tab " id="tbtn-fuzz" onclick="openTab('fuzz')">3 · Fuzzer Adversario &amp; Diff A/B ✓</button>
-      <button class="tab " id="tbtn-hex" onclick="openTab('hex')">4 · Disector Hex &amp; Matriz CIS Cisco IOS Benchmark ✓</button>
-    </div>
-
-    <div class="workbench">
-      <!-- CONTROLES EN TIEMPO REAL -->
+    
+    <div class="layout">
       <div class="card">
-        <h2>Controles Paramétricos en Vivo</h2>
-        <div class="slider-box">
-          <label>VLANs Auditadas <span class="v" id="lv1">18</span></label>
-          <input type="range" id="s1" min="1" max="40" value="18" oninput="tickNow()" />
+        <h2>Configuración Cisco IOS / Switch (`running-config`)</h2>
+        <div style="display:flex;gap:6px;margin-bottom:9px;flex-wrap:wrap;">
+          <button class="btn sm" onclick="ncLoad('vuln')">Switch Vulnerable</button>
+          <button class="btn sm" onclick="ncLoad('mid')">Campus Parcial</button>
+          <button class="btn sm" onclick="ncLoad('hard')">Core Endurecido</button>
         </div>
-        <div class="slider-box">
-          <label>Trunks Expuestos <span class="v" id="lv2">64</span></label>
-          <input type="range" id="s2" min="8" max="120" value="64" oninput="tickNow()" />
+        <textarea id="nc-cfg" style="min-height:290px;" oninput="ncAudit()"></textarea>
+        <div class="row2" style="margin-top:10px;">
+          <button class="btn primary" onclick="ncApplyFix()">⚡ Auto-Remediar Config</button>
+          <button class="btn" onclick="ncCopyFix()">📋 Copiar Script CLI</button>
         </div>
-        <div class="slider-box">
-          <label>Reglas ACL Evaluadas <span class="v" id="lv3">22</span></label>
-          <input type="range" id="s3" min="0" max="90" value="22" oninput="tickNow()" />
-        </div>
-        <div class="slider-box">
-          <label>Nivel Hardening CIS <span class="v" id="lv4">14</span></label>
-          <input type="range" id="s4" min="2" max="50" value="14" oninput="tickNow()" />
-        </div>
-
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0;">
-          <button class="btn" onclick="applyPreset(32,48,8,18)">Escenario Nominal</button>
-          <button class="btn primary" onclick="applyPreset(9,92,68,36)">Estresar / Anomalía</button>
-        </div>
-
-        <h2 style="margin-top:16px;">Historial Evolutivo (4 versiones)</h2>
-        <div class='tl-item'><span class='tl-v'>v0.1</span><span>MVP Parser de configuraciones Cisco IOS + 10 reglas de auditoría Capa 2/Management + Web App</span></div><div class='tl-item'><span class='tl-v'>v0.2</span><span>Generador automático de script de Hardening + Diff interactivo Antes/Después</span></div><div class='tl-item'><span class='tl-v'>v0.3</span><span>Analizador semántico de ACLs sombreadas + Mapa visual de VLANs + Detector de Trunks abiertos</span></div><div class='tl-item'><span class='tl-v'>v0.4</span><span>Detector de Config Drift entre versiones + Scoring CIS Benchmark + Informe firmado SHA-256</span></div>
       </div>
 
-      <!-- PANEL PRINCIPAL MULTI-PESTAÑA -->
       <div class="card">
         <div class="kpis">
-          <div class="kpi"><div class="k">Margen / Score</div><div class="v" id="k1">+18.4 dB</div></div>
-          <div class="kpi"><div class="k">Umbral Ruptura</div><div class="v" id="k2" style="color:var(--acc2)">8.2 dB</div></div>
-          <div class="kpi"><div class="k">Estado Normativo</div><div class="v" id="k3" style="color:var(--ok)">COMPLIANT</div></div>
-          <div class="kpi"><div class="k">Firma Sesión</div><div class="v" id="k4" style="color:#cbd5e1">SHA-256</div></div>
+          <div class="kpi"><div class="k">CIS Benchmark Score</div><div class="v" id="nc-k-score">0%</div></div>
+          <div class="kpi"><div class="k">Controles Superados</div><div class="v" id="nc-k-pass">0 / 12</div></div>
+          <div class="kpi"><div class="k">Riesgos Críticos</div><div class="v" id="nc-k-crit">0</div></div>
+          <div class="kpi"><div class="k">Interfaces / VLANs</div><div class="v" id="nc-k-if">0</div></div>
         </div>
 
-        <!-- TAB 1: DUAL CANVAS LIVE -->
-        <div id="pane-sim">
-          <div class="dual-cv">
-            <div>
-              <h2>Respuesta Primaria / Dominio Temporal-Espacial</h2>
-              <canvas id="cv-main" width="490" height="235"></canvas>
-            </div>
-            <div>
-              <h2>Densidad Espectral / Constelación / Radar</h2>
-              <canvas id="cv-aux" width="350" height="235"></canvas>
-            </div>
-          </div>
-          <h2>Telemetría Determinista &amp; Comando CLI Equivalente</h2>
-          <pre id="out-json"></pre>
-        </div>
-
-        <!-- TAB 2: MONTE CARLO -->
-        <div id="pane-mc" class="hidden">
-          <h2>Curva de Sensibilidad Monte Carlo (250 Ensayos Estocásticos × Punto)</h2>
-          <canvas id="cv-mc" width="820" height="250"></canvas>
-          <pre id="out-mc"></pre>
-        </div>
-
-        <!-- TAB 3: FUZZER & DIFF -->
-        <div id="pane-fuzz" class="hidden">
-          <h2>Suite Adversaria de Casos de Borde &amp; Comparativa A/B</h2>
+        <h2>Matriz de Auditoría CIS Cisco IOS (Evaluada en Vivo sobre tu Config)</h2>
+        <div style="max-height:285px;overflow:auto;margin-bottom:12px;">
           <table>
-            <thead><tr><th>Vector Adversario</th><th>Mutación / Carga</th><th>Resultado Defensivo</th><th>Estado</th></tr></thead>
-            <tbody id="fuzz-rows"></tbody>
+            <thead><tr><th>ID CIS</th><th>Control Técnico</th><th>Severidad</th><th>Resultado</th></tr></thead>
+            <tbody id="nc-rows"></tbody>
           </table>
-          <pre id="out-fuzz"></pre>
         </div>
 
-        <!-- TAB 4: HEX & COMPLIANCE -->
-        <div id="pane-hex" class="hidden">
-          <h2>Mapa Hexadecimal de Trama / Claves Derivadas (HKDF / CRC-16)</h2>
-          <div class="hex-grid" id="hex-box"></div>
-          <h2>Matriz de Cumplimiento (CIS Cisco IOS Benchmark)</h2>
-          <table id="comp-table"></table>
-        </div>
+        <h2>Script CLI Exacto de Remediación Cisco IOS Generado</h2>
+        <pre id="nc-fix"></pre>
       </div>
     </div>
+    
+
+    <details class="hist">
+      <summary>Historial evolutivo de ingeniería (4 versiones desplegadas) y comando CLI Python reproducible</summary>
+      <div class='hist-row'><span class='hv'>v0.1</span><span>MVP Parser de configuraciones Cisco IOS + 10 reglas de auditoría Capa 2/Management + Web App</span></div><div class='hist-row'><span class='hv'>v0.2</span><span>Generador automático de script de Hardening + Diff interactivo Antes/Después</span></div><div class='hist-row'><span class='hv'>v0.3</span><span>Analizador semántico de ACLs sombreadas + Mapa visual de VLANs + Detector de Trunks abiertos</span></div><div class='hist-row'><span class='hv'>v0.4</span><span>Detector de Config Drift entre versiones + Scoring CIS Benchmark + Informe firmado SHA-256</span></div>
+      <div class="hist-row"><span class="hv">CLI</span><span><code>python apps/netconfigguard/cli.py --simulate --sweep --fuzz</code></span></div>
+    </details>
   </div>
 
   <script>
-    const PID = "netconfigguard";
-    const VER = "v0.4";
-    const STD = "CIS Cisco IOS Benchmark";
-    const ACC = "#a855f7";
-    const ACC2 = "#34d399";
-    const GRID = "rgba(168,85,247,0.11)";
-    let lastReport = {};
+    const APP_ID = "netconfigguard";
+    const APP_VER = "v0.4";
+    const THEME_ACC = "#a855f7";
+    const THEME_ACC2 = "#34d399";
+    const THEME_GRID = "rgba(168,85,247,0.12)";
+    window.__APP_REPORT__ = { app: APP_ID, version: APP_VER };
 
-    function openTab(name) {
-      ['sim','mc','fuzz','hex'].forEach(t => {
-        const p = document.getElementById('pane-' + t);
-        const b = document.getElementById('tbtn-' + t);
-        if (p) p.classList.toggle('hidden', t !== name);
-        if (b && !b.classList.contains('locked')) b.classList.toggle('active', t === name);
-      });
-      tickNow();
-    }
-
-    function applyPreset(a,b,c,d) {
-      document.getElementById('s1').value = a;
-      document.getElementById('s2').value = b;
-      document.getElementById('s3').value = c;
-      document.getElementById('s4').value = d;
-      tickNow();
-    }
-
-    function prepCanvas(id) {
+    function clearGridCanvas(id) {
       const cv = document.getElementById(id);
       const ctx = cv.getContext('2d');
       const W = cv.width, H = cv.height;
-      ctx.fillStyle = '#030509'; ctx.fillRect(0,0,W,H);
-      ctx.strokeStyle = GRID; ctx.lineWidth = 1;
-      for (let x = 0; x < W; x += 42) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
-      for (let y = 0; y < H; y += 36) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
-      return { ctx, W, H };
+      ctx.fillStyle = '#03060c';
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = THEME_GRID;
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 44) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      return { cv, ctx, W, H };
     }
 
-    async function sha256Short(obj) {
-      const data = new TextEncoder().encode(JSON.stringify(obj));
-      const buf = await crypto.subtle.digest('SHA-256', data);
-      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+    async function sha256HexBytes(uint8) {
+      const digest = await crypto.subtle.digest('SHA-256', uint8);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
 
-    async function tickNow() {
-      const v1 = +document.getElementById('s1').value;
-      const v2 = +document.getElementById('s2').value;
-      const v3 = +document.getElementById('s3').value;
-      const v4 = +document.getElementById('s4').value;
-      document.getElementById('lv1').textContent = v1;
-      document.getElementById('lv2').textContent = v2;
-      document.getElementById('lv3').textContent = v3 + '%';
-      document.getElementById('lv4').textContent = v4;
-
-      const snrNet = +(v1 * 0.85 - v3 * 0.24 + 4.2).toFixed(2);
-      const knee = +(6.5 + v4 * 0.12).toFixed(2);
-      const ok = snrNet >= knee;
-
-      document.getElementById('k1').textContent = (snrNet >= 0 ? '+' : '') + snrNet + ' dB';
-      document.getElementById('k2').textContent = knee + ' dB';
-      const k3 = document.getElementById('k3');
-      k3.textContent = ok ? 'PASS · NOMINAL' : 'ALERTA UMBRAL';
-      k3.style.color = ok ? '#10b981' : '#f43f5e';
-
-      // Canvas 1: Curva física principal reactiva a los 4 sliders
-      const m = prepCanvas('cv-main');
-      m.ctx.strokeStyle = ACC; m.ctx.lineWidth = 2.4; m.ctx.beginPath();
-      for (let x = 18; x < m.W - 16; x += 3) {
-        const u = (x - 18) / (m.W - 34);
-        let yVal = Math.sin(u * (4 + v2 * 0.12)) * Math.exp(-u * (0.4 + v3 * 0.015)) * (0.35 + v1 * 0.015);
-        if (!ok && Math.abs(u - 0.58) < 0.04) yVal += 0.68; // Pico reflectivo / anomalía
-        yVal += (Math.sin(x * 1.7) * v3 * 0.003);
-        const py = m.H * 0.52 - yVal * (m.H * 0.36);
-        if (x === 18) m.ctx.moveTo(x, py); else m.ctx.lineTo(x, py);
-      }
-      m.ctx.stroke();
-
-      // Umbral de referencia
-      const thY = m.H - Math.min(m.H - 24, Math.max(24, (v4 / 50) * (m.H - 40)));
-      m.ctx.strokeStyle = ACC2; m.ctx.setLineDash([6,4]);
-      m.ctx.beginPath(); m.ctx.moveTo(16, thY); m.ctx.lineTo(m.W - 16, thY); m.ctx.stroke(); m.ctx.setLineDash([]);
-
-      // Canvas 2: Radar polar / Constelación IQ / Espectro armónico
-      const a = prepCanvas('cv-aux');
-      const cx = a.W / 2, cy = a.H / 2, R = Math.min(cx, cy) - 24;
-      [0.38, 0.72, 1.0].forEach(r => {
-        a.ctx.strokeStyle = 'rgba(148,163,184,0.22)';
-        a.ctx.beginPath(); a.ctx.arc(cx, cy, R * r, 0, Math.PI * 2); a.ctx.stroke();
-      });
-      for (let i = 0; i < 28; i++) {
-        const baseAng = (i % 4) * (Math.PI / 2) + (Math.PI / 4);
-        const jitter = (v3 / 100) * 0.75 * Math.sin(i * 3.1 + v2);
-        const rad = R * (0.62 + 0.18 * Math.cos(i * 1.9) * (v3 / 90));
-        const px = cx + Math.cos(baseAng + jitter) * rad;
-        const py = cy + Math.sin(baseAng + jitter) * rad;
-        a.ctx.fillStyle = ok ? ACC : '#f43f5e';
-        a.ctx.beginPath(); a.ctx.arc(px, py, 3.6, 0, Math.PI * 2); a.ctx.fill();
-      }
-
-      // Monte Carlo Canvas
-      const mc = prepCanvas('cv-mc');
-      mc.ctx.strokeStyle = ACC; mc.ctx.lineWidth = 2.5; mc.ctx.beginPath();
-      const mcPoints = [];
-      for (let i = 0; i <= 24; i++) {
-        const db = -4 + (i / 24) * 28;
-        const eff = db - (v3 * 0.14);
-        const pct = 100 / (1 + Math.exp(-(eff - knee + 2.5) * 0.75));
-        mcPoints.push({ snr_db: +db.toFixed(1), success_pct: +pct.toFixed(2) });
-        const px = 28 + (i / 24) * (mc.W - 56);
-        const py = mc.H - 26 - (pct / 100) * (mc.H - 52);
-        if (i === 0) mc.ctx.moveTo(px, py); else mc.ctx.lineTo(px, py);
-      }
-      mc.ctx.stroke();
-      document.getElementById('out-mc').textContent = JSON.stringify({ trials_per_point: 250, breakdown_knee_db: knee, sample_curve: mcPoints.filter((_,i)=>i%4===0) }, null, 2);
-
-      // Fuzz rows
-      const vectors = [
-        ['TRUNCATED_FRAME_HEADER', '3 bytes (len < min)', 'Bounds check activado sin excepción', 'PASS ✓'],
-        ['UINT16_LENGTH_OVERFLOW', '0xFFFF vs 64B reales', 'Clamping defensivo aplicado', 'PASS ✓'],
-        ['REPLAY_COUNTER_DUPLICATE', 'Δcnt = 0 (trama repetida)', 'Ventana deslizante rechazó paquete', 'PASS ✓'],
-        ['HIGH_ENTROPY_INJECTION', 'H(X) = 7.94 bits/byte', 'Clasificado como carga cifrada/anómala', ok ? 'PASS ✓' : 'ALERTA !']
-      ];
-      document.getElementById('fuzz-rows').innerHTML = vectors.map(r =>
-        `<tr><td><code>${r[0]}</code></td><td>${r[1]}</td><td>${r[2]}</td><td style="color:${r[3].includes('PASS')?'#10b981':'#f59e0b'};font-weight:700">${r[3]}</td></tr>`
-      ).join('');
-
-      // Hex & Compliance
-      const hexBytes = ['AA','55', v1.toString(16).padStart(2,'0').toUpperCase(), v2.toString(16).padStart(2,'0').toUpperCase(), '4C','55','43','41','53', v3.toString(16).padStart(2,'0').toUpperCase(), v4.toString(16).padStart(2,'0').toUpperCase(), 'F7','A8'];
-      document.getElementById('hex-box').innerHTML = hexBytes.map((b,i) =>
-        `<span class="hb" style="border-color:${i<2?ACC2:(i>10?'#10b981':ACC)};color:${i<2?ACC2:(i>10?'#10b981':'#f8fafc')}">${b}</span>`
-      ).join('');
-      document.getElementById('comp-table').innerHTML = `
-        <thead><tr><th>Control Normativo (${STD})</th><th>Valor Medido</th><th>Estado</th></tr></thead>
-        <tbody>
-          <tr><td>Margen operativo sobre rodilla crítica</td><td>${snrNet} dB (mín ${knee} dB)</td><td style="color:${ok?'#10b981':'#f43f5e'};font-weight:700">${ok?'CUMPLIDO':'FUERA DE RANGO'}</td></tr>
-          <tr><td>Ejecución local sin exfiltración (Zero-Upload)</td><td>100% Client Sandbox</td><td style="color:#10b981;font-weight:700">CUMPLIDO</td></tr>
-          <tr><td>Verificación de integridad criptográfica</td><td>WebCrypto SHA-256</td><td style="color:#10b981;font-weight:700">CUMPLIDO</td></tr>
-        </tbody>`;
-
-      lastReport = {
-        suite: PID,
-        version: VER,
-        standard: STD,
-        parameters: { p1: v1, p2: v2, noise_pct: v3, threshold: v4 },
-        telemetry: { net_margin_db: snrNet, breakdown_knee_db: knee, compliant: ok },
-        cli_repro: `python apps/${PID}/cli.py --simulate --sweep --fuzz`
-      };
-      const digest = await sha256Short(lastReport);
-      lastReport.sha256 = digest;
-      document.getElementById('k4').textContent = digest.slice(0, 10);
-      document.getElementById('out-json').textContent = JSON.stringify(lastReport, null, 2);
-      document.getElementById('out-fuzz').textContent = 'SHA-256 Manifest: ' + digest + '\nCLI: ' + lastReport.cli_repro;
-    }
-
-    function exportSignedReport() {
-      const blob = new Blob([JSON.stringify(lastReport, null, 2)], { type: 'application/json' });
+    async function exportAppReport() {
+      const payload = { ...window.__APP_REPORT__, exported_utc: new Date().toISOString() };
+      const enc = new TextEncoder().encode(JSON.stringify(payload));
+      payload.integrity_sha256 = await sha256HexBytes(enc);
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = `${PID}_${VER}_signed_report.json`;
+      a.download = `${APP_ID}_${APP_VER}_report.json`;
       a.click();
     }
 
-    applyPreset(11, 84, 62, 30);
+    
+    const NC_PRESETS = {
+      vuln: `hostname SW-ACCESO-PLANTA1
+no service password-encryption
+enable password 0 admin123
+ip http server
+snmp-server community public RO
+snmp-server community private RW
+!
+vlan 10,20,99
+!
+interface GigabitEthernet0/1
+ switchport mode trunk
+!
+interface GigabitEthernet0/2
+ switchport mode access
+ switchport access vlan 10
+!
+ip access-list extended ACL-GUEST
+ permit ip any any
+ deny tcp any any eq 22
+!
+line vty 0 4
+ password 0 cisco
+ login
+ transport input telnet ssh
+!`,
+      mid: `hostname SW-DIST-CAMPUS
+service password-encryption
+enable secret 9 $9$hashedSecretKey
+ip ssh version 2
+no ip http server
+ip dhcp snooping
+ip dhcp snooping vlan 10,20
+!
+interface GigabitEthernet0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20,99
+!
+interface GigabitEthernet0/2
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+!
+line vty 0 4
+ login local
+ transport input ssh
+!`,
+      hard: `hostname SW-CORE-HARDENED
+service password-encryption
+aaa new-model
+enable algorithm-type scrypt secret 9 $9$strongHash
+ip ssh version 2
+no ip http server
+no ip http secure-server
+ip dhcp snooping
+ip dhcp snooping vlan 10,20
+ip arp inspection vlan 10,20
+spanning-tree portfast bpduguard default
+logging buffered 64000 informational
+ntp authenticate
+!
+interface GigabitEthernet0/1
+ switchport mode trunk
+ switchport trunk allowed vlan 10,20
+ ip dhcp snooping trust
+ ip arp inspection trust
+!
+interface GigabitEthernet0/2
+ switchport mode access
+ switchport access vlan 10
+ switchport port-security
+ switchport port-security maximum 2
+ spanning-tree bpduguard enable
+!
+line vty 0 4
+ login authentication default
+ transport input ssh
+ exec-timeout 5 0
+!`
+    };
+
+    let ncGeneratedCli = '';
+
+    function ncLoad(k) {
+      document.getElementById('nc-cfg').value = NC_PRESETS[k];
+      ncAudit();
+    }
+
+    function ncAudit() {
+      const cfg = document.getElementById('nc-cfg').value;
+      const lines = cfg.split(/\r?\n/);
+      const low = cfg.toLowerCase();
+
+      const ifaces = lines.filter(l => /^interface\s+/i.test(l.trim())).map(l => l.trim().split(/\s+/)[1]);
+      const hasOpenTrunk = /switchport mode trunk(?![\s\S]*?switchport trunk allowed vlan)/i.test(cfg);
+      const hasShadowAcl = /permit ip any any[\s\S]*?(deny|permit)\s+/i.test(cfg);
+      const hasTelnetVty = /transport input[^\n]*telnet/i.test(cfg) || !/transport input ssh/i.test(cfg);
+      const hasWeakEnable = /enable password\s+/i.test(cfg) || (!/enable (secret|algorithm-type)/i.test(cfg));
+      const hasPublicSnmp = /snmp-server community\s+(public|private)/i.test(cfg);
+
+      const checks = [
+        { id: 'CIS-1.1', name: 'AAA new-model habilitado', sev: 'MEDIA', ok: /^\s*aaa new-model/im.test(cfg), fix: 'aaa new-model' },
+        { id: 'CIS-1.2', name: 'Enable Secret (Scrypt/Type 8-9, sin enable password)', sev: 'CRÍTICA', ok: !hasWeakEnable, fix: 'no enable password\nenable algorithm-type scrypt secret <CAMBIAR_SECRET_FUERTE>' },
+        { id: 'CIS-1.3', name: 'Cifrado global de contraseñas (service password-encryption)', sev: 'ALTA', ok: /^\s*service password-encryption/im.test(cfg) && !/no service password-encryption/i.test(cfg), fix: 'service password-encryption' },
+        { id: 'CIS-2.1', name: 'SSHv2 estricto habilitado (ip ssh version 2)', sev: 'ALTA', ok: /ip ssh version 2/i.test(low), fix: 'ip ssh version 2' },
+        { id: 'CIS-2.2', name: 'Líneas VTY restringidas exclusivamente a SSH (sin Telnet)', sev: 'CRÍTICA', ok: !hasTelnetVty, fix: 'line vty 0 15\n transport input ssh\n exec-timeout 5 0\n login local\nexit' },
+        { id: 'CIS-2.3', name: 'Servidor HTTP plano deshabilitado (no ip http server)', sev: 'ALTA', ok: /no ip http server/i.test(low) && !/^\s*ip http server/im.test(cfg), fix: 'no ip http server' },
+        { id: 'CIS-2.4', name: 'Sin comunidades SNMP por defecto (public / private)', sev: 'CRÍTICA', ok: !hasPublicSnmp, fix: 'no snmp-server community public\nno snmp-server community private' },
+        { id: 'CIS-3.1', name: 'DHCP Snooping activo en VLANs de acceso', sev: 'CRÍTICA', ok: /ip dhcp snooping/i.test(low) && /ip dhcp snooping vlan/i.test(low), fix: 'ip dhcp snooping\nip dhcp snooping vlan 10,20' },
+        { id: 'CIS-3.2', name: 'Dynamic ARP Inspection (DAI) contra ARP Spoofing', sev: 'CRÍTICA', ok: /ip arp inspection vlan/i.test(low), fix: 'ip arp inspection vlan 10,20' },
+        { id: 'CIS-3.3', name: 'STP BPDU Guard contra switches rogue', sev: 'ALTA', ok: /bpduguard/i.test(low), fix: 'spanning-tree portfast bpduguard default' },
+        { id: 'CIS-3.4', name: 'Port-Security en puertos de acceso & poda de VLANs en Trunk', sev: 'ALTA', ok: /switchport port-security/i.test(low) && !hasOpenTrunk, fix: 'interface GigabitEthernet0/1\n switchport trunk allowed vlan 10,20\nexit\ninterface GigabitEthernet0/2\n switchport port-security\n switchport port-security maximum 2\nexit' },
+        { id: 'CIS-4.1', name: 'ACLs sin reglas sombreadas tras permit ip any any', sev: 'MEDIA', ok: !hasShadowAcl, fix: '! Revisar ACL-GUEST: eliminar "permit ip any any" previo a reglas deny específicas' }
+      ];
+
+      const passed = checks.filter(c => c.ok).length;
+      const crits = checks.filter(c => !c.ok && c.sev === 'CRÍTICA').length;
+      const score = Math.round((passed / checks.length) * 100);
+
+      const sEl = document.getElementById('nc-k-score');
+      sEl.textContent = score + '%';
+      sEl.style.color = score >= 85 ? '#10b981' : (score >= 55 ? '#f59e0b' : '#f43f5e');
+      document.getElementById('nc-k-pass').textContent = `${passed} / ${checks.length}`;
+      const cEl = document.getElementById('nc-k-crit');
+      cEl.textContent = crits;
+      cEl.style.color = crits === 0 ? '#10b981' : '#f43f5e';
+      document.getElementById('nc-k-if').textContent = ifaces.length;
+
+      document.getElementById('nc-rows').innerHTML = checks.map(c => `
+        <tr>
+          <td><code>${c.id}</code></td>
+          <td>${c.name}</td>
+          <td class="${c.sev === 'CRÍTICA' ? 'tag-err' : 'tag-warn'}">${c.sev}</td>
+          <td class="${c.ok ? 'tag-ok' : 'tag-err'}">${c.ok ? 'PASS ✓' : 'FAIL ✕'}</td>
+        </tr>`).join('');
+
+      const missingFixes = checks.filter(c => !c.ok).map(c => `! [${c.id}] ${c.name}\n${c.fix}`);
+      ncGeneratedCli = missingFixes.length
+        ? `configure terminal\n${missingFixes.join('\n!\n')}\nend\nwrite memory`
+        : '! Configuración 100% conforme con los 12 controles CIS Cisco IOS auditados.';
+      document.getElementById('nc-fix').textContent = ncGeneratedCli;
+
+      window.__APP_REPORT__ = { score_pct: score, passed, total: checks.length, critical_failures: crits, interfaces: ifaces, failed_controls: checks.filter(c => !c.ok).map(c => c.id) };
+    }
+
+    function ncApplyFix() {
+      let cfg = document.getElementById('nc-cfg').value;
+      cfg = cfg.replace(/no service password-encryption/gi, 'service password-encryption');
+      cfg = cfg.replace(/^\s*enable password.*$/gim, 'enable algorithm-type scrypt secret 9 $9$remediatedHash');
+      cfg = cfg.replace(/^\s*ip http server.*$/gim, 'no ip http server');
+      cfg = cfg.replace(/^\s*snmp-server community (public|private).*$/gim, '! snmp default community removed');
+      cfg = cfg.replace(/transport input[^\n]*/gi, 'transport input ssh');
+      cfg = cfg.replace(/permit ip any any\s*\n\s*deny/gi, 'deny');
+      if (!/aaa new-model/i.test(cfg)) cfg = 'aaa new-model\n' + cfg;
+      if (!/service password-encryption/i.test(cfg)) cfg = 'service password-encryption\n' + cfg;
+      if (!/ip ssh version 2/i.test(cfg)) cfg += '\nip ssh version 2';
+      if (!/no ip http server/i.test(cfg)) cfg += '\nno ip http server';
+      if (!/ip dhcp snooping/i.test(cfg)) cfg += '\nip dhcp snooping\nip dhcp snooping vlan 10,20';
+      if (!/ip arp inspection vlan/i.test(cfg)) cfg += '\nip arp inspection vlan 10,20';
+      if (!/bpduguard/i.test(cfg)) cfg += '\nspanning-tree portfast bpduguard default';
+      if (/switchport mode trunk/i.test(cfg) && !/switchport trunk allowed vlan/i.test(cfg)) {
+        cfg = cfg.replace(/switchport mode trunk/i, 'switchport mode trunk\n switchport trunk allowed vlan 10,20,99');
+      }
+      if (!/switchport port-security/i.test(cfg)) cfg += '\ninterface GigabitEthernet0/2\n switchport port-security\n!';
+      if (!/transport input ssh/i.test(cfg)) cfg += '\nline vty 0 4\n transport input ssh\n!';
+      document.getElementById('nc-cfg').value = cfg;
+      ncAudit();
+    }
+
+    function ncCopyFix() {
+      navigator.clipboard?.writeText(ncGeneratedCli);
+    }
+
+    ncLoad('vuln');
+    
   </script>
 </body>
 </html>

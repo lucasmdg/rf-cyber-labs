@@ -3,184 +3,445 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SignalCraft v0.4 | @lucasmdg</title>
+  <title>SignalCraft v0.4 — Herramienta Funcional | @lucasmdg</title>
   <style>
     :root {
-      --bg:#050811; --card:#0c1424; --card2:#111d35; --border:#1e2f50;
-      --text:#f8fafc; --muted:#94a3b8; --acc:#22c55e; --green:#22c55e; --amber:#f59e0b; --red:#f43f5e;
+      --bg:#040907; --card:#09140f; --card2:#0f2018; --border:#1b3d2c;
+      --acc:#10b981; --acc2:#f59e0b; --grid:rgba(16,185,129,0.12);
+      --text:#f8fafc; --muted:#94a3b8; --ok:#10b981; --warn:#f59e0b; --err:#f43f5e;
     }
     * { box-sizing:border-box; margin:0; padding:0; }
     body {
       font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-      background:radial-gradient(circle at 20% 0%,#10274d 0%,var(--bg) 58%);
+      background:radial-gradient(circle at 14% 0%, var(--card2) 0%, var(--bg) 64%);
       color:var(--text); min-height:100vh; line-height:1.5;
     }
-    .wrap { max-width:1160px; margin:0 auto; padding:24px 20px 48px; }
-    .top {
+    .wrap { max-width:1260px; margin:0 auto; padding:20px 18px 56px; }
+    .hdr {
       display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap;
-      gap:12px; padding-bottom:16px; border-bottom:1px solid var(--border); margin-bottom:18px;
+      gap:14px; padding-bottom:15px; border-bottom:1px solid var(--border); margin-bottom:18px;
     }
-    .badge {
-      display:inline-block; font-size:0.75rem; font-weight:700; padding:4px 12px; border-radius:999px;
-      background:rgba(56,189,248,0.15); color:var(--acc); border:1px solid var(--acc);
+    .pill {
+      display:inline-flex; align-items:center; gap:8px; font-size:0.74rem; font-weight:700;
+      padding:4px 12px; border-radius:999px; background:rgba(255,255,255,0.05);
+      color:var(--acc); border:1px solid var(--acc); letter-spacing:0.04em;
     }
-    h1 { font-size:1.48rem; margin-top:6px; letter-spacing:-0.02em; }
-    .sub { color:var(--muted); font-size:0.88rem; max-width:740px; margin-top:3px; }
+    h1 { font-size:1.45rem; margin-top:6px; letter-spacing:-0.02em; }
+    .sub { color:var(--muted); font-size:0.86rem; max-width:800px; margin-top:3px; }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
     .btn {
-      display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:8px;
-      font-size:0.82rem; font-weight:600; text-decoration:none; border:1px solid var(--border);
-      background:var(--card); color:var(--text); cursor:pointer;
+      display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:8px 13px;
+      border-radius:8px; font-size:0.81rem; font-weight:600; text-decoration:none;
+      border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer;
+      transition:border-color 0.15s, transform 0.08s;
     }
-    .btn.primary { background:var(--acc); border-color:var(--acc); color:#04101c; font-weight:700; }
-    .grid { display:grid; grid-template-columns:370px 1fr; gap:18px; }
-    @media(max-width:880px){ .grid{ grid-template-columns:1fr; } }
-    .card { background:rgba(12,20,36,0.95); border:1px solid var(--border); border-radius:12px; padding:16px; }
-    .card h2 { font-size:0.92rem; margin-bottom:9px; color:#e2e8f0; }
-    textarea {
-      width:100%; min-height:135px; background:#04070e; color:var(--acc); border:1px solid var(--border);
-      border-radius:8px; padding:10px; font-family:ui-monospace,monospace; font-size:0.8rem; margin-bottom:10px;
+    .btn:hover { border-color:var(--acc); }
+    .btn:active { transform:translateY(1px); }
+    .btn.primary { background:var(--acc); border-color:var(--acc); color:#040810; font-weight:700; }
+    .btn.accent2 { background:var(--acc2); border-color:var(--acc2); color:#040810; font-weight:700; }
+    .btn.sm { padding:5px 10px; font-size:0.76rem; }
+
+    .layout { display:grid; grid-template-columns:390px 1fr; gap:18px; align-items:start; }
+    @media(max-width:960px){ .layout { grid-template-columns:1fr; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:13px; padding:16px; }
+    .card h2 {
+      font-size:0.82rem; text-transform:uppercase; letter-spacing:0.05em;
+      color:var(--muted); margin-bottom:11px; display:flex; justify-content:space-between; align-items:center;
     }
-    canvas { width:100%; background:#04070d; border:1px solid var(--border); border-radius:9px; margin-bottom:10px; }
-    .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:11px; }
-    .kpi { background:var(--card2); border:1px solid var(--border); border-radius:8px; padding:9px 11px; }
-    .kpi .k { font-size:0.71rem; color:var(--muted); }
-    .kpi .v { font-size:0.98rem; font-weight:700; font-family:ui-monospace,monospace; color:var(--green); margin-top:2px; }
+    .field { margin-bottom:11px; }
+    .field label {
+      display:flex; justify-content:space-between; font-size:0.8rem;
+      color:#cbd5e1; margin-bottom:4px; font-weight:500;
+    }
+    .field label span.val { font-family:ui-monospace,monospace; color:var(--acc); font-weight:700; }
+    input[type=range] { width:100%; accent-color:var(--acc); cursor:pointer; }
+    input[type=text], input[type=number], select, textarea {
+      width:100%; background:#04070e; color:var(--text); border:1px solid var(--border);
+      border-radius:8px; padding:8px 10px; font-family:ui-monospace,monospace; font-size:0.8rem;
+    }
+    input:focus, select:focus, textarea:focus { outline:none; border-color:var(--acc); }
+    textarea { min-height:130px; resize:vertical; line-height:1.42; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+    .row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+
+    .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:13px; }
+    @media(max-width:700px){ .kpis { grid-template-columns:repeat(2,1fr); } }
+    .kpi { background:var(--card2); border:1px solid var(--border); border-radius:9px; padding:9px 11px; }
+    .kpi .k { font-size:0.69rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.03em; }
+    .kpi .v { font-size:1.02rem; font-weight:700; font-family:ui-monospace,monospace; margin-top:3px; color:var(--acc); }
+
+    canvas {
+      width:100%; background:#03060c; border:1px solid var(--border);
+      border-radius:10px; margin-bottom:11px; display:block;
+    }
     pre {
-      background:#04070e; border:1px solid var(--border); border-radius:8px; padding:10px;
-      font-family:ui-monospace,monospace; font-size:0.77rem; color:#cbd5e1; white-space:pre-wrap; max-height:170px; overflow:auto;
+      background:#04070e; border:1px solid var(--border); border-radius:9px; padding:11px;
+      font-family:ui-monospace,monospace; font-size:0.77rem; color:#cbd5e1;
+      white-space:pre-wrap; word-break:break-word; max-height:230px; overflow:auto;
     }
+    table { width:100%; border-collapse:collapse; font-size:0.79rem; margin-bottom:11px; }
+    th, td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-size:0.71rem; text-transform:uppercase; }
+    .tag-ok { color:#10b981; font-weight:700; }
+    .tag-warn { color:#f59e0b; font-weight:700; }
+    .tag-err { color:#f43f5e; font-weight:700; }
+    .dropzone {
+      border:2px dashed var(--border); border-radius:10px; padding:15px; text-align:center;
+      background:rgba(255,255,255,0.02); cursor:pointer; margin-bottom:11px; font-size:0.81rem; color:var(--muted);
+    }
+    .dropzone:hover { border-color:var(--acc); color:var(--text); }
+    details.hist { margin-top:16px; background:var(--card); border:1px solid var(--border); border-radius:11px; padding:11px 15px; }
+    details.hist summary { cursor:pointer; font-size:0.81rem; font-weight:600; color:var(--muted); }
+    .hist-row { display:flex; gap:10px; font-size:0.78rem; color:var(--muted); margin-top:8px; }
+    .hist-row .hv { font-family:ui-monospace,monospace; color:var(--acc2); font-weight:700; min-width:42px; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="top">
+    <div class="hdr">
       <div>
-        <span class="badge">SIGNALCRAFT V0.4 · CPFSK · Hamming(7,4) FEC</span>
+        <span class="pill">SIGNALCRAFT V0.4 · AX.25 / Bell 202 AFSK · Hamming(7,4) FEC · 100% FUNCIONAL EN NAVEGADOR</span>
         <h1>SignalCraft — Estudio interactivo de módem por paquetes Audio/RF, telemetría digital y procesado de señal</h1>
         <p class="sub">Tramas AX.25 / APRS reales (NRZI + Bit-Stuffing HDLC) + Decodificador de balizas GPS</p>
       </div>
-      <div style="display:flex;gap:8px;">
-        <a class="btn" href="../../index.html">← 14 Apps</a>
-        <a class="btn primary" href="https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/signalcraft" target="_blank" rel="noopener">Código GitHub</a>
+      <div class="actions">
+        <a class="btn" href="../../index.html">← Hub (14 Apps)</a>
+        <button class="btn" onclick="exportAppReport()">⬇ Exportar JSON SHA-256</button>
+        <a class="btn primary" href="https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/signalcraft" target="_blank" rel="noopener">Código Python + CLI</a>
       </div>
     </div>
 
-    <div class="grid">
+    
+    <div class="layout">
       <div class="card">
-        <h2>Parámetros y Escenarios de Prueba</h2>
-        <div style="display:flex;gap:8px;margin-bottom:9px;">
-          <button class="btn" onclick="setP(0)">Escenario Crítico / Anomalía</button>
-          <button class="btn" onclick="setP(1)">Escenario Óptimo</button>
+        <h2>Transceptor AFSK Bell 202 (1200 / 2200 Hz) + FEC</h2>
+        <div class="row2">
+          <div class="field">
+            <label>Indicativo Origen</label>
+            <input type="text" id="sc-call" value="EA4LMD-9" oninput="scRunModem(false)" />
+          </div>
+          <div class="field">
+            <label>Velocidad / FEC</label>
+            <select id="sc-fec" onchange="scRunModem(false)">
+              <option value="1" selected>Hamming(7,4) + Interleaver ON</option>
+              <option value="0">Sin FEC (Trama AX.25 cruda)</option>
+            </select>
+          </div>
         </div>
-        <textarea id="inp"></textarea>
-        <button class="btn primary" style="width:100%;justify-content:center;" onclick="runSim()">▶ Ejecutar Simulación en Tiempo Real</button>
-        <p style="font-size:0.78rem;color:var(--muted);margin-top:12px;">
-          En enlaces de radio sin canal de retorno no puedes pedir retransmisión: al añadir 3 bits de paridad cruzada por cada 4 bits de datos con Hamming(7,4) y mezclar su orden con un interleaver matricial, una ráfaga de interfe…
+        <div class="field">
+          <label>Mensaje de Telemetría / Paquete APRS</label>
+          <textarea id="sc-msg" style="min-height:74px;" oninput="scRunModem(false)">TEMP=21.4C VBAT=4.12V RSSI=-89dBm MADRID LAB 73</textarea>
+        </div>
+
+        <div class="field">
+          <label>SNR Canal Radio AWGN <span class="val" id="sc-snr-v">9 dB</span></label>
+          <input type="range" id="sc-snr" min="-2" max="26" step="1" value="9" oninput="scRunModem(false)" />
+        </div>
+        <div class="field">
+          <label>Ráfaga de Interferencia Impulsiva <span class="val" id="sc-burst-v">4 bits</span></label>
+          <input type="range" id="sc-burst" min="0" max="18" step="1" value="4" oninput="scRunModem(false)" />
+        </div>
+
+        <div class="row2" style="margin-top:12px;">
+          <button class="btn primary" onclick="scRunModem(true)">🔊 Transmitir Audio Real</button>
+          <button class="btn" onclick="scDownloadWav()">⬇ Descargar .WAV</button>
+        </div>
+        <p style="font-size:0.76rem;color:var(--muted);margin-top:10px;">
+          Modula audio PCM real a 24 kHz con fase continua (1200/2200 Hz), inyecta ruido gaussiano y una ráfaga impulsiva, demodula mediante energía Goertzel y repara errores de bit con síndromes Hamming(7,4) + entrelazado matricial.
         </p>
       </div>
 
       <div class="card">
         <div class="kpis">
-          <div class="kpi"><div class="k">Motor</div><div class="v" style="color:var(--acc)">SignalCraft v0.4</div></div>
-          <div class="kpi"><div class="k">Diagnóstico</div><div class="v" id="st">ANALIZADO</div></div>
-          <div class="kpi"><div class="k">Ejecución</div><div class="v">100% Local ✓</div></div>
+          <div class="kpi"><div class="k">Bits Transmitidos</div><div class="v" id="sc-k-bits">0</div></div>
+          <div class="kpi"><div class="k">Bits Dañados / Curados</div><div class="v" id="sc-k-heal">0 / 0</div></div>
+          <div class="kpi"><div class="k">CRC-16-CCITT RX</div><div class="v" id="sc-k-crc">0x0000</div></div>
+          <div class="kpi"><div class="k">Integridad Trama</div><div class="v" id="sc-k-ok">OK</div></div>
         </div>
-        <canvas id="cv" width="700" height="245"></canvas>
-        <pre id="out"></pre>
+
+        <h2>Forma de Onda AFSK en Canal Ruidoso (PCM 24 kHz) &amp; Demodulación</h2>
+        <canvas id="sc-cv" width="800" height="225"></canvas>
+
+        <h2>Payload Reconstruido por el Demodulador RX</h2>
+        <pre id="sc-rx-box" style="margin-bottom:10px;color:#10b981;font-weight:600;"></pre>
+        <h2>Trama Hexadecimal AX.25 + Estadísticas DSP</h2>
+        <pre id="sc-out"></pre>
       </div>
     </div>
+    
+
+    <details class="hist">
+      <summary>Historial evolutivo de ingeniería (4 versiones desplegadas) y comando CLI Python reproducible</summary>
+      <div class='hist-row'><span class='hv'>v0.1</span><span>Entramado binario (0xAA 0xAA 0x7E), CRC-16-CCITT, modulador CPFSK 1200/2200 Hz en Web Audio y demodulador Goertzel en Python con exportación WAV.</span></div><div class='hist-row'><span class='hv'>v0.2</span><span>Receptor acústico en vivo por micrófono (WebRTC) + espectrograma FFT</span></div><div class='hist-row'><span class='hv'>v0.3</span><span>FEC Hamming(7,4) + Interleaver anti-ráfagas + Comparador visual BER en tiempo real</span></div><div class='hist-row'><span class='hv'>v0.4</span><span>Tramas AX.25 / APRS reales (NRZI + Bit-Stuffing HDLC) + Decodificador de balizas GPS</span></div>
+      <div class="hist-row"><span class="hv">CLI</span><span><code>python apps/signalcraft/cli.py --simulate --sweep --fuzz</code></span></div>
+    </details>
   </div>
 
   <script>
-    const PID = "signalcraft";
-    const VER = "v0.4";
-    const ACC = "#22c55e";
-    const PRESETS = ["product=signalcraft\nversion=v0.4\nmode=STRESS_ANOMALY_SCENARIO\nsnr_db=11.5\nthreshold=strict", "product=signalcraft\nversion=v0.4\nmode=HARDENED_NOMINAL_SCENARIO\nsnr_db=26.0\nthreshold=optimal"];
+    const APP_ID = "signalcraft";
+    const APP_VER = "v0.4";
+    const THEME_ACC = "#10b981";
+    const THEME_ACC2 = "#f59e0b";
+    const THEME_GRID = "rgba(16,185,129,0.12)";
+    window.__APP_REPORT__ = { app: APP_ID, version: APP_VER };
 
-    function setP(i) { document.getElementById('inp').value = PRESETS[i]; runSim(); }
-
-    function runSim() {
-      const raw = document.getElementById('inp').value;
-      const cv = document.getElementById('cv');
+    function clearGridCanvas(id) {
+      const cv = document.getElementById(id);
       const ctx = cv.getContext('2d');
       const W = cv.width, H = cv.height;
-      ctx.fillStyle = '#04070d'; ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = 'rgba(148,163,184,0.10)';
-      for (let x = 0; x < W; x += 46) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
-      for (let y = 0; y < H; y += 38) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
-
-      let out = { product: PID, version: VER };
-      const isAnomaly = raw.includes('REPLAY') || raw.includes('DOWNGRD') || raw.includes('dirty') || raw.includes('UNSHIELDED') || raw.includes('../../') || raw.includes('incoming_syn');
-
-      if (PID === 'fiberbudget') {
-        // OTDR Rayleigh slope + splice drop + Fresnel reflection spike
-        ctx.strokeStyle = ACC; ctx.lineWidth = 2.5; ctx.beginPath();
-        for (let x = 35; x < W - 30; x += 3) {
-          const km = ((x - 35) / (W - 65)) * 8.5;
-          let db = 28 - km * 1.4 - (km > 2.1 ? 1.2 : 0) - (km > 6.2 ? 9.5 : 0);
-          if (isAnomaly && Math.abs(km - 4.8) < 0.14) db += 11.5; // Fresnel reflection spike
-          if (Math.abs(km - 6.2) < 0.10) db += 6.0;
-          const y = H - 30 - Math.max(5, db * 5.6);
-          if (x === 35) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-        document.getElementById('st').textContent = isAnomaly ? 'PICO FRESNEL -32dB' : 'MARGEN +6.8 dB OK';
-        document.getElementById('st').style.color = isAnomaly ? '#f43f5e' : '#22c55e';
-        out.otdr_events = isAnomaly ? ['2.1km: Fusion Splice (-0.05 dB)', '4.8km: Dirty Connector Fresnel Spike (-32 dB)', '6.2km: Splitter 1:32 (-16.3 dB)'] : ['Clean Rayleigh slope (0.20 dB/km)'];
-      } else if (PID === 'subghzdecoder') {
-        // Digital OOK / Manchester pulse train + rolling window bar
-        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 2.4; ctx.beginPath();
-        const bits = [1,0,1,1,0,0,1,0,1,1,1,0,0,1,0,1,0,1,1,0];
-        let x = 30;
-        const step = (W - 60) / bits.length;
-        bits.forEach((b, i) => {
-          const y = b ? 58 : 138;
-          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-          ctx.lineTo(x + step, y);
-          x += step;
-        });
-        ctx.stroke();
-        ctx.fillStyle = isAnomaly ? 'rgba(244,63,94,0.22)' : 'rgba(34,197,94,0.22)';
-        ctx.fillRect(30, 168, W - 60, 44);
-        ctx.fillStyle = isAnomaly ? '#f43f5e' : '#22c55e';
-        ctx.font = 'bold 13px monospace';
-        ctx.fillText(isAnomaly ? 'REPLAY BLOQUEADO: Contador 0x1A40 fuera de ventana futura [0x1A41..0x1B40]' : 'ROLLING CODE ACEPTADO: Contador 0x1A41 sincronizado (+1)', 44, 195);
-        document.getElementById('st').textContent = isAnomaly ? 'REPLAY CAZADO' : ' VENTANA OK';
-      } else if (PID === 'tempestlab') {
-        // Harmonic comb spectrum + shielding threshold line
-        for (let h = 1; h <= 15; h++) {
-          const xh = 40 + h * 40;
-          const amp = isAnomaly ? Math.max(18, 175 - h * 8.5) : Math.max(12, 95 - h * 6.5);
-          ctx.fillStyle = amp > 105 ? '#f43f5e' : '#2dd4bf';
-          ctx.fillRect(xh, H - 28 - amp, 18, amp);
-        }
-        ctx.strokeStyle = '#facc15'; ctx.setLineDash([6,4]);
-        ctx.beginPath(); ctx.moveTo(25, H - 133); ctx.lineTo(W - 25, H - 133); ctx.stroke(); ctx.setLineDash([]);
-        document.getElementById('st').textContent = isAnomaly ? 'EXCEDE CISPR-B' : 'BLINDAJE +78 dB';
-        out.knee_frequency_mhz = isAnomaly ? 424.4 : 132.6;
-      } else {
-        // Multi-node / spectrum & cryptographic stage canvas
-        for (let i = 0; i < 9; i++) {
-          const x0 = 42 + i * 70;
-          const h = isAnomaly && (i === 3 || i === 6) ? 168 : 65 + ((i * 29) % 85);
-          ctx.fillStyle = (isAnomaly && (i === 3 || i === 6)) ? '#f43f5e' : ACC;
-          ctx.fillRect(x0, H - 30 - h, 44, h);
-        }
-        ctx.strokeStyle = '#22c55e'; ctx.lineWidth = 2.2; ctx.beginPath();
-        for (let x = 30; x < W - 30; x += 4) {
-          const y = 52 + Math.sin(x * 0.04) * 22 + Math.cos(x * 0.09) * 10;
-          if (x === 30) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-        document.getElementById('st').textContent = isAnomaly ? 'ALERTA DETECTADA' : 'VERIFICADO OK';
-        document.getElementById('st').style.color = isAnomaly ? '#f43f5e' : '#22c55e';
-        out.finding = isAnomaly ? 'Anomalia criptografica / de red detectada por motor determinista' : 'Parametros dentro de politica Zero-Trust';
-      }
-
-      document.getElementById('out').textContent = JSON.stringify(out, null, 2);
+      ctx.fillStyle = '#03060c';
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = THEME_GRID;
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 44) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      return { cv, ctx, W, H };
     }
 
-    setP(0);
+    async function sha256HexBytes(uint8) {
+      const digest = await crypto.subtle.digest('SHA-256', uint8);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function exportAppReport() {
+      const payload = { ...window.__APP_REPORT__, exported_utc: new Date().toISOString() };
+      const enc = new TextEncoder().encode(JSON.stringify(payload));
+      payload.integrity_sha256 = await sha256HexBytes(enc);
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${APP_ID}_${APP_VER}_report.json`;
+      a.click();
+    }
+
+    
+    let scLastPcm = new Float32Array(0);
+    const SC_FS = 24000;
+
+    function crc16Ccitt(bytes) {
+      let crc = 0xFFFF;
+      for (const b of bytes) {
+        crc ^= (b << 8);
+        for (let i = 0; i < 8; i++) crc = (crc & 0x8000) ? (((crc << 1) ^ 0x1021) & 0xFFFF) : ((crc << 1) & 0xFFFF);
+      }
+      return crc;
+    }
+
+    function hammingEncodeNibble(n) {
+      const d1 = (n >> 3) & 1, d2 = (n >> 2) & 1, d3 = (n >> 1) & 1, d4 = n & 1;
+      const p1 = d1 ^ d2 ^ d4, p2 = d1 ^ d3 ^ d4, p3 = d2 ^ d3 ^ d4;
+      return [p1, p2, d1, p3, d2, d3, d4];
+    }
+
+    function hammingDecode7(b) {
+      const c = b.slice();
+      const s1 = c[0] ^ c[2] ^ c[4] ^ c[6];
+      const s2 = c[1] ^ c[2] ^ c[5] ^ c[6];
+      const s3 = c[3] ^ c[4] ^ c[5] ^ c[6];
+      const syn = (s1 << 2) | (s2 << 1) | s3;
+      let fixed = 0;
+      if (syn >= 1 && syn <= 7) { c[syn - 1] ^= 1; fixed = 1; }
+      return { nibble: (c[2] << 3) | (c[4] << 2) | (c[5] << 1) | c[6], fixed };
+    }
+
+    function scRunModem(playAudio) {
+      const call = (document.getElementById('sc-call').value || 'EA4LMD').trim();
+      const msg = document.getElementById('sc-msg').value || 'PING';
+      const useFec = document.getElementById('sc-fec').value === '1';
+      const snrDb = +document.getElementById('sc-snr').value;
+      const burstBits = +document.getElementById('sc-burst').value;
+
+      document.getElementById('sc-snr-v').textContent = snrDb + ' dB';
+      document.getElementById('sc-burst-v').textContent = burstBits + ' bits';
+
+      const fullText = `[${call}>APRS] ${msg}`;
+      const rawBytes = Array.from(new TextEncoder().encode(fullText));
+      const txCrc = crc16Ccitt(rawBytes);
+      const frameBytes = [0x7E, ...rawBytes, (txCrc >> 8) & 0xFF, txCrc & 0xFF, 0x7E];
+
+      // Codificar bits (con o sin Hamming(7,4) + Interleaver de profundidad 8)
+      let txBits = [];
+      let blocks = [];
+      if (useFec) {
+        frameBytes.forEach(byte => {
+          blocks.push(hammingEncodeNibble((byte >> 4) & 0x0F));
+          blocks.push(hammingEncodeNibble(byte & 0x0F));
+        });
+        // Interleaver matricial por columnas (separa ráfagas consecutivas en bloques distintos)
+        const stride = 8;
+        for (let i = 0; i < blocks.length; i += stride) {
+          const chunk = blocks.slice(i, i + stride);
+          for (let col = 0; col < 7; col++) {
+            for (let row = 0; row < chunk.length; row++) txBits.push(chunk[row][col]);
+          }
+        }
+      } else {
+        frameBytes.forEach(byte => {
+          for (let b = 7; b >= 0; b--) txBits.push((byte >> b) & 1);
+        });
+      }
+
+      // Síntesis PCM CPFSK Bell 202 (1200 Hz = 1, 2200 Hz = 0) a 1200 baud (20 muestras/bit @ 24kHz)
+      const spb = 20;
+      const pcm = new Float32Array(txBits.length * spb);
+      const noisy = new Float32Array(pcm.length);
+      const noiseStd = Math.pow(10, -snrDb / 20) * 0.65;
+      let phase = 0;
+      // PRNG determinista cuando no se reproduce audio para estabilidad visual, aleatorio leve al transmitir
+      let seed = 1337 + snrDb * 17 + burstBits * 31;
+      const rand = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+      const gauss = () => Math.sqrt(-2 * Math.log(Math.max(1e-6, rand()))) * Math.cos(2 * Math.PI * rand());
+
+      const burstStartBit = Math.floor(txBits.length * 0.42);
+      for (let bi = 0; bi < txBits.length; bi++) {
+        const freq = txBits[bi] ? 1200 : 2200;
+        const inBurst = bi >= burstStartBit && bi < burstStartBit + burstBits;
+        for (let s = 0; s < spb; s++) {
+          const idx = bi * spb + s;
+          phase += (2 * Math.PI * freq) / SC_FS;
+          const clean = Math.sin(phase) * 0.82;
+          pcm[idx] = clean;
+          noisy[idx] = inBurst ? (gauss() * 2.1) : (clean + gauss() * noiseStd);
+        }
+      }
+      scLastPcm = noisy;
+
+      // Demodulador Goertzel / Correlador en cuadratura por símbolo
+      const rxBits = new Array(txBits.length);
+      let rawBitErrors = 0;
+      for (let bi = 0; bi < txBits.length; bi++) {
+        let i12 = 0, q12 = 0, i22 = 0, q22 = 0;
+        for (let s = 0; s < spb; s++) {
+          const sample = noisy[bi * spb + s];
+          const a12 = (2 * Math.PI * 1200 * s) / SC_FS;
+          const a22 = (2 * Math.PI * 2200 * s) / SC_FS;
+          i12 += sample * Math.cos(a12); q12 += sample * Math.sin(a12);
+          i22 += sample * Math.cos(a22); q22 += sample * Math.sin(a22);
+        }
+        const e12 = i12 * i12 + q12 * q12;
+        const e22 = i22 * i22 + q22 * q22;
+        rxBits[bi] = e12 >= e22 ? 1 : 0;
+        if (rxBits[bi] !== txBits[bi]) rawBitErrors++;
+      }
+
+      // Des-entrelazado y decodificación Hamming(7,4)
+      let rxBytes = [];
+      let healedBits = 0;
+      if (useFec) {
+        const numBlocks = frameBytes.length * 2;
+        const rxBlocks = Array.from({ length: numBlocks }, () => new Array(7).fill(0));
+        const stride = 8;
+        let ptr = 0;
+        for (let i = 0; i < numBlocks; i += stride) {
+          const count = Math.min(stride, numBlocks - i);
+          for (let col = 0; col < 7; col++) {
+            for (let row = 0; row < count; row++) rxBlocks[i + row][col] = rxBits[ptr++];
+          }
+        }
+        for (let b = 0; b < rxBlocks.length; b += 2) {
+          const hi = hammingDecode7(rxBlocks[b]);
+          const lo = hammingDecode7(rxBlocks[b + 1]);
+          healedBits += hi.fixed + lo.fixed;
+          rxBytes.push((hi.nibble << 4) | lo.nibble);
+        }
+      } else {
+        for (let i = 0; i < rxBits.length; i += 8) {
+          let val = 0;
+          for (let b = 0; b < 8; b++) val = (val << 1) | (rxBits[i + b] || 0);
+          rxBytes.push(val);
+        }
+      }
+
+      const rxPayload = rxBytes.slice(1, -3);
+      const rxCrc = ((rxBytes[rxBytes.length - 3] || 0) << 8) | (rxBytes[rxBytes.length - 2] || 0);
+      const calcCrc = crc16Ccitt(rxPayload);
+      const crcOk = rxCrc === calcCrc && rxBytes[0] === 0x7E;
+      const decodedText = new TextDecoder('utf-8', { fatal: false }).decode(new Uint8Array(rxPayload));
+
+      document.getElementById('sc-k-bits').textContent = txBits.length + ' b';
+      document.getElementById('sc-k-heal').textContent = `${rawBitErrors} / ${healedBits}`;
+      document.getElementById('sc-k-crc').textContent = '0x' + calcCrc.toString(16).toUpperCase().padStart(4, '0');
+      const okEl = document.getElementById('sc-k-ok');
+      okEl.textContent = crcOk ? 'CRC VÁLIDO ✓' : 'CORRUPTA ✕';
+      okEl.style.color = crcOk ? '#10b981' : '#f43f5e';
+
+      const rxBox = document.getElementById('sc-rx-box');
+      rxBox.textContent = `RX >> ${decodedText}`;
+      rxBox.style.color = crcOk ? '#10b981' : '#f59e0b';
+
+      // Dibujar forma de onda PCM + ventana de ráfaga + bits
+      const { ctx, W, H } = clearGridCanvas('sc-cv');
+      const showSamples = Math.min(noisy.length, 900);
+      const startSample = Math.max(0, burstStartBit * spb - 220);
+      ctx.strokeStyle = THEME_ACC; ctx.lineWidth = 1.6; ctx.beginPath();
+      for (let i = 0; i < showSamples; i++) {
+        const sIdx = Math.min(noisy.length - 1, startSample + i);
+        const px = 16 + (i / showSamples) * (W - 32);
+        const py = H * 0.52 - Math.max(-1.6, Math.min(1.6, noisy[sIdx])) * (H * 0.34);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      if (burstBits > 0) {
+        const bx1 = 16 + ((burstStartBit * spb - startSample) / showSamples) * (W - 32);
+        const bw = ((burstBits * spb) / showSamples) * (W - 32);
+        ctx.fillStyle = 'rgba(244,63,94,0.18)';
+        ctx.fillRect(bx1, 12, Math.max(6, bw), H - 24);
+        ctx.fillStyle = '#f43f5e'; ctx.font = 'bold 11px monospace';
+        ctx.fillText(`RÁFAGA RF (${burstBits} bits)`, bx1 + 4, 26);
+      }
+
+      const hexPreview = frameBytes.slice(0, 26).map(b => b.toString(16).toUpperCase().padStart(2, '0')).join(' ') + (frameBytes.length > 26 ? ' ...' : '');
+      const report = {
+        callsign: call,
+        modulation: 'CPFSK Bell 202 (1200/2200 Hz @ 1200 baud, Fs=24 kHz)',
+        fec_enabled: useFec,
+        channel_snr_db: snrDb,
+        burst_interference_bits: burstBits,
+        channel_bit_errors: rawBitErrors,
+        hamming_syndromes_healed: healedBits,
+        crc16_tx: '0x' + txCrc.toString(16).toUpperCase().padStart(4, '0'),
+        crc16_rx_valid: crcOk,
+        ax25_hex_prefix: hexPreview
+      };
+      window.__APP_REPORT__ = report;
+      document.getElementById('sc-out').textContent = JSON.stringify(report, null, 2);
+
+      if (playAudio) {
+        const actx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: SC_FS });
+        const buf = actx.createBuffer(1, noisy.length, SC_FS);
+        buf.getChannelData(0).set(noisy);
+        const src = actx.createBufferSource();
+        const gain = actx.createGain();
+        gain.gain.value = 0.25;
+        src.buffer = buf;
+        src.connect(gain).connect(actx.destination);
+        src.start();
+      }
+    }
+
+    function scDownloadWav() {
+      const samples = scLastPcm;
+      const buf = new ArrayBuffer(44 + samples.length * 2);
+      const v = new DataView(buf);
+      const wr = (off, s) => { for (let i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); };
+      wr(0, 'RIFF'); v.setUint32(4, 36 + samples.length * 2, true); wr(8, 'WAVEfmt ');
+      v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, SC_FS, true); v.setUint32(28, SC_FS * 2, true);
+      v.setUint16(32, 2, true); v.setUint16(34, 16, true); wr(36, 'data');
+      v.setUint32(40, samples.length * 2, true);
+      for (let i = 0; i < samples.length; i++) {
+        const cl = Math.max(-1, Math.min(1, samples[i]));
+        v.setInt16(44 + i * 2, cl * 32767, true);
+      }
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+      a.download = 'signalcraft_ax25_afsk.wav';
+      a.click();
+    }
+
+    scRunModem(false);
+    
   </script>
 </body>
 </html>

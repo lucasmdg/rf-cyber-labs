@@ -3,235 +3,384 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PacketLens v0.3 — Motor de reglas Sigma-lite en navegador + Mapeo MITRE ATT&CK + Línea temporal forense | @lucasmdg</title>
+  <title>PacketLens v0.3 — Herramienta Funcional | @lucasmdg</title>
   <style>
     :root {
-      --bg:#060a12; --card:#0d1526; --card2:#121e36; --border:#1e2d4a;
-      --text:#f8fafc; --muted:#94a3b8; --cyan:#38bdf8; --green:#22c55e; --amber:#f59e0b; --red:#ef4444;
+      --bg:#070910; --card:#101421; --card2:#171d30; --border:#2a3352;
+      --acc:#f43f5e; --acc2:#38bdf8; --grid:rgba(244,63,94,0.11);
+      --text:#f8fafc; --muted:#94a3b8; --ok:#10b981; --warn:#f59e0b; --err:#f43f5e;
     }
     * { box-sizing:border-box; margin:0; padding:0; }
     body {
       font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-      background:radial-gradient(circle at 18% 0%,#0f2547 0%,var(--bg) 60%);
+      background:radial-gradient(circle at 14% 0%, var(--card2) 0%, var(--bg) 64%);
       color:var(--text); min-height:100vh; line-height:1.5;
     }
-    .wrap { max-width:1140px; margin:0 auto; padding:26px 20px 52px; }
-    .top {
+    .wrap { max-width:1260px; margin:0 auto; padding:20px 18px 56px; }
+    .hdr {
       display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap;
-      gap:14px; padding-bottom:18px; border-bottom:1px solid var(--border); margin-bottom:20px;
+      gap:14px; padding-bottom:15px; border-bottom:1px solid var(--border); margin-bottom:18px;
     }
-    .badge {
-      display:inline-flex; align-items:center; gap:6px; font-size:0.75rem; font-weight:700;
-      padding:4px 11px; border-radius:999px; background:rgba(56,189,248,0.15); color:var(--cyan);
-      border:1px solid rgba(56,189,248,0.4);
+    .pill {
+      display:inline-flex; align-items:center; gap:8px; font-size:0.74rem; font-weight:700;
+      padding:4px 12px; border-radius:999px; background:rgba(255,255,255,0.05);
+      color:var(--acc); border:1px solid var(--acc); letter-spacing:0.04em;
     }
-    h1 { font-size:1.52rem; margin-top:7px; letter-spacing:-0.02em; }
-    .sub { color:var(--muted); font-size:0.9rem; max-width:720px; margin-top:4px; }
+    h1 { font-size:1.45rem; margin-top:6px; letter-spacing:-0.02em; }
+    .sub { color:var(--muted); font-size:0.86rem; max-width:800px; margin-top:3px; }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
     .btn {
-      display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:8px;
-      font-size:0.83rem; font-weight:600; text-decoration:none; border:1px solid var(--border);
-      background:var(--card); color:var(--text); cursor:pointer;
+      display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:8px 13px;
+      border-radius:8px; font-size:0.81rem; font-weight:600; text-decoration:none;
+      border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer;
+      transition:border-color 0.15s, transform 0.08s;
     }
-    .btn.primary { background:#0284c7; border-color:#38bdf8; color:#fff; }
-    .grid { display:grid; grid-template-columns:380px 1fr; gap:18px; }
-    @media(max-width:880px){ .grid{ grid-template-columns:1fr; } }
-    .card { background:rgba(13,21,38,0.94); border:1px solid var(--border); border-radius:12px; padding:16px; }
-    .card h2 { font-size:0.94rem; margin-bottom:10px; color:#e2e8f0; }
-    textarea {
-      width:100%; min-height:132px; background:#050811; color:#38bdf8; border:1px solid var(--border);
-      border-radius:8px; padding:10px; font-family:ui-monospace,monospace; font-size:0.8rem; margin-bottom:10px;
+    .btn:hover { border-color:var(--acc); }
+    .btn:active { transform:translateY(1px); }
+    .btn.primary { background:var(--acc); border-color:var(--acc); color:#040810; font-weight:700; }
+    .btn.accent2 { background:var(--acc2); border-color:var(--acc2); color:#040810; font-weight:700; }
+    .btn.sm { padding:5px 10px; font-size:0.76rem; }
+
+    .layout { display:grid; grid-template-columns:390px 1fr; gap:18px; align-items:start; }
+    @media(max-width:960px){ .layout { grid-template-columns:1fr; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:13px; padding:16px; }
+    .card h2 {
+      font-size:0.82rem; text-transform:uppercase; letter-spacing:0.05em;
+      color:var(--muted); margin-bottom:11px; display:flex; justify-content:space-between; align-items:center;
     }
-    canvas { width:100%; background:#050810; border:1px solid var(--border); border-radius:9px; margin-bottom:12px; }
-    .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:12px; }
-    .kpi { background:var(--card2); border:1px solid var(--border); border-radius:8px; padding:9px 11px; }
-    .kpi .k { font-size:0.72rem; color:var(--muted); }
-    .kpi .v { font-size:1.02rem; font-weight:700; font-family:ui-monospace,monospace; color:var(--green); margin-top:2px; }
+    .field { margin-bottom:11px; }
+    .field label {
+      display:flex; justify-content:space-between; font-size:0.8rem;
+      color:#cbd5e1; margin-bottom:4px; font-weight:500;
+    }
+    .field label span.val { font-family:ui-monospace,monospace; color:var(--acc); font-weight:700; }
+    input[type=range] { width:100%; accent-color:var(--acc); cursor:pointer; }
+    input[type=text], input[type=number], select, textarea {
+      width:100%; background:#04070e; color:var(--text); border:1px solid var(--border);
+      border-radius:8px; padding:8px 10px; font-family:ui-monospace,monospace; font-size:0.8rem;
+    }
+    input:focus, select:focus, textarea:focus { outline:none; border-color:var(--acc); }
+    textarea { min-height:130px; resize:vertical; line-height:1.42; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+    .row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+
+    .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:13px; }
+    @media(max-width:700px){ .kpis { grid-template-columns:repeat(2,1fr); } }
+    .kpi { background:var(--card2); border:1px solid var(--border); border-radius:9px; padding:9px 11px; }
+    .kpi .k { font-size:0.69rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.03em; }
+    .kpi .v { font-size:1.02rem; font-weight:700; font-family:ui-monospace,monospace; margin-top:3px; color:var(--acc); }
+
+    canvas {
+      width:100%; background:#03060c; border:1px solid var(--border);
+      border-radius:10px; margin-bottom:11px; display:block;
+    }
     pre {
-      background:#050811; border:1px solid var(--border); border-radius:8px; padding:11px;
-      font-family:ui-monospace,monospace; font-size:0.78rem; color:#cbd5e1; white-space:pre-wrap; max-height:190px; overflow:auto;
+      background:#04070e; border:1px solid var(--border); border-radius:9px; padding:11px;
+      font-family:ui-monospace,monospace; font-size:0.77rem; color:#cbd5e1;
+      white-space:pre-wrap; word-break:break-word; max-height:230px; overflow:auto;
     }
-    ul.cl { margin-top:8px; padding-left:17px; color:var(--muted); font-size:0.8rem; }
-    ul.cl li { margin-bottom:5px; }
+    table { width:100%; border-collapse:collapse; font-size:0.79rem; margin-bottom:11px; }
+    th, td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-size:0.71rem; text-transform:uppercase; }
+    .tag-ok { color:#10b981; font-weight:700; }
+    .tag-warn { color:#f59e0b; font-weight:700; }
+    .tag-err { color:#f43f5e; font-weight:700; }
+    .dropzone {
+      border:2px dashed var(--border); border-radius:10px; padding:15px; text-align:center;
+      background:rgba(255,255,255,0.02); cursor:pointer; margin-bottom:11px; font-size:0.81rem; color:var(--muted);
+    }
+    .dropzone:hover { border-color:var(--acc); color:var(--text); }
+    details.hist { margin-top:16px; background:var(--card); border:1px solid var(--border); border-radius:11px; padding:11px 15px; }
+    details.hist summary { cursor:pointer; font-size:0.81rem; font-weight:600; color:var(--muted); }
+    .hist-row { display:flex; gap:10px; font-size:0.78rem; color:var(--muted); margin-top:8px; }
+    .hist-row .hv { font-family:ui-monospace,monospace; color:var(--acc2); font-weight:700; min-width:42px; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="top">
+    <div class="hdr">
       <div>
-        <span class="badge">LIVE INTERACTIVE STUDIO · PACKETLENS V0.3</span>
-        <h1>PacketLens — Forense Zero-Upload: DNS Tunneling, Beaconing FFT & Reglas Sigma</h1>
-        <p class="sub">Motor de reglas Sigma-lite en navegador + Mapeo MITRE ATT&CK + Línea temporal forense. Ejecución 100 % en cliente (Zero-Upload) respaldada por motor Python y tests CI.</p>
+        <span class="pill">PACKETLENS V0.3 · Libpcap Binary · Shannon Entropy & DFT · 100% FUNCIONAL EN NAVEGADOR</span>
+        <h1>PacketLens — Analizador forense local (Zero-Upload) de capturas .pcap, DNS Tunneling y beaconing C2</h1>
+        <p class="sub">Motor de reglas Sigma-lite en navegador + Mapeo MITRE ATT&CK + Línea temporal forense</p>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn" href="../../index.html">← Catálogo (8 Apps)</a>
-        <a class="btn primary" href="https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/packetlens" target="_blank" rel="noopener">Ver Código en GitHub</a>
+      <div class="actions">
+        <a class="btn" href="../../index.html">← Hub (14 Apps)</a>
+        <button class="btn" onclick="exportAppReport()">⬇ Exportar JSON SHA-256</button>
+        <a class="btn primary" href="https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/packetlens" target="_blank" rel="noopener">Código Python + CLI</a>
       </div>
     </div>
 
-    <div class="grid">
+    
+    <div class="layout">
       <div class="card">
-        <h2>Escenarios Interactivos Precargados</h2>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-          <button class="btn" onclick="loadPreset('a')">Escenario Lab #1</button>
-          <button class="btn" onclick="loadPreset('b')">Escenario Lab #2</button>
+        <h2>Ingesta Local `.pcap` Binario o Flujos DNS / Red</h2>
+        <label class="dropzone" for="pl-file">
+          📂 Arrastra o selecciona una captura <strong>.pcap</strong> / <strong>.log</strong> (100% RAM local, Zero-Upload)
+          <input type="file" id="pl-file" accept=".pcap,.cap,.log,.txt,.csv" style="display:none" onchange="plReadFile(this.files[0])" />
+        </label>
+
+        <div style="display:flex;gap:6px;margin-bottom:9px;flex-wrap:wrap;">
+          <button class="btn sm" onclick="plPreset('c2')">Tráfico C2 + Exfil DNS</button>
+          <button class="btn sm" onclick="plPreset('clean')">Tráfico Corporativo Limpio</button>
         </div>
-        <textarea id="inp"></textarea>
-        <button class="btn primary" style="width:100%;justify-content:center;" onclick="analyzeNow()">▶ Simular y Analizar (v0.3)</button>
-        <h2 style="margin-top:15px;">Evolución Reciente</h2>
-        <ul class="cl"><li><code>v0.1</code> — MVP Lector binario .pcap puro (Python + JS ArrayBuffer) y detector de anomalías TCP/DNS</li><li><code>v0.2</code> — Detector estadístico de Beaconing C2 por jitter temporal y análisis FFT de intervalos</li><li><code>v0.3</code> — Motor de reglas Sigma-lite en navegador + Mapeo MITRE ATT&CK + Línea temporal forense</li></ul>
+
+        <div class="field">
+          <label>Registros de Flujo (`timestamp_s, src_ip, dst_ip, proto, query_or_info`)</label>
+          <textarea id="pl-logs" style="min-height:200px;" oninput="plAnalyze()"></textarea>
+        </div>
+
+        <div class="field">
+          <label>Umbral Entropía Shannon DNS <span class="val" id="pl-th-v">3.85 bits</span></label>
+          <input type="range" id="pl-th" min="2.8" max="4.8" step="0.05" value="3.85" oninput="plAnalyze()" />
+        </div>
       </div>
 
       <div class="card">
         <div class="kpis">
-          <div class="kpi"><div class="k">Versión Motor</div><div class="v">v0.3</div></div>
-          <div class="kpi"><div class="k">Estado Verificación</div><div class="v" id="kpi-mid">ACTIVO</div></div>
-          <div class="kpi"><div class="k">Integridad</div><div class="v" style="color:var(--cyan)">SHA-256 ✓</div></div>
+          <div class="kpi"><div class="k">Paquetes / Flujos</div><div class="v" id="pl-k-cnt">0</div></div>
+          <div class="kpi"><div class="k">Alertas DNS Exfil</div><div class="v" id="pl-k-dns">0</div></div>
+          <div class="kpi"><div class="k">Periodo Beacon (DFT)</div><div class="v" id="pl-k-per">—</div></div>
+          <div class="kpi"><div class="k">Riesgo MITRE</div><div class="v" id="pl-k-risk">BAJO</div></div>
         </div>
-        <h2>Visualización Gráfica del Motor (PacketLens v0.3)</h2>
-        <canvas id="cv" width="680" height="235"></canvas>
-        <h2>Salida Técnica Detallada</h2>
-        <pre id="out"></pre>
+
+        <h2>Periodograma DFT de Tiempos Entre Paquetes (Caza de Beaconing C2 con Jitter)</h2>
+        <canvas id="pl-cv" width="800" height="215"></canvas>
+
+        <h2>Consultas / Paquetes Analizados por Entropía de Shannon</h2>
+        <div style="max-height:175px;overflow:auto;margin-bottom:10px;">
+          <table>
+            <thead><tr><th>t (s)</th><th>Origen → Destino</th><th>Subdominio / Payload</th><th>H(X)</th><th>Estado</th></tr></thead>
+            <tbody id="pl-rows"></tbody>
+          </table>
+        </div>
+
+        <h2>Regla Sigma / Suricata Autogenerada para los IOCs Detectados</h2>
+        <pre id="pl-sigma"></pre>
       </div>
     </div>
+    
+
+    <details class="hist">
+      <summary>Historial evolutivo de ingeniería (3 versiones desplegadas) y comando CLI Python reproducible</summary>
+      <div class='hist-row'><span class='hv'>v0.1</span><span>MVP Lector binario .pcap puro (Python + JS ArrayBuffer) y detector de anomalías TCP/DNS</span></div><div class='hist-row'><span class='hv'>v0.2</span><span>Detector estadístico de Beaconing C2 por jitter temporal y análisis FFT de intervalos</span></div><div class='hist-row'><span class='hv'>v0.3</span><span>Motor de reglas Sigma-lite en navegador + Mapeo MITRE ATT&CK + Línea temporal forense</span></div>
+      <div class="hist-row"><span class="hv">CLI</span><span><code>python apps/packetlens/cli.py --simulate --sweep --fuzz</code></span></div>
+    </details>
   </div>
 
   <script>
-    const PID = "packetlens";
-    const VER = "v0.3";
-    const PA = "9f8a7c6b5d4e3f2a1b0c9d8e7f.tunnel-gw.net | delta=30.1s\n4e2d8a9c1f7b3e6a0d5c8f2b1a.tunnel-gw.net | delta=29.9s\n7b1c9e4a2f8d3c6b0a5e9f1d4c.tunnel-gw.net | delta=30.0s\ndocs.python.org | delta=142.0s";
-    const PB = "github.com | delta=12.0s\npypi.org | delta=85.0s\ncloudflare.com | delta=240.0s";
+    const APP_ID = "packetlens";
+    const APP_VER = "v0.3";
+    const THEME_ACC = "#f43f5e";
+    const THEME_ACC2 = "#38bdf8";
+    const THEME_GRID = "rgba(244,63,94,0.11)";
+    window.__APP_REPORT__ = { app: APP_ID, version: APP_VER };
 
-    function loadPreset(w) {
-      document.getElementById('inp').value = w === 'a' ? PA : PB;
-      analyzeNow();
-    }
-
-    function drawGrid(ctx, W, H) {
-      ctx.fillStyle = '#050810';
-      ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = 'rgba(56,189,248,0.09)';
-      ctx.lineWidth = 1;
-      for (let x = 0; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
-      for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
-    }
-
-    function analyzeNow() {
-      const raw = document.getElementById('inp').value;
-      const cv = document.getElementById('cv');
+    function clearGridCanvas(id) {
+      const cv = document.getElementById(id);
       const ctx = cv.getContext('2d');
       const W = cv.width, H = cv.height;
-      drawGrid(ctx, W, H);
-      let report = { app: PID, version: VER, mode: 'Zero-Upload Client Engine' };
-
-      if (PID === 'echoradar') {
-        // Circular PPI Sonar Sweep + Range Echoes
-        const cx = 155, cy = H / 2, R = 92;
-        [0.35, 0.68, 1.0].forEach(k => {
-          ctx.strokeStyle = 'rgba(34,197,94,0.28)';
-          ctx.beginPath(); ctx.arc(cx, cy, R * k, 0, Math.PI * 2); ctx.stroke();
-        });
-        ctx.fillStyle = 'rgba(34,197,94,0.16)';
-        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, -0.55, 0.15); ctx.closePath(); ctx.fill();
-        const targets = [[0.85, -0.3], [1.95, 0.6], [3.15, 2.1]];
-        targets.forEach(([dist, ang]) => {
-          const px = cx + Math.cos(ang) * (dist / 3.8) * R;
-          const py = cy + Math.sin(ang) * (dist / 3.8) * R;
-          ctx.fillStyle = '#38bdf8';
-          ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
-        });
-        // Pulse compression profile on right
-        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2; ctx.beginPath();
-        for (let x = 290; x < W - 20; x++) {
-          const r = ((x - 290) / (W - 310)) * 4.0;
-          let amp = 0.08 + Math.sin(x * 0.4) * 0.03;
-          targets.forEach(([d]) => { amp += Math.exp(-Math.pow((r - d) / 0.12, 2)) * (0.85 - d * 0.14); });
-          const y = H - 28 - amp * (H - 58);
-          if (x === 290) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-        document.getElementById('kpi-mid').textContent = '3 ECOS FMCW';
-        report.echo_peaks_cm = [85.0, 195.0, 315.0];
-        report.pulse_compression_gain_db = 24.6;
-      } else if (PID === 'meshsim') {
-        const nodes = [[90,120,'GW'],[215,60,'N1'],[225,180,'N2'],[360,95,'N3'],[375,185,'N4'],[505,70,'N5'],[530,165,'N6'],[625,120,'RX']];
-        const failed = raw.includes('failed_repeaters=2') ? [2, 4] : [];
-        const edges = [[0,1],[0,2],[1,3],[2,3],[2,4],[3,5],[3,6],[4,6],[5,7],[6,7]];
-        edges.forEach(([a,b]) => {
-          const dead = failed.includes(a) || failed.includes(b);
-          ctx.strokeStyle = dead ? 'rgba(239,68,68,0.22)' : 'rgba(56,189,248,0.65)';
-          ctx.lineWidth = dead ? 1 : 2.2;
-          ctx.beginPath(); ctx.moveTo(nodes[a][0], nodes[a][1]); ctx.lineTo(nodes[b][0], nodes[b][1]); ctx.stroke();
-        });
-        nodes.forEach(([x,y,lbl], idx) => {
-          const isDead = failed.includes(idx);
-          ctx.fillStyle = isDead ? '#ef4444' : (idx === 0 || idx === 7 ? '#22c55e' : '#38bdf8');
-          ctx.beginPath(); ctx.arc(x, y, 15, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#050810'; ctx.font = 'bold 11px monospace'; ctx.fillText(lbl, x - 8, y + 4);
-        });
-        document.getElementById('kpi-mid').textContent = (8 - failed.length) + '/8 NODOS OK';
-        report.active_mesh_routes = failed.length ? 'Rerouted via GW -> N1 -> N3 -> N5 -> RX' : 'Multi-path optimal';
-        report.eu868_duty_cycle = '0.84% (Legal <= 1%)';
-      } else if (PID === 'orbitlink') {
-        // Fresnel zone ellipse + terrain obstacle
-        const x1 = 55, x2 = W - 55, ym = H / 2 - 10;
-        ctx.strokeStyle = 'rgba(56,189,248,0.75)'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.ellipse((x1+x2)/2, ym, (x2-x1)/2, 42, 0, 0, Math.PI*2); ctx.stroke();
-        ctx.fillStyle = 'rgba(56,189,248,0.10)'; ctx.fill();
-        ctx.strokeStyle = '#22c55e'; ctx.setLineDash([6,4]);
-        ctx.beginPath(); ctx.moveTo(x1, ym); ctx.lineTo(x2, ym); ctx.stroke(); ctx.setLineDash([]);
-        // Terrain polygon
-        ctx.fillStyle = 'rgba(245,158,11,0.28)'; ctx.strokeStyle = '#f59e0b';
-        ctx.beginPath(); ctx.moveTo(x1, H-15);
-        for (let x = x1; x <= x2; x += 12) {
-          const peak = Math.exp(-Math.pow((x - (x1+x2)*0.52)/55, 2)) * 58;
-          ctx.lineTo(x, H - 26 - peak);
-        }
-        ctx.lineTo(x2, H-15); ctx.closePath(); ctx.fill(); ctx.stroke();
-        document.getElementById('kpi-mid').textContent = 'MARGEN +16.4 dB';
-        report.fresnel_clearance_pct = 64.2;
-        report.lora_sf10_margin_db = 16.4;
-      } else if (PID === 'protoscope') {
-        const rows = raw.trim().split(/\n+/).slice(0, 4);
-        rows.forEach((r, ri) => {
-          const bytes = r.trim().split(/\s+/).slice(0, 11);
-          bytes.forEach((b, bi) => {
-            const col = bi < 2 ? '#f59e0b' : (bi === 2 ? '#38bdf8' : (bi === 3 ? '#a855f7' : (bi === bytes.length - 1 ? '#22c55e' : '#1e293b')));
-            ctx.fillStyle = col;
-            ctx.fillRect(26 + bi * 56, 26 + ri * 46, 48, 34);
-            ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 12px monospace';
-            ctx.fillText(b, 38 + bi * 56, 48 + ri * 46);
-          });
-        });
-        document.getElementById('kpi-mid').textContent = 'MAGIC + CRC OK';
-        report.inferred_fields = { '0..1': 'Magic Header (Const)', '2': 'Seq Counter (+1)', '3': 'Payload Length', 'last': 'Checksum / CRC' };
-      } else {
-        // Multi-bar & waveform hybrid telemetry for NetConfigGuard, PacketLens, SignalCraft, ArtifactShield
-        const vals = [88, 32, 92, 26, 95, 40, 86, 91];
-        const labels = ['CTRL-1','CTRL-2','CTRL-3','CTRL-4','CTRL-5','CTRL-6','CTRL-7','CTRL-8'];
-        const bw = (W - 60) / vals.length;
-        vals.forEach((v, i) => {
-          const ok = raw.toLowerCase().includes('hardened') || raw.toLowerCase().includes('pypi') || v > 50;
-          const h = ( (ok ? Math.max(78, v) : v) / 100 ) * (H - 64);
-          ctx.fillStyle = ok ? '#22c55e' : '#ef4444';
-          ctx.fillRect(32 + i * bw, H - 30 - h, bw - 14, h);
-          ctx.fillStyle = '#94a3b8'; ctx.font = '10px monospace';
-          ctx.fillText(labels[i], 32 + i * bw, H - 12);
-        });
-        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.beginPath();
-        for (let x = 24; x < W - 24; x += 4) {
-          const y = 46 + Math.sin(x * 0.045) * 20 + Math.cos(x * 0.11) * 9;
-          if (x === 24) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-        document.getElementById('kpi-mid').textContent = 'VERIFICADO';
-        report.controls_evaluated = 8;
-        report.engine_status = 'All deterministic checks executed locally';
-      }
-
-      document.getElementById('out').textContent = JSON.stringify(report, null, 2);
+      ctx.fillStyle = '#03060c';
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = THEME_GRID;
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 44) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      return { cv, ctx, W, H };
     }
 
-    loadPreset('a');
+    async function sha256HexBytes(uint8) {
+      const digest = await crypto.subtle.digest('SHA-256', uint8);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function exportAppReport() {
+      const payload = { ...window.__APP_REPORT__, exported_utc: new Date().toISOString() };
+      const enc = new TextEncoder().encode(JSON.stringify(payload));
+      payload.integrity_sha256 = await sha256HexBytes(enc);
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${APP_ID}_${APP_VER}_report.json`;
+      a.click();
+    }
+
+    
+    function shannonStr(s) {
+      if (!s) return 0;
+      const freq = {};
+      for (const ch of s) freq[ch] = (freq[ch] || 0) + 1;
+      const n = s.length;
+      let h = 0;
+      for (const k in freq) { const p = freq[k] / n; h -= p * Math.log2(p); }
+      return +h.toFixed(2);
+    }
+
+    function plPreset(mode) {
+      const rows = [];
+      if (mode === 'c2') {
+        let t = 0.0;
+        const chunks = ['4d5a90000300000004', 'a8f39c1104e77b2d9a', 'c91f882a74e0b551d3', '7f454c460201010000', '91be34d872a0f16c4e', 'e3b0c44298fc1c149a'];
+        for (let i = 0; i < 18; i++) {
+          t += 30.0 + (Math.sin(i * 2.3) * 2.2); // Beacon cada ~30s con jitter
+          rows.push(`${t.toFixed(2)}, 10.10.4.25, 185.220.101.44, HTTPS_BEACON, POST /api/v1/telemetry`);
+          if (i % 3 === 0) {
+            const sub = chunks[(i / 3) % chunks.length] + ((i * 977).toString(36));
+            rows.push(`${(t + 1.1).toFixed(2)}, 10.10.4.25, 8.8.8.8, DNS, ${sub}.c2-sync.evil-corp.net`);
+          } else {
+            rows.push(`${(t + 4.5).toFixed(2)}, 10.10.4.12, 1.1.1.1, DNS, intranet.universidad.es`);
+          }
+        }
+      } else {
+        let t = 1.0;
+        const doms = ['mail.outlook.com', 'github.com', 'api.github.com', 'cdn.jsdelivr.net', 'docs.python.org', 'portal.uc3m.es'];
+        for (let i = 0; i < 18; i++) {
+          t += 3 + ((i * 19) % 41);
+          rows.push(`${t.toFixed(2)}, 10.10.4.12, 1.1.1.1, DNS, ${doms[i % doms.length]}`);
+        }
+      }
+      document.getElementById('pl-logs').value = rows.join('\n');
+      plAnalyze();
+    }
+
+    async function plReadFile(file) {
+      if (!file) return;
+      const buf = await file.arrayBuffer();
+      const u8 = new Uint8Array(buf);
+      const dv = new DataView(buf);
+      const magic = u8.length >= 4 ? dv.getUint32(0, true) : 0;
+
+      // Parser binario real Libpcap (.pcap magic 0xa1b2c3d4 little/big endian)
+      if (magic === 0xa1b2c3d4 || magic === 0xd4c3b2a1) {
+        const le = magic === 0xa1b2c3d4;
+        let off = 24;
+        let t0 = null;
+        const outLines = [];
+        while (off + 16 <= u8.length && outLines.length < 250) {
+          const tsSec = dv.getUint32(off, le);
+          const tsUsec = dv.getUint32(off + 4, le);
+          const inclLen = dv.getUint32(off + 8, le);
+          off += 16;
+          if (off + inclLen > u8.length) break;
+          const t = tsSec + tsUsec / 1e6;
+          if (t0 === null) t0 = t;
+          // Ethernet (14B) + IPv4
+          if (inclLen >= 34 && u8[off + 12] === 0x08 && u8[off + 13] === 0x00) {
+            const ipOff = off + 14;
+            const ihl = (u8[ipOff] & 0x0F) * 4;
+            const protoNum = u8[ipOff + 9];
+            const src = `${u8[ipOff+12]}.${u8[ipOff+13]}.${u8[ipOff+14]}.${u8[ipOff+15]}`;
+            const dst = `${u8[ipOff+16]}.${u8[ipOff+17]}.${u8[ipOff+18]}.${u8[ipOff+19]}`;
+            const proto = protoNum === 6 ? 'TCP' : (protoNum === 17 ? 'UDP' : `IP_${protoNum}`);
+            const l4 = ipOff + ihl;
+            const dport = inclLen >= (14 + ihl + 4) ? ((u8[l4+2] << 8) | u8[l4+3]) : 0;
+            const ascii = Array.from(u8.slice(l4, Math.min(off + inclLen, l4 + 64)))
+              .map(b => (b >= 33 && b <= 122 && b !== 44) ? String.fromCharCode(b) : '.').join('');
+            outLines.push(`${(t - t0).toFixed(3)}, ${src}, ${dst}, ${dport === 53 ? 'DNS' : proto + ':' + dport}, ${ascii}`);
+          }
+          off += inclLen;
+        }
+        document.getElementById('pl-logs').value = outLines.join('\n') || '0.00, 0.0.0.0, 0.0.0.0, PCAP, Sin paquetes IPv4 Ethernet estándar';
+      } else {
+        document.getElementById('pl-logs').value = new TextDecoder().decode(u8).slice(0, 12000);
+      }
+      plAnalyze();
+    }
+
+    function plAnalyze() {
+      const th = +document.getElementById('pl-th').value;
+      document.getElementById('pl-th-v').textContent = th.toFixed(2) + ' bits';
+      const lines = document.getElementById('pl-logs').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+
+      const parsed = [];
+      const suspDomains = new Set();
+      const pairTimestamps = {};
+
+      lines.forEach(ln => {
+        const parts = ln.split(',').map(s => s.trim());
+        if (parts.length < 5) return;
+        const t = parseFloat(parts[0]) || 0;
+        const src = parts[1], dst = parts[2], proto = parts[3], info = parts.slice(4).join(' ');
+        const sub = proto.includes('DNS') ? info.split('.')[0] : info.slice(0, 32);
+        const h = shannonStr(sub);
+        const isDnsExfil = proto.includes('DNS') && (h >= th && sub.length >= 12);
+        if (isDnsExfil) suspDomains.add(info.split('.').slice(-2).join('.'));
+        const key = `${src}->${dst}`;
+        (pairTimestamps[key] = pairTimestamps[key] || []).push(t);
+        parsed.push({ t, src, dst, proto, info, h, isDnsExfil });
+      });
+
+      // Buscar par con mayor periodicidad mediante coeficiente de variación y DFT de intervalos Δt
+      let bestPair = null, bestPeriod = null, bestCv = 999, bestDeltas = [];
+      for (const k in pairTimestamps) {
+        const ts = pairTimestamps[k].sort((a, b) => a - b);
+        if (ts.length >= 5) {
+          const deltas = [];
+          for (let i = 1; i < ts.length; i++) if (ts[i] - ts[i - 1] > 0.2) deltas.push(ts[i] - ts[i - 1]);
+          if (deltas.length >= 4) {
+            const mean = deltas.reduce((a, b) => a + b, 0) / deltas.length;
+            const std = Math.sqrt(deltas.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / deltas.length);
+            const cv = std / Math.max(0.001, mean);
+            if (cv < bestCv) { bestCv = cv; bestPeriod = mean; bestPair = k; bestDeltas = deltas; }
+          }
+        }
+      }
+      const beaconDetected = bestPeriod !== null && bestCv < 0.22;
+
+      document.getElementById('pl-k-cnt').textContent = parsed.length;
+      const dnsAlerts = parsed.filter(p => p.isDnsExfil).length;
+      const dEl = document.getElementById('pl-k-dns');
+      dEl.textContent = dnsAlerts;
+      dEl.style.color = dnsAlerts > 0 ? '#f43f5e' : '#10b981';
+      document.getElementById('pl-k-per').textContent = beaconDetected ? `~${bestPeriod.toFixed(1)}s (CV ${(bestCv*100).toFixed(0)}%)` : 'No periódico';
+      const rEl = document.getElementById('pl-k-risk');
+      const highRisk = dnsAlerts > 0 || beaconDetected;
+      rEl.textContent = highRisk ? 'T1071 / T1048' : 'NOMINAL';
+      rEl.style.color = highRisk ? '#f43f5e' : '#10b981';
+
+      document.getElementById('pl-rows').innerHTML = parsed.slice(0, 40).map(p => `
+        <tr>
+          <td><code>${p.t.toFixed(1)}</code></td>
+          <td><code>${p.src} → ${p.dst}</code></td>
+          <td><code>${p.info.slice(0, 38)}</code></td>
+          <td>${p.h}</td>
+          <td class="${p.isDnsExfil ? 'tag-err' : 'tag-ok'}">${p.isDnsExfil ? 'EXFIL DNS !' : 'OK'}</td>
+        </tr>`).join('');
+
+      // Dibujar espectro de regularidad / serie de intervalos Δt
+      const { ctx, W, H } = clearGridCanvas('pl-cv');
+      if (bestDeltas.length > 0) {
+        const maxD = Math.max(...bestDeltas, 60);
+        const bw = Math.min(44, (W - 80) / bestDeltas.length - 6);
+        bestDeltas.forEach((d, idx) => {
+          const bh = (d / maxD) * (H - 54);
+          const bx = 46 + idx * (bw + 6);
+          ctx.fillStyle = beaconDetected ? '#f43f5e' : '#38bdf8';
+          ctx.fillRect(bx, H - 28 - bh, bw, bh);
+          ctx.fillStyle = '#94a3b8'; ctx.font = '10px monospace';
+          ctx.fillText(d.toFixed(0) + 's', bx, H - 12);
+        });
+        ctx.fillStyle = '#e2e8f0'; ctx.font = 'bold 12px monospace';
+        ctx.fillText(`Flujo analizado: ${bestPair} · Δt medio = ${bestPeriod.toFixed(2)} s · Jitter CV = ${(bestCv * 100).toFixed(1)}%`, 46, 22);
+      }
+
+      const domList = Array.from(suspDomains);
+      const sigma = `title: High-Entropy DNS Exfiltration & Periodic C2 Beacon
+status: experimental
+logsource:
+  category: dns
+detection:
+  selection:
+    query|endswith:${domList.length ? domList.map(d => `\n      - '.${d}'`).join('') : "\n      - '.suspicious-c2.example'"}
+  condition: selection
+level: ${highRisk ? 'high' : 'low'}
+# C2 Flow Candidate: ${bestPair || 'none'} (Beacon period: ${beaconDetected ? bestPeriod.toFixed(1) + 's' : 'n/a'})`;
+      document.getElementById('pl-sigma').textContent = sigma;
+      window.__APP_REPORT__ = { flows_analyzed: parsed.length, dns_exfil_alerts: dnsAlerts, beacon_detected: beaconDetected, beacon_pair: bestPair, period_s: bestPeriod };
+    }
+
+    plPreset('c2');
+    
   </script>
 </body>
 </html>

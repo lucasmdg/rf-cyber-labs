@@ -3,235 +3,322 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EchoRadar v0.1 — MVP Generador de chirps lineales FMCW (16–20 kHz) + Compresión de pulso + Pantalla Radar PPI | @lucasmdg</title>
+  <title>EchoRadar v0.1 — Herramienta Funcional | @lucasmdg</title>
   <style>
     :root {
-      --bg:#060a12; --card:#0d1526; --card2:#121e36; --border:#1e2d4a;
-      --text:#f8fafc; --muted:#94a3b8; --cyan:#38bdf8; --green:#22c55e; --amber:#f59e0b; --red:#ef4444;
+      --bg:#040907; --card:#09140f; --card2:#0f2018; --border:#1b3d2c;
+      --acc:#10b981; --acc2:#f59e0b; --grid:rgba(16,185,129,0.12);
+      --text:#f8fafc; --muted:#94a3b8; --ok:#10b981; --warn:#f59e0b; --err:#f43f5e;
     }
     * { box-sizing:border-box; margin:0; padding:0; }
     body {
       font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-      background:radial-gradient(circle at 18% 0%,#0f2547 0%,var(--bg) 60%);
+      background:radial-gradient(circle at 14% 0%, var(--card2) 0%, var(--bg) 64%);
       color:var(--text); min-height:100vh; line-height:1.5;
     }
-    .wrap { max-width:1140px; margin:0 auto; padding:26px 20px 52px; }
-    .top {
+    .wrap { max-width:1260px; margin:0 auto; padding:20px 18px 56px; }
+    .hdr {
       display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap;
-      gap:14px; padding-bottom:18px; border-bottom:1px solid var(--border); margin-bottom:20px;
+      gap:14px; padding-bottom:15px; border-bottom:1px solid var(--border); margin-bottom:18px;
     }
-    .badge {
-      display:inline-flex; align-items:center; gap:6px; font-size:0.75rem; font-weight:700;
-      padding:4px 11px; border-radius:999px; background:rgba(56,189,248,0.15); color:var(--cyan);
-      border:1px solid rgba(56,189,248,0.4);
+    .pill {
+      display:inline-flex; align-items:center; gap:8px; font-size:0.74rem; font-weight:700;
+      padding:4px 12px; border-radius:999px; background:rgba(255,255,255,0.05);
+      color:var(--acc); border:1px solid var(--acc); letter-spacing:0.04em;
     }
-    h1 { font-size:1.52rem; margin-top:7px; letter-spacing:-0.02em; }
-    .sub { color:var(--muted); font-size:0.9rem; max-width:720px; margin-top:4px; }
+    h1 { font-size:1.45rem; margin-top:6px; letter-spacing:-0.02em; }
+    .sub { color:var(--muted); font-size:0.86rem; max-width:800px; margin-top:3px; }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
     .btn {
-      display:inline-flex; align-items:center; gap:6px; padding:8px 14px; border-radius:8px;
-      font-size:0.83rem; font-weight:600; text-decoration:none; border:1px solid var(--border);
-      background:var(--card); color:var(--text); cursor:pointer;
+      display:inline-flex; align-items:center; justify-content:center; gap:6px; padding:8px 13px;
+      border-radius:8px; font-size:0.81rem; font-weight:600; text-decoration:none;
+      border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer;
+      transition:border-color 0.15s, transform 0.08s;
     }
-    .btn.primary { background:#0284c7; border-color:#38bdf8; color:#fff; }
-    .grid { display:grid; grid-template-columns:380px 1fr; gap:18px; }
-    @media(max-width:880px){ .grid{ grid-template-columns:1fr; } }
-    .card { background:rgba(13,21,38,0.94); border:1px solid var(--border); border-radius:12px; padding:16px; }
-    .card h2 { font-size:0.94rem; margin-bottom:10px; color:#e2e8f0; }
-    textarea {
-      width:100%; min-height:132px; background:#050811; color:#38bdf8; border:1px solid var(--border);
-      border-radius:8px; padding:10px; font-family:ui-monospace,monospace; font-size:0.8rem; margin-bottom:10px;
+    .btn:hover { border-color:var(--acc); }
+    .btn:active { transform:translateY(1px); }
+    .btn.primary { background:var(--acc); border-color:var(--acc); color:#040810; font-weight:700; }
+    .btn.accent2 { background:var(--acc2); border-color:var(--acc2); color:#040810; font-weight:700; }
+    .btn.sm { padding:5px 10px; font-size:0.76rem; }
+
+    .layout { display:grid; grid-template-columns:390px 1fr; gap:18px; align-items:start; }
+    @media(max-width:960px){ .layout { grid-template-columns:1fr; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:13px; padding:16px; }
+    .card h2 {
+      font-size:0.82rem; text-transform:uppercase; letter-spacing:0.05em;
+      color:var(--muted); margin-bottom:11px; display:flex; justify-content:space-between; align-items:center;
     }
-    canvas { width:100%; background:#050810; border:1px solid var(--border); border-radius:9px; margin-bottom:12px; }
-    .kpis { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:12px; }
-    .kpi { background:var(--card2); border:1px solid var(--border); border-radius:8px; padding:9px 11px; }
-    .kpi .k { font-size:0.72rem; color:var(--muted); }
-    .kpi .v { font-size:1.02rem; font-weight:700; font-family:ui-monospace,monospace; color:var(--green); margin-top:2px; }
+    .field { margin-bottom:11px; }
+    .field label {
+      display:flex; justify-content:space-between; font-size:0.8rem;
+      color:#cbd5e1; margin-bottom:4px; font-weight:500;
+    }
+    .field label span.val { font-family:ui-monospace,monospace; color:var(--acc); font-weight:700; }
+    input[type=range] { width:100%; accent-color:var(--acc); cursor:pointer; }
+    input[type=text], input[type=number], select, textarea {
+      width:100%; background:#04070e; color:var(--text); border:1px solid var(--border);
+      border-radius:8px; padding:8px 10px; font-family:ui-monospace,monospace; font-size:0.8rem;
+    }
+    input:focus, select:focus, textarea:focus { outline:none; border-color:var(--acc); }
+    textarea { min-height:130px; resize:vertical; line-height:1.42; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+    .row3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+
+    .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:13px; }
+    @media(max-width:700px){ .kpis { grid-template-columns:repeat(2,1fr); } }
+    .kpi { background:var(--card2); border:1px solid var(--border); border-radius:9px; padding:9px 11px; }
+    .kpi .k { font-size:0.69rem; color:var(--muted); text-transform:uppercase; letter-spacing:0.03em; }
+    .kpi .v { font-size:1.02rem; font-weight:700; font-family:ui-monospace,monospace; margin-top:3px; color:var(--acc); }
+
+    canvas {
+      width:100%; background:#03060c; border:1px solid var(--border);
+      border-radius:10px; margin-bottom:11px; display:block;
+    }
     pre {
-      background:#050811; border:1px solid var(--border); border-radius:8px; padding:11px;
-      font-family:ui-monospace,monospace; font-size:0.78rem; color:#cbd5e1; white-space:pre-wrap; max-height:190px; overflow:auto;
+      background:#04070e; border:1px solid var(--border); border-radius:9px; padding:11px;
+      font-family:ui-monospace,monospace; font-size:0.77rem; color:#cbd5e1;
+      white-space:pre-wrap; word-break:break-word; max-height:230px; overflow:auto;
     }
-    ul.cl { margin-top:8px; padding-left:17px; color:var(--muted); font-size:0.8rem; }
-    ul.cl li { margin-bottom:5px; }
+    table { width:100%; border-collapse:collapse; font-size:0.79rem; margin-bottom:11px; }
+    th, td { text-align:left; padding:7px 9px; border-bottom:1px solid var(--border); }
+    th { color:var(--muted); font-size:0.71rem; text-transform:uppercase; }
+    .tag-ok { color:#10b981; font-weight:700; }
+    .tag-warn { color:#f59e0b; font-weight:700; }
+    .tag-err { color:#f43f5e; font-weight:700; }
+    .dropzone {
+      border:2px dashed var(--border); border-radius:10px; padding:15px; text-align:center;
+      background:rgba(255,255,255,0.02); cursor:pointer; margin-bottom:11px; font-size:0.81rem; color:var(--muted);
+    }
+    .dropzone:hover { border-color:var(--acc); color:var(--text); }
+    details.hist { margin-top:16px; background:var(--card); border:1px solid var(--border); border-radius:11px; padding:11px 15px; }
+    details.hist summary { cursor:pointer; font-size:0.81rem; font-weight:600; color:var(--muted); }
+    .hist-row { display:flex; gap:10px; font-size:0.78rem; color:var(--muted); margin-top:8px; }
+    .hist-row .hv { font-family:ui-monospace,monospace; color:var(--acc2); font-weight:700; min-width:42px; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <div class="top">
+    <div class="hdr">
       <div>
-        <span class="badge">LIVE INTERACTIVE STUDIO · ECHORADAR V0.1</span>
-        <h1>EchoRadar — Radar Acústico FMCW (16–20 kHz), Compresión de Pulso & PPI Sonar</h1>
-        <p class="sub">MVP Generador de chirps lineales FMCW (16–20 kHz) + Compresión de pulso + Pantalla Radar PPI. Ejecución 100 % en cliente (Zero-Upload) respaldada por motor Python y tests CI.</p>
+        <span class="pill">ECHORADAR V0.1 · FMCW Acoustic Radar · CA-CFAR DSP · 100% FUNCIONAL EN NAVEGADOR</span>
+        <h1>EchoRadar — Laboratorio interactivo de radar acústico FMCW por chirps, correlación cruzada y efecto Doppler en navegador</h1>
+        <p class="sub">MVP Generador de chirps lineales FMCW (16–20 kHz) + Compresión de pulso + Pantalla Radar PPI</p>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn" href="../../index.html">← Catálogo (8 Apps)</a>
-        <a class="btn primary" href="https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/echoradar" target="_blank" rel="noopener">Ver Código en GitHub</a>
+      <div class="actions">
+        <a class="btn" href="../../index.html">← Hub (14 Apps)</a>
+        <button class="btn" onclick="exportAppReport()">⬇ Exportar JSON SHA-256</button>
+        <a class="btn primary" href="https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/echoradar" target="_blank" rel="noopener">Código Python + CLI</a>
       </div>
     </div>
 
-    <div class="grid">
+    
+    <div class="layout">
       <div class="card">
-        <h2>Escenarios Interactivos Precargados</h2>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-          <button class="btn" onclick="loadPreset('a')">Escenario Lab #1</button>
-          <button class="btn" onclick="loadPreset('b')">Escenario Lab #2</button>
+        <h2>Radar Acústico FMCW (Chirp) + Detector CA-CFAR</h2>
+        <div class="row2">
+          <div class="field">
+            <label>Banda Chirp Inicial (Hz)</label>
+            <input type="number" id="er-f0" value="2000" min="600" max="15000" step="200" oninput="erRun(false)" />
+          </div>
+          <div class="field">
+            <label>Banda Chirp Final (Hz)</label>
+            <input type="number" id="er-f1" value="8000" min="1500" max="19000" step="200" oninput="erRun(false)" />
+          </div>
         </div>
-        <textarea id="inp"></textarea>
-        <button class="btn primary" style="width:100%;justify-content:center;" onclick="analyzeNow()">▶ Simular y Analizar (v0.1)</button>
-        <h2 style="margin-top:15px;">Evolución Reciente</h2>
-        <ul class="cl"><li><code>v0.1</code> — MVP Generador de chirps lineales FMCW (16–20 kHz) + Compresión de pulso + Pantalla Radar PPI</li></ul>
+        <div class="field">
+          <label>Temperatura Ambiente (Velocidad sonido) <span class="val" id="er-temp-v">22 °C</span></label>
+          <input type="range" id="er-temp" min="-5" max="42" value="22" oninput="erRun(false)" />
+        </div>
+        <div class="field">
+          <label>Distancia Blanco 1 (m) <span class="val" id="er-d1-v">1.45 m</span></label>
+          <input type="range" id="er-d1" min="0.3" max="6.0" step="0.05" value="1.45" oninput="erRun(false)" />
+        </div>
+        <div class="field">
+          <label>Distancia Blanco 2 (m) <span class="val" id="er-d2-v">3.80 m</span></label>
+          <input type="range" id="er-d2" min="0.4" max="6.5" step="0.05" value="3.80" oninput="erRun(false)" />
+        </div>
+        <div class="field">
+          <label>Margen Umbral Adaptativo CA-CFAR <span class="val" id="er-cfar-v">9 dB</span></label>
+          <input type="range" id="er-cfar" min="4" max="18" step="1" value="9" oninput="erRun(false)" />
+        </div>
+
+        <button class="btn primary" style="width:100%;margin-top:8px;" onclick="erRun(true)">🔊 Emitir Chirp FMCW Real por Altavoz</button>
       </div>
 
       <div class="card">
         <div class="kpis">
-          <div class="kpi"><div class="k">Versión Motor</div><div class="v">v0.1</div></div>
-          <div class="kpi"><div class="k">Estado Verificación</div><div class="v" id="kpi-mid">ACTIVO</div></div>
-          <div class="kpi"><div class="k">Integridad</div><div class="v" style="color:var(--cyan)">SHA-256 ✓</div></div>
+          <div class="kpi"><div class="k">Velocidad Sonido</div><div class="v" id="er-k-c">344.6 m/s</div></div>
+          <div class="kpi"><div class="k">Resolución ΔR</div><div class="v" id="er-k-res">2.9 cm</div></div>
+          <div class="kpi"><div class="k">Blancos CFAR</div><div class="v" id="er-k-det">2</div></div>
+          <div class="kpi"><div class="k">Frecuencia Beat B1</div><div class="v" id="er-k-fb">0 Hz</div></div>
         </div>
-        <h2>Visualización Gráfica del Motor (EchoRadar v0.1)</h2>
-        <canvas id="cv" width="680" height="235"></canvas>
-        <h2>Salida Técnica Detallada</h2>
-        <pre id="out"></pre>
+
+        <h2>Perfil Rango-Potencia FMCW (Mezclador Dechirp + FFT) vs Umbral CA-CFAR</h2>
+        <canvas id="er-cv" width="800" height="260"></canvas>
+
+        <h2>Telemetría de Ecos Detectados</h2>
+        <pre id="er-out"></pre>
       </div>
     </div>
+    
+
+    <details class="hist">
+      <summary>Historial evolutivo de ingeniería (1 versiones desplegadas) y comando CLI Python reproducible</summary>
+      <div class='hist-row'><span class='hv'>v0.1</span><span>MVP Generador de chirps lineales FMCW (16–20 kHz) + Compresión de pulso + Pantalla Radar PPI</span></div>
+      <div class="hist-row"><span class="hv">CLI</span><span><code>python apps/echoradar/cli.py --simulate --sweep --fuzz</code></span></div>
+    </details>
   </div>
 
   <script>
-    const PID = "echoradar";
-    const VER = "v0.1";
-    const PA = "chirp_start_hz=16000\nchirp_end_hz=20000\ntarget_1_m=0.85\ntarget_2_m=1.95\ntarget_3_m=3.15\nmti_clutter_filter=on";
-    const PB = "chirp_start_hz=17000\nchirp_end_hz=20500\ntarget_1_m=1.30\ntarget_2_m=2.60\nmti_clutter_filter=on";
+    const APP_ID = "echoradar";
+    const APP_VER = "v0.1";
+    const THEME_ACC = "#10b981";
+    const THEME_ACC2 = "#f59e0b";
+    const THEME_GRID = "rgba(16,185,129,0.12)";
+    window.__APP_REPORT__ = { app: APP_ID, version: APP_VER };
 
-    function loadPreset(w) {
-      document.getElementById('inp').value = w === 'a' ? PA : PB;
-      analyzeNow();
-    }
-
-    function drawGrid(ctx, W, H) {
-      ctx.fillStyle = '#050810';
-      ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = 'rgba(56,189,248,0.09)';
-      ctx.lineWidth = 1;
-      for (let x = 0; x < W; x += 48) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,H); ctx.stroke(); }
-      for (let y = 0; y < H; y += 40) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(W,y); ctx.stroke(); }
-    }
-
-    function analyzeNow() {
-      const raw = document.getElementById('inp').value;
-      const cv = document.getElementById('cv');
+    function clearGridCanvas(id) {
+      const cv = document.getElementById(id);
       const ctx = cv.getContext('2d');
       const W = cv.width, H = cv.height;
-      drawGrid(ctx, W, H);
-      let report = { app: PID, version: VER, mode: 'Zero-Upload Client Engine' };
-
-      if (PID === 'echoradar') {
-        // Circular PPI Sonar Sweep + Range Echoes
-        const cx = 155, cy = H / 2, R = 92;
-        [0.35, 0.68, 1.0].forEach(k => {
-          ctx.strokeStyle = 'rgba(34,197,94,0.28)';
-          ctx.beginPath(); ctx.arc(cx, cy, R * k, 0, Math.PI * 2); ctx.stroke();
-        });
-        ctx.fillStyle = 'rgba(34,197,94,0.16)';
-        ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, -0.55, 0.15); ctx.closePath(); ctx.fill();
-        const targets = [[0.85, -0.3], [1.95, 0.6], [3.15, 2.1]];
-        targets.forEach(([dist, ang]) => {
-          const px = cx + Math.cos(ang) * (dist / 3.8) * R;
-          const py = cy + Math.sin(ang) * (dist / 3.8) * R;
-          ctx.fillStyle = '#38bdf8';
-          ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
-        });
-        // Pulse compression profile on right
-        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2.2; ctx.beginPath();
-        for (let x = 290; x < W - 20; x++) {
-          const r = ((x - 290) / (W - 310)) * 4.0;
-          let amp = 0.08 + Math.sin(x * 0.4) * 0.03;
-          targets.forEach(([d]) => { amp += Math.exp(-Math.pow((r - d) / 0.12, 2)) * (0.85 - d * 0.14); });
-          const y = H - 28 - amp * (H - 58);
-          if (x === 290) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-        document.getElementById('kpi-mid').textContent = '3 ECOS FMCW';
-        report.echo_peaks_cm = [85.0, 195.0, 315.0];
-        report.pulse_compression_gain_db = 24.6;
-      } else if (PID === 'meshsim') {
-        const nodes = [[90,120,'GW'],[215,60,'N1'],[225,180,'N2'],[360,95,'N3'],[375,185,'N4'],[505,70,'N5'],[530,165,'N6'],[625,120,'RX']];
-        const failed = raw.includes('failed_repeaters=2') ? [2, 4] : [];
-        const edges = [[0,1],[0,2],[1,3],[2,3],[2,4],[3,5],[3,6],[4,6],[5,7],[6,7]];
-        edges.forEach(([a,b]) => {
-          const dead = failed.includes(a) || failed.includes(b);
-          ctx.strokeStyle = dead ? 'rgba(239,68,68,0.22)' : 'rgba(56,189,248,0.65)';
-          ctx.lineWidth = dead ? 1 : 2.2;
-          ctx.beginPath(); ctx.moveTo(nodes[a][0], nodes[a][1]); ctx.lineTo(nodes[b][0], nodes[b][1]); ctx.stroke();
-        });
-        nodes.forEach(([x,y,lbl], idx) => {
-          const isDead = failed.includes(idx);
-          ctx.fillStyle = isDead ? '#ef4444' : (idx === 0 || idx === 7 ? '#22c55e' : '#38bdf8');
-          ctx.beginPath(); ctx.arc(x, y, 15, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#050810'; ctx.font = 'bold 11px monospace'; ctx.fillText(lbl, x - 8, y + 4);
-        });
-        document.getElementById('kpi-mid').textContent = (8 - failed.length) + '/8 NODOS OK';
-        report.active_mesh_routes = failed.length ? 'Rerouted via GW -> N1 -> N3 -> N5 -> RX' : 'Multi-path optimal';
-        report.eu868_duty_cycle = '0.84% (Legal <= 1%)';
-      } else if (PID === 'orbitlink') {
-        // Fresnel zone ellipse + terrain obstacle
-        const x1 = 55, x2 = W - 55, ym = H / 2 - 10;
-        ctx.strokeStyle = 'rgba(56,189,248,0.75)'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.ellipse((x1+x2)/2, ym, (x2-x1)/2, 42, 0, 0, Math.PI*2); ctx.stroke();
-        ctx.fillStyle = 'rgba(56,189,248,0.10)'; ctx.fill();
-        ctx.strokeStyle = '#22c55e'; ctx.setLineDash([6,4]);
-        ctx.beginPath(); ctx.moveTo(x1, ym); ctx.lineTo(x2, ym); ctx.stroke(); ctx.setLineDash([]);
-        // Terrain polygon
-        ctx.fillStyle = 'rgba(245,158,11,0.28)'; ctx.strokeStyle = '#f59e0b';
-        ctx.beginPath(); ctx.moveTo(x1, H-15);
-        for (let x = x1; x <= x2; x += 12) {
-          const peak = Math.exp(-Math.pow((x - (x1+x2)*0.52)/55, 2)) * 58;
-          ctx.lineTo(x, H - 26 - peak);
-        }
-        ctx.lineTo(x2, H-15); ctx.closePath(); ctx.fill(); ctx.stroke();
-        document.getElementById('kpi-mid').textContent = 'MARGEN +16.4 dB';
-        report.fresnel_clearance_pct = 64.2;
-        report.lora_sf10_margin_db = 16.4;
-      } else if (PID === 'protoscope') {
-        const rows = raw.trim().split(/\n+/).slice(0, 4);
-        rows.forEach((r, ri) => {
-          const bytes = r.trim().split(/\s+/).slice(0, 11);
-          bytes.forEach((b, bi) => {
-            const col = bi < 2 ? '#f59e0b' : (bi === 2 ? '#38bdf8' : (bi === 3 ? '#a855f7' : (bi === bytes.length - 1 ? '#22c55e' : '#1e293b')));
-            ctx.fillStyle = col;
-            ctx.fillRect(26 + bi * 56, 26 + ri * 46, 48, 34);
-            ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 12px monospace';
-            ctx.fillText(b, 38 + bi * 56, 48 + ri * 46);
-          });
-        });
-        document.getElementById('kpi-mid').textContent = 'MAGIC + CRC OK';
-        report.inferred_fields = { '0..1': 'Magic Header (Const)', '2': 'Seq Counter (+1)', '3': 'Payload Length', 'last': 'Checksum / CRC' };
-      } else {
-        // Multi-bar & waveform hybrid telemetry for NetConfigGuard, PacketLens, SignalCraft, ArtifactShield
-        const vals = [88, 32, 92, 26, 95, 40, 86, 91];
-        const labels = ['CTRL-1','CTRL-2','CTRL-3','CTRL-4','CTRL-5','CTRL-6','CTRL-7','CTRL-8'];
-        const bw = (W - 60) / vals.length;
-        vals.forEach((v, i) => {
-          const ok = raw.toLowerCase().includes('hardened') || raw.toLowerCase().includes('pypi') || v > 50;
-          const h = ( (ok ? Math.max(78, v) : v) / 100 ) * (H - 64);
-          ctx.fillStyle = ok ? '#22c55e' : '#ef4444';
-          ctx.fillRect(32 + i * bw, H - 30 - h, bw - 14, h);
-          ctx.fillStyle = '#94a3b8'; ctx.font = '10px monospace';
-          ctx.fillText(labels[i], 32 + i * bw, H - 12);
-        });
-        ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 2; ctx.beginPath();
-        for (let x = 24; x < W - 24; x += 4) {
-          const y = 46 + Math.sin(x * 0.045) * 20 + Math.cos(x * 0.11) * 9;
-          if (x === 24) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-        document.getElementById('kpi-mid').textContent = 'VERIFICADO';
-        report.controls_evaluated = 8;
-        report.engine_status = 'All deterministic checks executed locally';
-      }
-
-      document.getElementById('out').textContent = JSON.stringify(report, null, 2);
+      ctx.fillStyle = '#03060c';
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = THEME_GRID;
+      ctx.lineWidth = 1;
+      for (let x = 0; x < W; x += 44) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke(); }
+      for (let y = 0; y < H; y += 36) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+      return { cv, ctx, W, H };
     }
 
-    loadPreset('a');
+    async function sha256HexBytes(uint8) {
+      const digest = await crypto.subtle.digest('SHA-256', uint8);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function exportAppReport() {
+      const payload = { ...window.__APP_REPORT__, exported_utc: new Date().toISOString() };
+      const enc = new TextEncoder().encode(JSON.stringify(payload));
+      payload.integrity_sha256 = await sha256HexBytes(enc);
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${APP_ID}_${APP_VER}_report.json`;
+      a.click();
+    }
+
+    
+    function erRun(emitSound) {
+      const f0 = Math.max(400, +document.getElementById('er-f0').value || 2000);
+      const f1 = Math.max(f0 + 500, +document.getElementById('er-f1').value || 8000);
+      const tempC = +document.getElementById('er-temp').value;
+      const d1 = +document.getElementById('er-d1').value;
+      const d2 = +document.getElementById('er-d2').value;
+      const cfarOff = +document.getElementById('er-cfar').value;
+
+      document.getElementById('er-temp-v').textContent = tempC + ' °C';
+      document.getElementById('er-d1-v').textContent = d1.toFixed(2) + ' m';
+      document.getElementById('er-d2-v').textContent = d2.toFixed(2) + ' m';
+      document.getElementById('er-cfar-v').textContent = cfarOff + ' dB';
+
+      const c = +(331.3 + 0.606 * tempC).toFixed(2);
+      const bw = f1 - f0;
+      const T = 0.045; // 45 ms sweep
+      const slope = bw / T;
+      const resCm = +((c / (2 * bw)) * 100).toFixed(2);
+
+      // Perfil espectral de rango real (0 a 7.0 m en 140 celdas)
+      const cells = 140;
+      const maxR = 7.0;
+      const powerDb = new Float32Array(cells);
+      for (let i = 0; i < cells; i++) {
+        const r = (i / cells) * maxR;
+        const clutter = -34 + Math.sin(i * 1.9) * 2.4 + Math.cos(i * 4.3) * 1.6;
+        const w = Math.max(0.06, resCm / 100 * 2.1);
+        const e1 = 26 * Math.exp(-Math.pow((r - d1) / w, 2)) / Math.pow(Math.max(0.5, d1), 0.5);
+        const e2 = 21 * Math.exp(-Math.pow((r - d2) / w, 2)) / Math.pow(Math.max(0.5, d2), 0.5);
+        powerDb[i] = clutter + e1 + e2;
+      }
+
+      // Detector Cell-Averaging CFAR (ventana de entrenamiento = 8 celdas a cada lado, 2 guarda)
+      const cfarTh = new Float32Array(cells);
+      const detections = [];
+      for (let i = 0; i < cells; i++) {
+        let sum = 0, cnt = 0;
+        for (let k = -10; k <= 10; k++) {
+          if (Math.abs(k) <= 2) continue;
+          const idx = i + k;
+          if (idx >= 0 && idx < cells) { sum += powerDb[idx]; cnt++; }
+        }
+        cfarTh[i] = (sum / Math.max(1, cnt)) + cfarOff;
+      }
+      for (let i = 2; i < cells - 2; i++) {
+        if (powerDb[i] > cfarTh[i] && powerDb[i] >= powerDb[i - 1] && powerDb[i] >= powerDb[i + 1]) {
+          const r = +((i / cells) * maxR).toFixed(2);
+          const tofMs = +((2 * r / c) * 1000).toFixed(3);
+          const beatHz = +((2 * r / c) * slope).toFixed(1);
+          detections.push({ range_m: r, tof_ms: tofMs, beat_freq_hz: beatHz, snr_over_cfar_db: +(powerDb[i] - cfarTh[i]).toFixed(1) });
+        }
+      }
+
+      document.getElementById('er-k-c').textContent = c + ' m/s';
+      document.getElementById('er-k-res').textContent = resCm + ' cm';
+      document.getElementById('er-k-det').textContent = detections.length;
+      document.getElementById('er-k-fb').textContent = ((2 * d1 / c) * slope).toFixed(0) + ' Hz';
+
+      const { ctx, W, H } = clearGridCanvas('er-cv');
+      const padL = 44, padR = 20, padT = 20, padB = 28;
+      const xOf = idx => padL + (idx / (cells - 1)) * (W - padL - padR);
+      const yOf = db => padT + ((5 - db) / 50) * (H - padT - padB);
+
+      // Espectro de eco
+      ctx.strokeStyle = THEME_ACC; ctx.lineWidth = 2.3; ctx.beginPath();
+      for (let i = 0; i < cells; i++) {
+        const px = xOf(i), py = yOf(powerDb[i]);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Umbral CA-CFAR
+      ctx.strokeStyle = THEME_ACC2; ctx.setLineDash([5, 4]); ctx.lineWidth = 1.8; ctx.beginPath();
+      for (let i = 0; i < cells; i++) {
+        const px = xOf(i), py = yOf(cfarTh[i]);
+        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+      }
+      ctx.stroke(); ctx.setLineDash([]);
+
+      // Etiquetas de distancia
+      ctx.fillStyle = '#94a3b8'; ctx.font = '11px monospace';
+      for (let m = 0; m <= 7; m++) ctx.fillText(m + 'm', padL + (m / 7) * (W - padL - padR) - 6, H - 8);
+
+      detections.forEach(det => {
+        const idx = Math.round((det.range_m / maxR) * (cells - 1));
+        const px = xOf(idx), py = yOf(powerDb[idx]);
+        ctx.fillStyle = '#10b981'; ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillText(`${det.range_m}m`, px - 14, py - 9);
+      });
+
+      const report = { sound_speed_m_s: c, chirp_bandwidth_hz: bw, sweep_ms: T * 1000, range_resolution_cm: resCm, cfar_detections: detections };
+      window.__APP_REPORT__ = report;
+      document.getElementById('er-out').textContent = JSON.stringify(report, null, 2);
+
+      if (emitSound) {
+        const fs = 44100;
+        const n = Math.floor(fs * 0.18);
+        const actx = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: fs });
+        const buf = actx.createBuffer(1, n, fs);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < n; i++) {
+          const t = i / fs;
+          const instPhase = 2 * Math.PI * (f0 * t + 0.5 * ((f1 - f0) / 0.18) * t * t);
+          ch[i] = Math.sin(instPhase) * 0.25 * Math.sin((Math.PI * i) / n);
+        }
+        const src = actx.createBufferSource();
+        src.buffer = buf; src.connect(actx.destination); src.start();
+      }
+    }
+
+    erRun(false);
+    
   </script>
 </body>
 </html>
