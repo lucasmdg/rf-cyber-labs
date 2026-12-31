@@ -383,13 +383,13 @@ def build_subghzdecoder(prod: dict, ver: str) -> tuple[str, str]:
     html = """
     <div class="layout">
       <div class="card">
-        <h2>1 · Decodificador de Pulsos RF Sub-GHz (µs / `.sub`)</h2>
+        <h2>1 · Decodificador de Pulsos RF Sub-GHz (µs / .sub)</h2>
         <div style="display:flex;gap:6px;margin-bottom:8px;">
           <button class="btn sm" onclick="sgLoadPulses('pwm')">Trama OOK PWM 433.92</button>
           <button class="btn sm" onclick="sgLoadPulses('man')">Trama Manchester 868</button>
         </div>
         <div class="field">
-          <label>Duraciones RAW en µs (`+alto -bajo ...` estilo RTL_433 / Flipper)</label>
+          <label>Duraciones RAW en µs (+alto -bajo ... estilo RTL_433 / Flipper)</label>
           <textarea id="sg-raw" style="min-height:95px;" oninput="sgDecode()"></textarea>
         </div>
 
@@ -541,7 +541,7 @@ def build_tlshandshakeviz(prod: dict, ver: str) -> tuple[str, str]:
     html = """
     <div class="layout">
       <div class="card">
-        <h2>Inspector Hexadecimal `ServerHello` &amp; Key Schedule TLS 1.3</h2>
+        <h2>Inspector Hexadecimal ServerHello &amp; Key Schedule TLS 1.3</h2>
         <div style="display:flex;gap:6px;margin-bottom:9px;flex-wrap:wrap;">
           <button class="btn sm" onclick="tlsLoad('tls13')">TLS 1.3 Puro (X25519)</button>
           <button class="btn sm" onclick="tlsLoad('downgrade')">Ataque MITM Downgrade</button>
@@ -549,7 +549,7 @@ def build_tlshandshakeviz(prod: dict, ver: str) -> tuple[str, str]:
         </div>
 
         <div class="field">
-          <label>Bytes `ServerHello` (Hexadecimal — edita cualquier byte)</label>
+          <label>Bytes ServerHello (Hexadecimal — edita cualquier byte)</label>
           <textarea id="tls-hex" style="min-height:130px;" oninput="tlsInspect()"></textarea>
         </div>
 
@@ -574,7 +574,7 @@ def build_tlshandshakeviz(prod: dict, ver: str) -> tuple[str, str]:
         <h2>Diagrama Temporal de Vuelos (TLS 1.3 1-RTT vs TLS 1.2 2-RTT) &amp; Árbol HKDF</h2>
         <canvas id="tls-cv" width="800" height="215"></canvas>
 
-        <h2>Claves Derivadas en Vivo con WebCrypto `HKDF-SHA256` (RFC 5869 / RFC 8446)</h2>
+        <h2>Claves Derivadas en Vivo con WebCrypto HKDF-SHA256 (RFC 5869 / RFC 8446)</h2>
         <pre id="tls-out" style="max-height:265px;"></pre>
       </div>
     </div>
@@ -737,7 +737,7 @@ def build_honeyportstudio(prod: dict, ver: str) -> tuple[str, str]:
         </div>
 
         <div class="row2" style="margin-bottom:12px;">
-          <button class="btn primary sm" onclick="hpDownloadAgent()">⬇ Descargar `honeyport_agent.py`</button>
+          <button class="btn primary sm" onclick="hpDownloadAgent()">⬇ Descargar honeyport_agent.py</button>
           <button class="btn sm" onclick="hpSimAttack('lateral')">Simular Movimiento Lateral</button>
         </div>
         <div class="row2" style="margin-bottom:10px;">
@@ -875,11 +875,11 @@ def build_tempestlab(prod: dict, ver: str) -> tuple[str, str]:
       <div class="card">
         <h2>Emisiones Radiadas PCB &amp; Blindaje EMC (CISPR 32)</h2>
         <div class="field">
-          <label>Frecuencia de Reloj Digital f<sub>0</sub> <span class="val" id="tl-f0-v">50 MHz</span></label>
+          <label><span>Frecuencia de Reloj Digital f<sub>0</sub></span> <span class="val" id="tl-f0-v">50 MHz</span></label>
           <input type="range" id="tl-f0" min="10" max="200" step="2" value="50" oninput="tlCalc()" />
         </div>
         <div class="field">
-          <label>Tiempo de Subida (Rise-Time t<sub>r</sub>) <span class="val" id="tl-tr-v">0.8 ns</span></label>
+          <label><span>Tiempo de Subida (Rise-Time t<sub>r</sub>)</span> <span class="val" id="tl-tr-v">0.8 ns</span></label>
           <input type="range" id="tl-tr" min="0.2" max="8.0" step="0.2" value="0.8" oninput="tlCalc()" />
         </div>
         <div class="row2">
@@ -1053,7 +1053,7 @@ def build_zerotrustjwt(prod: dict, ver: str) -> tuple[str, str]:
       <div class="card">
         <h2>Token JWT en Vivo &amp; Laboratorio de Ataques RFC 8725</h2>
         <div class="field">
-          <label>Token JWT (`header.payload.signature` — pega cualquier JWT real)</label>
+          <label>Token JWT (header.payload.signature — pega cualquier JWT real)</label>
           <textarea id="jw-tok" style="min-height:92px;" oninput="jwDecodeFromToken()"></textarea>
         </div>
 
@@ -1069,15 +1069,15 @@ def build_zerotrustjwt(prod: dict, ver: str) -> tuple[str, str]:
         </div>
 
         <div class="field">
-          <label>Secreto HMAC (`HS256`) para Firma / Verificación WebCrypto</label>
+          <label>Secreto HMAC (HS256) para Firma / Verificación WebCrypto</label>
           <input type="text" id="jw-sec" value="clave_super_secreta_zero_trust_2026_32bytes!" oninput="jwVerifyOnly()" />
         </div>
 
         <h2>Simular Ataques Clásicos contra Verificador API</h2>
         <div class="row2" style="gap:7px;">
-          <button class="btn sm" onclick="jwAttack('none')">Ataque `alg: none`</button>
-          <button class="btn sm" onclick="jwAttack('confusion')">Confusión `RS256→HS256`</button>
-          <button class="btn sm" onclick="jwAttack('kid')">Path Traversal `kid`</button>
+          <button class="btn sm" onclick="jwAttack('none')">Ataque alg: none</button>
+          <button class="btn sm" onclick="jwAttack('confusion')">Confusión RS256→HS256</button>
+          <button class="btn sm" onclick="jwAttack('kid')">Path Traversal kid</button>
           <button class="btn primary sm" onclick="jwAttack('hardened')">Emitir JWT Endurecido</button>
         </div>
       </div>

@@ -615,7 +615,7 @@ def build_netconfigguard(prod: dict, ver: str) -> tuple[str, str]:
     html = """
     <div class="layout">
       <div class="card">
-        <h2>Configuración Cisco IOS / Switch (`running-config`)</h2>
+        <h2>Configuración Cisco IOS / Switch (running-config)</h2>
         <div style="display:flex;gap:6px;margin-bottom:9px;flex-wrap:wrap;">
           <button class="btn sm" onclick="ncLoad('vuln')">Switch Vulnerable</button>
           <button class="btn sm" onclick="ncLoad('mid')">Campus Parcial</button>
@@ -832,7 +832,7 @@ def build_packetlens(prod: dict, ver: str) -> tuple[str, str]:
     html = """
     <div class="layout">
       <div class="card">
-        <h2>Ingesta Local `.pcap` Binario o Flujos DNS / Red</h2>
+        <h2>Ingesta Local .pcap Binario o Flujos DNS / Red</h2>
         <label class="dropzone" for="pl-file">
           📂 Arrastra o selecciona una captura <strong>.pcap</strong> / <strong>.log</strong> (100% RAM local, Zero-Upload)
           <input type="file" id="pl-file" accept=".pcap,.cap,.log,.txt,.csv" style="display:none" onchange="plReadFile(this.files[0])" />
@@ -844,7 +844,7 @@ def build_packetlens(prod: dict, ver: str) -> tuple[str, str]:
         </div>
 
         <div class="field">
-          <label>Registros de Flujo (`timestamp_s, src_ip, dst_ip, proto, query_or_info`)</label>
+          <label>Registros de Flujo (timestamp_s, src_ip, dst_ip, proto, query)</label>
           <textarea id="pl-logs" style="min-height:200px;" oninput="plAnalyze()"></textarea>
         </div>
 

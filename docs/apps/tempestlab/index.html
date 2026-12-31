@@ -86,7 +86,7 @@
     .tag-warn { color:#f59e0b; font-weight:700; }
     .tag-err { color:#f43f5e; font-weight:700; }
     .dropzone {
-      border:2px dashed var(--border); border-radius:10px; padding:15px; text-align:center;
+      display:block; width:100%; border:2px dashed var(--border); border-radius:10px; padding:15px; text-align:center;
       background:rgba(255,255,255,0.02); cursor:pointer; margin-bottom:11px; font-size:0.81rem; color:var(--muted);
     }
     .dropzone:hover { border-color:var(--acc); color:var(--text); }
@@ -116,11 +116,11 @@
       <div class="card">
         <h2>Emisiones Radiadas PCB &amp; Blindaje EMC (CISPR 32)</h2>
         <div class="field">
-          <label>Frecuencia de Reloj Digital f<sub>0</sub> <span class="val" id="tl-f0-v">50 MHz</span></label>
+          <label><span>Frecuencia de Reloj Digital f<sub>0</sub></span> <span class="val" id="tl-f0-v">50 MHz</span></label>
           <input type="range" id="tl-f0" min="10" max="200" step="2" value="50" oninput="tlCalc()" />
         </div>
         <div class="field">
-          <label>Tiempo de Subida (Rise-Time t<sub>r</sub>) <span class="val" id="tl-tr-v">0.8 ns</span></label>
+          <label><span>Tiempo de Subida (Rise-Time t<sub>r</sub>)</span> <span class="val" id="tl-tr-v">0.8 ns</span></label>
           <input type="range" id="tl-tr" min="0.2" max="8.0" step="0.2" value="0.8" oninput="tlCalc()" />
         </div>
         <div class="row2">

@@ -86,7 +86,7 @@
     .tag-warn { color:#f59e0b; font-weight:700; }
     .tag-err { color:#f43f5e; font-weight:700; }
     .dropzone {
-      border:2px dashed var(--border); border-radius:10px; padding:15px; text-align:center;
+      display:block; width:100%; border:2px dashed var(--border); border-radius:10px; padding:15px; text-align:center;
       background:rgba(255,255,255,0.02); cursor:pointer; margin-bottom:11px; font-size:0.81rem; color:var(--muted);
     }
     .dropzone:hover { border-color:var(--acc); color:var(--text); }
@@ -114,13 +114,13 @@
     
     <div class="layout">
       <div class="card">
-        <h2>1 · Decodificador de Pulsos RF Sub-GHz (µs / `.sub`)</h2>
+        <h2>1 · Decodificador de Pulsos RF Sub-GHz (µs / .sub)</h2>
         <div style="display:flex;gap:6px;margin-bottom:8px;">
           <button class="btn sm" onclick="sgLoadPulses('pwm')">Trama OOK PWM 433.92</button>
           <button class="btn sm" onclick="sgLoadPulses('man')">Trama Manchester 868</button>
         </div>
         <div class="field">
-          <label>Duraciones RAW en µs (`+alto -bajo ...` estilo RTL_433 / Flipper)</label>
+          <label>Duraciones RAW en µs (+alto -bajo ... estilo RTL_433 / Flipper)</label>
           <textarea id="sg-raw" style="min-height:95px;" oninput="sgDecode()"></textarea>
         </div>
 

@@ -86,7 +86,7 @@
     .tag-warn { color:#f59e0b; font-weight:700; }
     .tag-err { color:#f43f5e; font-weight:700; }
     .dropzone {
-      border:2px dashed var(--border); border-radius:10px; padding:15px; text-align:center;
+      display:block; width:100%; border:2px dashed var(--border); border-radius:10px; padding:15px; text-align:center;
       background:rgba(255,255,255,0.02); cursor:pointer; margin-bottom:11px; font-size:0.81rem; color:var(--muted);
     }
     .dropzone:hover { border-color:var(--acc); color:var(--text); }
@@ -116,7 +116,7 @@
       <div class="card">
         <h2>Token JWT en Vivo &amp; Laboratorio de Ataques RFC 8725</h2>
         <div class="field">
-          <label>Token JWT (`header.payload.signature` — pega cualquier JWT real)</label>
+          <label>Token JWT (header.payload.signature — pega cualquier JWT real)</label>
           <textarea id="jw-tok" style="min-height:92px;" oninput="jwDecodeFromToken()"></textarea>
         </div>
 
@@ -132,15 +132,15 @@
         </div>
 
         <div class="field">
-          <label>Secreto HMAC (`HS256`) para Firma / Verificación WebCrypto</label>
+          <label>Secreto HMAC (HS256) para Firma / Verificación WebCrypto</label>
           <input type="text" id="jw-sec" value="clave_super_secreta_zero_trust_2026_32bytes!" oninput="jwVerifyOnly()" />
         </div>
 
         <h2>Simular Ataques Clásicos contra Verificador API</h2>
         <div class="row2" style="gap:7px;">
-          <button class="btn sm" onclick="jwAttack('none')">Ataque `alg: none`</button>
-          <button class="btn sm" onclick="jwAttack('confusion')">Confusión `RS256→HS256`</button>
-          <button class="btn sm" onclick="jwAttack('kid')">Path Traversal `kid`</button>
+          <button class="btn sm" onclick="jwAttack('none')">Ataque alg: none</button>
+          <button class="btn sm" onclick="jwAttack('confusion')">Confusión RS256→HS256</button>
+          <button class="btn sm" onclick="jwAttack('kid')">Path Traversal kid</button>
           <button class="btn primary sm" onclick="jwAttack('hardened')">Emitir JWT Endurecido</button>
         </div>
       </div>

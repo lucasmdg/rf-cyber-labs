@@ -143,7 +143,7 @@ def render_functional_webapp(prod: dict, ver: str, upgrade_title: str) -> str:
     .tag-warn {{ color:#f59e0b; font-weight:700; }}
     .tag-err {{ color:#f43f5e; font-weight:700; }}
     .dropzone {{
-      border:2px dashed var(--border); border-radius:10px; padding:15px; text-align:center;
+      display:block; width:100%; border:2px dashed var(--border); border-radius:10px; padding:15px; text-align:center;
       background:rgba(255,255,255,0.02); cursor:pointer; margin-bottom:11px; font-size:0.81rem; color:var(--muted);
     }}
     .dropzone:hover {{ border-color:var(--acc); color:var(--text); }}
