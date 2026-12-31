@@ -8,3 +8,6 @@
 
 ## v0.3 (2026-12-23) — Analizador semántico de ACLs sombreadas + Mapa visual de VLANs + Detector de Trunks abiertos
 - 1) Detectar reglas ACL inalcanzables (shadowed) y permisos any-any peligrosos; 2) Auditar trunks sin poda de VLAN nativa (VLAN hopping); 3) Dibujar en Canvas la topología de VLANs expuestas.
+
+## v0.4 (2026-12-31) — Detector de Config Drift entre versiones + Scoring CIS Benchmark + Informe firmado SHA-256
+- 1) Comparador diferencial entre dos snapshots running-config para cazar cambios no autorizados; 2) Desglose de puntuación por plano de control, gestión y datos; 3) Exportación JSON firmada con SHA-256.

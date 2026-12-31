@@ -13,8 +13,8 @@
     "17:30",
     "20:30"
   ],
-  "round_robin_index": 1,
-  "total_iterations_shipped": 24,
+  "round_robin_index": 2,
+  "total_iterations_shipped": 25,
   "products": [
     {
       "id": "signalcraft",
@@ -73,20 +73,15 @@
       "web_path": "docs/apps/netconfigguard/index.html",
       "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/netconfigguard/",
       "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/netconfigguard",
-      "current_version": "v0.3",
-      "complexity_tier": 2,
+      "current_version": "v0.4",
+      "complexity_tier": 3,
       "completed": [
         "v0.1: MVP Parser de configuraciones Cisco IOS + 10 reglas de auditoría Capa 2/Management + Web App",
         "v0.2: Generador automático de script de Hardening + Diff interactivo Antes/Después",
-        "v0.3: Analizador semántico de ACLs sombreadas + Mapa visual de VLANs + Detector de Trunks abiertos"
+        "v0.3: Analizador semántico de ACLs sombreadas + Mapa visual de VLANs + Detector de Trunks abiertos",
+        "v0.4: Detector de Config Drift entre versiones + Scoring CIS Benchmark + Informe firmado SHA-256"
       ],
       "backlog_upgrades": [
-        {
-          "target_version": "v0.4",
-          "tier": 3,
-          "title": "Detector de Config Drift entre versiones + Scoring CIS Benchmark + Informe firmado SHA-256",
-          "spec": "1) Comparador diferencial entre dos snapshots running-config para cazar cambios no autorizados; 2) Desglose de puntuación por plano de control, gestión y datos; 3) Exportación JSON firmada con SHA-256."
-        },
         {
           "target_version": "v0.5",
           "tier": 3,
