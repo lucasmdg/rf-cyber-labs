@@ -1024,14 +1024,21 @@ def compose_dual_hero_banner(
 
     cta_y = card_y + card_h - 92
     draw.rounded_rectangle((px, cta_y, px + card_w - 64, cta_y + 60), radius=14, fill=acc1)
-    draw.text((px + 24, cta_y + 17), f"Abrir Workbench {prod['name']} {ver} en Vivo  >>", font=load_font(20, True), fill=(5, 10, 18))
+    draw.text((px + 24, cta_y + 18), f"Probar {prod['name']} {ver} en Vivo  >>", font=load_font(19, True), fill=(5, 10, 18))
 
     out_jpg.parent.mkdir(parents=True, exist_ok=True)
     base.convert("RGB").save(out_jpg, format="JPEG", quality=93, optimize=True)
 
 
 def clean_linkedin_plain_text(txt: str) -> str:
+    txt = re.sub(
+        r"^(?:soy\s+lucas[^\n]*?:|aqu[ií]\s+(?:tienes|va)[^\n]*?:|claro[,:][^\n]*|por\s+supuesto[,:][^\n]*)\s*\n+",
+        "",
+        txt.strip(),
+        flags=re.IGNORECASE,
+    )
     txt = re.sub(r"\*\*(.*?)\*\*", r"\1", txt)
+    txt = re.sub(r"(?<!\*)\*([^*\n]+)\*(?!\*)", r"\1", txt)
     txt = re.sub(r"^#+\s+", "", txt, flags=re.MULTILINE)
     txt = txt.replace("`", "")
     txt = re.sub(r"[\U0001F300-\U0001FAFF\u2600-\u27BF]", "", txt)
@@ -1081,9 +1088,10 @@ def generate_deep_technical_post(prod: dict, ver: str, upgrade: dict, was_planne
                     {
                         "role": "system",
                         "content": (
-                            "Eres Lucas Méndez (@lucasmdg). Escribes divulgación de ingeniería con sustancia técnica real "
-                            "(decibelios, entropía, RFCs, tiempos en microsegundos, curvas Monte Carlo), voz humana sencilla y elegante, "
-                            "cero emojis y cero asteriscos markdown."
+                            "Eres Lucas Méndez (@lucasmdg). Escribes en primera persona del singular ('he programado', 'he subido') "
+                            "divulgación de ingeniería con sustancia técnica real (decibelios, entropía, RFCs, tiempos en microsegundos, "
+                            "curvas Monte Carlo), voz humana sencilla y elegante, cero emojis, cero asteriscos markdown y CERO frases "
+                            "introductorias como 'Aquí tienes' o 'Soy Lucas y aquí va': empieza directamente con el gancho técnico."
                         ),
                     },
                     {"role": "user", "content": prompt},

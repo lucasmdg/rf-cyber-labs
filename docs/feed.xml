@@ -13,27 +13,23 @@
       <category>release</category>
       <pubDate>Thu, 31 Dec 2026 15:54:15 GMT</pubDate>
       <enclosure url="https://raw.githubusercontent.com/lucasmdg/rf-cyber-labs/main/apps/netconfigguard/cover_v0_4.jpg" length="255000" type="image/jpeg" />
-      <description>Soy Lucas Méndez (@lucasmdg) y aquí va tu publicación técnica:
-
-¿Cuántos agujeros de Capa 2 pasan desapercibidos en la configuración por defecto de un switch?
+      <description>¿Cuántos agujeros de Capa 2 pasan desapercibidos en la configuración por defecto de un switch?
 
 La respuesta técnica es: la mayoría. Y el riesgo no reside en el hardware, sino en cómo este responde a paquetes no autenticados.
 
-Según el estándar CIS Cisco IOS Benchmark, la tabla ARP de cualquier sistema operativo acepta respuestas gratuitas sin autenticar. Si el switch de acceso no cruza las tramas ARP contra la base de datos de concesiones legítimas (DHCP Snooping Binding Table) mediante Dynamic ARP Inspection, basta un único paquete Capa 2 para redirigir todo el tráfico de la VLAN. No se necesita acceso físico, ni credenciales. Solo un paquete malicioso inyectado en el segmento.
+Según el estándar CIS Cisco IOS Benchmark, la tabla ARP de cualquier sistema operativo acepta respuestas gratuitas sin autenticar. Si el switch de acceso no cruza las tramas ARP contra la base de datos de concesiones legítimas (DHCP Snooping Binding Table) mediante Dynamic ARP Inspection, basta un único paquete Capa 2 para redirigir todo el tráfico de la VLAN. No se necesita acceso físico ni credenciales: solo un paquete malicioso inyectado en el segmento.
 
-Hemos evolucionado NetConfigGuard a la versión v0.4. Ya no es solo un detector de Config Drift entre versiones; incluye un motor de Scoring CIS Benchmark y un informe firmado SHA-256.
+Hoy he evolucionado NetConfigGuard a la versión v0.4. Ya no es solo un detector de Config Drift entre versiones; incluye un motor de Scoring CIS Benchmark y un informe firmado SHA-256.
 
-¿Qué incluye el workbench multi-pestaña?
-1. Comparador diferencial entre dos snapshots *running-config* para cazar cambios no autorizados.
+Qué añade el nuevo workbench multi-pestaña:
+1. Comparador diferencial entre dos snapshots running-config para cazar cambios no autorizados.
 2. Desglose de puntuación por plano de control, gestión y datos.
-3. Exportación JSON firmada con SHA-256.
-
-Y sí, tiene simulación en tiempo real, barrido Monte Carlo vectorizado en NumPy y un fuzzer de casos límite firmado.
+3. Simulación paramétrica en tiempo real, barrido Monte Carlo vectorizado en NumPy y fuzzer de casos límite firmado con SHA-256.
 
 Workbench interactivo: https://lucasmdg.github.io/rf-cyber-labs/apps/netconfigguard/
 Paquete Python + CLI + Tests: https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/netconfigguard
 
-¿Habéis validado ya el *state* de vuestros switches contra la normativa CIS, o seguís confiando en la configuración por defecto? ¿Habéis comprobado si vuestras VLANs son susceptibles a ARP spoofing sin detección?
+¿Habéis validado ya el estado de vuestros switches contra la normativa CIS, o seguís confiando en la configuración por defecto de las VLANs?
 
 #Redes #Ciberseguridad #Cisco #Infraestructura</description>
     </item>
