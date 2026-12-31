@@ -8,3 +8,6 @@
 
 ## v0.3 (2026-12-24) — Motor de reglas Sigma-lite en navegador + Mapeo MITRE ATT&CK + Línea temporal forense
 - 1) Evaluador en cliente de reglas declarativas de detección sobre flujos de red; 2) Etiquetado automático de técnicas MITRE ATT&CK (T1071, T1046, T1048); 3) Línea temporal interactiva filtrable por severidad.
+
+## v0.4 (2026-12-31) — Extractor automático de IOCs + Cadena de custodia SHA-256 + Detector de ARP/DHCP anómalo
+- 1) Extracción limpia y deduplicada de IPs, dominios y puertos sospechosos; 2) Detección de respuestas DHCP/ARP suplantadas; 3) Exportación de paquete forense verificable con hash SHA-256.

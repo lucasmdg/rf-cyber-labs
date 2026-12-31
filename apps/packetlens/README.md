@@ -1,17 +1,25 @@
-# PacketLens (`v0.3`)
+# PacketLens (`v0.4`) — MITRE ATT&CK T1071/T1048
 
-<p align="center"><img src="cover.jpg" width="860" alt="PacketLens v0.3 Hero"></p>
+<p align="center"><img src="cover.jpg" width="880" alt="PacketLens v0.4"></p>
 
-**Probar Web App interactiva en directo:** [https://lucasmdg.github.io/rf-cyber-labs/apps/packetlens/](https://lucasmdg.github.io/rf-cyber-labs/apps/packetlens/)
+**Workbench interactivo multi-pestaña en vivo:** [https://lucasmdg.github.io/rf-cyber-labs/apps/packetlens/](https://lucasmdg.github.io/rf-cyber-labs/apps/packetlens/)
 
-## Novedades de `v0.3` — Motor de reglas Sigma-lite en navegador + Mapeo MITRE ATT&CK + Línea temporal forense
-1) Evaluador en cliente de reglas declarativas de detección sobre flujos de red; 2) Etiquetado automático de técnicas MITRE ATT&CK (T1071, T1046, T1048); 3) Línea temporal interactiva filtrable por severidad.
+## Arquitectura del Paquete (`v0.4`)
+- `packetlens_engine.py` — Motor físico, criptográfico (`HKDF-SHA256`) y de protocolo.
+- `montecarlo.py` — Barrido paramétrico vectorizado en `NumPy` (250 ensayos/punto).
+- `auditor.py` — Suite de fuzzing adversario + reporte firmado `SHA-256`.
+- `cli.py` — CLI unificada (`--simulate`, `--sweep`, `--fuzz`).
 
-## Captura real de la interfaz (`v0.3`)
+## Fundamento Técnico
+Los dominios humanos normales (api.ejemplo.es) rondan los 2.5-3.1 bits de entropía de Shannon, mientras que codificar datos robados en Base32/Hex dentro de subdominios dispara la entropía por encima de 4.2 bits y genera intervalos periódicos que resaltan como un pico limpio al aplicar una FFT sobre los tiempos entre paquetes.
 
-<p align="center"><img src="screenshot_v0_3.png" width="820" alt="Captura UI PacketLens v0.3"></p>
+## Captura Retina del Workbench (`v0.4`)
 
-## Ejecución del motor en Python
+<p align="center"><img src="screenshot_v0_4.png" width="840" alt="Workbench PacketLens"></p>
+
+## Uso por Línea de Comandos
 ```bash
-python apps/packetlens/packetlens_engine.py
+python apps/packetlens/cli.py --simulate
+python apps/packetlens/cli.py --sweep
+python apps/packetlens/cli.py --fuzz
 ```

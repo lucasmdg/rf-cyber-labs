@@ -6,6 +6,25 @@
     <description>Lanzamientos e iteraciones continuas de productos de radiofrecuencia, redes y ciberseguridad defensiva.</description>
     <language>es-ES</language>
     <item>
+      <guid isPermaLink="false">release-packetlens-v0_4-20261231163946</guid>
+      <title>Cazar exfiltración DNS y Beaconing C2 oculto con entropía y FFT · PacketLens v0.4</title>
+      <link>https://lucasmdg.github.io/rf-cyber-labs/apps/packetlens/</link>
+      <comments>Workbench Multi-Pestaña + Monte Carlo + Código Python (MITRE ATT&amp;CK T1071/T1048)</comments>
+      <category>release</category>
+      <pubDate>Thu, 31 Dec 2026 16:39:46 GMT</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/lucasmdg/rf-cyber-labs/main/apps/packetlens/cover_v0_4.jpg" length="255000" type="image/jpeg" />
+      <description>¿Cómo se esconde una exfiltración de datos dentro de consultas DNS que parecen normales?
+
+Lo habitual es mirar el contenido del paquete, pero el ataque T1071/T1048 de MITRE opera por debajo del umbral perceptual. Los dominios humanos estándar, como api.ejemplo.es, mantienen entropías de Shannon entre 2.5 y 3.1 bits. Sin embargo, al codificar datos robados en Base32 o Hex dentro de subdominios, la entropía se dispara por encima de 4.2 bits. Matemáticamente, esto genera una distribución de entropía que, al aplicar una Transformada Rápida de Fourier (FFT) sobre los intervalos de tiempo entre paquetes, se manifiesta como un pico espectral limpio e identificable frente al ruido de fondo.
+
+Acabo de lanzar PacketLens v0.4, evolucionando el extractor de IOCs con una cadena de custodia SHA-256 integrada y un detector de anomalías ARP/DHCP. La nueva versión incluye un workbench multi-pestaña con simulación en tiempo real, barrido Monte Carlo vectorizado en NumPy y un fuzzer de casos límite firmado con SHA-256. Tres pilares técnicos: extracción limpia y deduplicada de IPs, dominios y puertos sospechosos; detección de respuestas DHCP/ARP suplantadas; y exportación forense verificable con hash SHA-256.
+
+Workbench interactivo: https://lucasmdg.github.io/rf-cyber-labs/apps/packetlens/
+Paquete Python + CLI + Tests: https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/packetlens
+
+¿Habéis implementado ya filtros de entropía adaptativos en vuestros SIEMs, o todavía dependéis de firmas estáticas? #Ciberseguridad #BlueTeam #ForenseDigital #Redes</description>
+    </item>
+    <item>
       <guid isPermaLink="false">release-netconfigguard-v0_4-20261231155415</guid>
       <title>Cómo un switch sin DAI ni DHCP Snooping cae ante ARP Spoofing en segundos · NetConfigGuard v0.4</title>
       <link>https://lucasmdg.github.io/rf-cyber-labs/apps/netconfigguard/</link>

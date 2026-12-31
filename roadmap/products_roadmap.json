@@ -13,8 +13,8 @@
     "17:30",
     "20:30"
   ],
-  "round_robin_index": 2,
-  "total_iterations_shipped": 25,
+  "round_robin_index": 3,
+  "total_iterations_shipped": 26,
   "products": [
     {
       "id": "signalcraft",
@@ -114,20 +114,15 @@
       "web_path": "docs/apps/packetlens/index.html",
       "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/packetlens/",
       "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/packetlens",
-      "current_version": "v0.3",
+      "current_version": "v0.4",
       "complexity_tier": 3,
       "completed": [
         "v0.1: MVP Lector binario .pcap puro (Python + JS ArrayBuffer) y detector de anomalías TCP/DNS",
         "v0.2: Detector estadístico de Beaconing C2 por jitter temporal y análisis FFT de intervalos",
-        "v0.3: Motor de reglas Sigma-lite en navegador + Mapeo MITRE ATT&CK + Línea temporal forense"
+        "v0.3: Motor de reglas Sigma-lite en navegador + Mapeo MITRE ATT&CK + Línea temporal forense",
+        "v0.4: Extractor automático de IOCs + Cadena de custodia SHA-256 + Detector de ARP/DHCP anómalo"
       ],
       "backlog_upgrades": [
-        {
-          "target_version": "v0.4",
-          "tier": 3,
-          "title": "Extractor automático de IOCs + Cadena de custodia SHA-256 + Detector de ARP/DHCP anómalo",
-          "spec": "1) Extracción limpia y deduplicada de IPs, dominios y puertos sospechosos; 2) Detección de respuestas DHCP/ARP suplantadas; 3) Exportación de paquete forense verificable con hash SHA-256."
-        },
         {
           "target_version": "v0.5",
           "tier": 3,
