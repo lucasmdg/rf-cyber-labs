@@ -3,542 +3,188 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RF, SDR & Blue Team Interactive Labs — Lucas Méndez (@lucasmdg)</title>
-  <meta name="description" content="Laboratorio interactivo en vivo de Radiofrecuencia, SDR, Procesado Digital de Señal (DSP) e Ingeniería de Detección Blue Team por Lucas Méndez." />
-  <meta property="og:title" content="RF, SDR & Defensive Security Interactive Lab | @lucasmdg" />
-  <meta property="og:description" content="Simulador interactivo en navegador de espectro SDR/Waterfall, demodulación FM y detección defensiva Blue Team." />
-  <meta property="og:image" content="https://raw.githubusercontent.com/lucasmdg/rf-cyber-labs/main/proyectos/01_sdr_fm_waterfall/cover.jpg" />
+  <title>Engineering Studio &amp; Interactive Suites — Lucas Méndez (@lucasmdg)</title>
+  <meta name="description" content="14 suites interactivas Zero-Upload de Radiofrecuencia, SDR, Comunicaciones Ópticas OTDR, Redes e Ingeniería de Ciberseguridad Defensiva por Lucas Méndez." />
   <style>
     :root {
-      --bg: #080c14;
-      --panel: #0f172a;
-      --panel-2: #131c31;
-      --border: #1e293b;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-      --cyan: #38bdf8;
-      --green: #22c55e;
-      --amber: #f59e0b;
-      --red: #ef4444;
-      --purple: #a855f7;
+      --bg:#050811; --panel:#0c1424; --panel2:#111c33; --border:#1e2f4d;
+      --text:#f8fafc; --muted:#94a3b8; --cyan:#38bdf8; --green:#10b981; --amber:#f59e0b; --violet:#a855f7; --rose:#f43f5e;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing:border-box; margin:0; padding:0; }
     body {
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: radial-gradient(circle at top, #0f1a2e 0%, var(--bg) 55%);
-      color: var(--text);
-      line-height: 1.55;
-      min-height: 100vh;
+      font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      background:radial-gradient(circle at 15% 0%,#0f2852 0%,var(--bg) 52%);
+      color:var(--text); min-height:100vh; line-height:1.55;
     }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 36px 20px 64px; }
-    header {
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end;
-      gap: 18px; padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 28px;
+    .wrap { max-width:1200px; margin:0 auto; padding:38px 20px 72px; }
+    .hero {
+      display:grid; grid-template-columns:1fr auto; gap:24px; align-items:end;
+      padding-bottom:28px; border-bottom:1px solid var(--border); margin-bottom:26px;
     }
+    @media(max-width:820px){ .hero{ grid-template-columns:1fr; } }
     .eyebrow {
-      font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;
-      color: var(--cyan); font-weight: 600; margin-bottom: 6px;
+      display:inline-flex; align-items:center; gap:8px; font-size:0.76rem; font-weight:700;
+      letter-spacing:0.08em; text-transform:uppercase; color:var(--cyan);
+      background:rgba(56,189,248,0.12); border:1px solid rgba(56,189,248,0.35);
+      padding:4px 12px; border-radius:999px; margin-bottom:10px;
     }
-    h1 { font-size: clamp(1.45rem, 2.6vw, 2.05rem); font-weight: 700; letter-spacing: -0.02em; }
-    .sub { color: var(--muted); font-size: 0.95rem; max-width: 680px; margin-top: 6px; }
-    .links { display: flex; gap: 10px; flex-wrap: wrap; }
+    h1 { font-size:clamp(1.7rem,3vw,2.4rem); letter-spacing:-0.025em; line-height:1.18; }
+    .sub { color:var(--muted); font-size:0.97rem; max-width:740px; margin-top:8px; }
+    .stats { display:flex; gap:12px; flex-wrap:wrap; margin-top:16px; }
+    .stat {
+      background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:9px 14px;
+      font-size:0.82rem; color:var(--muted);
+    }
+    .stat strong { color:var(--text); font-family:ui-monospace,monospace; font-size:0.98rem; margin-right:4px; }
     .btn {
-      display: inline-flex; align-items: center; gap: 7px; padding: 9px 15px;
-      border-radius: 8px; font-size: 0.86rem; font-weight: 600; text-decoration: none;
-      border: 1px solid var(--border); background: var(--panel); color: var(--text);
-      cursor: pointer; transition: border-color 0.15s, background 0.15s;
+      display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:9px 16px;
+      border-radius:9px; font-size:0.85rem; font-weight:600; text-decoration:none;
+      border:1px solid var(--border); background:var(--panel); color:var(--text); cursor:pointer;
+      transition:transform 0.12s, border-color 0.15s;
     }
-    .btn:hover { border-color: var(--cyan); background: var(--panel-2); }
-    .btn.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
-    .btn.primary:hover { background: #0369a1; }
+    .btn:hover { border-color:var(--cyan); transform:translateY(-1px); }
+    .btn.primary { background:linear-gradient(135deg,#0284c7,#2563eb); border-color:#38bdf8; color:#fff; }
 
-    .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-    .tab {
-      padding: 10px 18px; border-radius: 8px; border: 1px solid var(--border);
-      background: var(--panel); color: var(--muted); font-weight: 600; font-size: 0.9rem;
-      cursor: pointer;
+    .toolbar {
+      display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:22px;
     }
-    .tab.active { color: var(--text); border-color: var(--cyan); background: rgba(56,189,248,0.12); }
-
-    .grid { display: grid; grid-template-columns: 310px 1fr; gap: 20px; }
-    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
-
-    .card {
-      background: rgba(15, 23, 42, 0.88); border: 1px solid var(--border);
-      border-radius: 12px; padding: 18px;
+    .filters { display:flex; gap:8px; flex-wrap:wrap; }
+    .pill {
+      padding:7px 14px; border-radius:999px; border:1px solid var(--border); background:var(--panel);
+      color:var(--muted); font-size:0.82rem; font-weight:600; cursor:pointer;
     }
-    .card h2 { font-size: 1rem; margin-bottom: 14px; font-weight: 600; }
-    .ctrl { margin-bottom: 15px; }
-    .ctrl label {
-      display: flex; justify-content: space-between; font-size: 0.83rem;
-      color: var(--muted); margin-bottom: 5px;
+    .pill.active { background:rgba(56,189,248,0.16); color:var(--text); border-color:var(--cyan); }
+    .search {
+      background:var(--panel); border:1px solid var(--border); border-radius:9px; color:var(--text);
+      padding:8px 14px; font-size:0.85rem; min-width:260px;
     }
-    .ctrl label span.val { color: var(--text); font-family: ui-monospace, monospace; font-weight: 600; }
-    input[type="range"] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
-    .toggle-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 9px 11px; background: var(--panel-2); border-radius: 8px;
-      border: 1px solid var(--border); margin-bottom: 10px; font-size: 0.84rem;
-    }
-    .toggle-row input { accent-color: var(--green); width: 16px; height: 16px; cursor: pointer; }
-
-    canvas {
-      width: 100%; display: block; background: #070b13;
-      border: 1px solid var(--border); border-radius: 9px; margin-bottom: 12px;
-    }
-    .canvas-label {
-      display: flex; justify-content: space-between; font-size: 0.8rem;
-      color: var(--muted); margin-bottom: 5px;
-    }
-    .metrics {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px; margin-top: 8px;
-    }
-    .metric {
-      background: var(--panel-2); border: 1px solid var(--border);
-      border-radius: 8px; padding: 10px 12px;
-    }
-    .metric .k { font-size: 0.75rem; color: var(--muted); }
-    .metric .v { font-size: 1.05rem; font-weight: 700; font-family: ui-monospace, monospace; margin-top: 2px; }
-
-    .hidden { display: none !important; }
-    .action-btns { display: grid; gap: 8px; margin-bottom: 14px; }
-    .status-pill {
-      display: inline-block; padding: 2px 8px; border-radius: 999px;
-      font-size: 0.74rem; font-weight: 700;
-    }
-    .ok { background: rgba(34,197,94,0.16); color: var(--green); }
-    .warn { background: rgba(245,158,11,0.18); color: var(--amber); }
-    .crit { background: rgba(239,68,68,0.2); color: var(--red); }
+    .search:focus { outline:none; border-color:var(--cyan); }
 
     .repo-cards {
-      margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px;
+      display:grid; grid-template-columns:repeat(auto-fill,minmax(345px,1fr)); gap:18px;
     }
-    .repo-card h3 { font-size: 0.98rem; margin-bottom: 6px; }
-    .repo-card p { font-size: 0.85rem; color: var(--muted); margin-bottom: 12px; }
+    .card {
+      background:linear-gradient(180deg,rgba(17,28,51,0.92),rgba(12,20,36,0.96));
+      border:1px solid var(--border); border-radius:14px; padding:20px;
+      display:flex; flex-direction:column; justify-content:space-between;
+      transition:border-color 0.16s, transform 0.16s;
+    }
+    .card:hover { border-color:var(--cyan); transform:translateY(-2px); }
+    .card-head { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; }
+    .tag {
+      font-size:0.71rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em;
+      padding:3px 9px; border-radius:6px; background:rgba(56,189,248,0.13); color:var(--cyan);
+    }
+    .ver {
+      font-family:ui-monospace,monospace; font-size:0.76rem; font-weight:700; color:var(--green);
+      background:rgba(16,185,129,0.14); padding:2px 8px; border-radius:6px;
+    }
+    .card h3 { font-size:1.08rem; margin-bottom:6px; letter-spacing:-0.01em; }
+    .card p { font-size:0.85rem; color:var(--muted); margin-bottom:14px; }
+    .chips { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:16px; }
+    .chip {
+      font-size:0.72rem; color:#cbd5e1; background:rgba(30,47,77,0.55);
+      border:1px solid var(--border); border-radius:6px; padding:2px 8px; font-family:ui-monospace,monospace;
+    }
+    .card-actions { display:flex; gap:8px; }
+    .card-actions .btn { flex:1; }
     footer {
-      margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border);
-      font-size: 0.82rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+      margin-top:48px; padding-top:20px; border-top:1px solid var(--border);
+      display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:0.82rem; color:var(--muted);
     }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
+    <div class="hero">
       <div>
-        <div class="eyebrow">Laboratorio Interactivo · Lucas Méndez (@lucasmdg)</div>
-        <h1>RF, SDR &amp; Defensive Network Security Labs</h1>
-        <p class="sub">Prácticas interactivas en navegador para experimentar con espectro radioeléctrico (Waterfall + demodulación FM/FSK) y telemetría defensiva Blue Team (entropía TCP, 802.11w y ARP).</p>
+        <span class="eyebrow">Zero-Upload Engineering Suite · Build in Public</span>
+        <h1>RF, Photonic, Network &amp; Defensive Security Studios</h1>
+        <p class="sub">14 aplicaciones de ingeniería interactivas desarrolladas de forma iterativa en Python + WebAssembly/Canvas: simulación física a 60 FPS, barridos Monte Carlo, fuzzing de protocolos y auditoría firmada SHA-256 sin subir datos a servidores externos.</p>
+        <div class="stats">
+          <div class="stat"><strong>14</strong>Suites Interactivas</div>
+          <div class="stat"><strong>100%</strong>Zero-Upload Client-Side</div>
+          <div class="stat"><strong>Python + CI</strong>Tests &amp; Monte Carlo</div>
+          <div class="stat"><strong>SHA-256</strong>Reportes Verificables</div>
+        </div>
       </div>
-      <div class="links">
-        <a class="btn primary" href="https://github.com/lucasmdg/rf-cyber-labs" target="_blank" rel="noopener">Ver Código y Tests en GitHub</a>
-        <a class="btn" href="https://linkedin.com/in/lucasmdg" target="_blank" rel="noopener">LinkedIn</a>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn primary" href="https://github.com/lucasmdg/rf-cyber-labs" target="_blank" rel="noopener">Repositorio &amp; Tests en GitHub</a>
+        <a class="btn" href="https://linkedin.com/in/lucasmdg" target="_blank" rel="noopener">LinkedIn @lucasmdg</a>
       </div>
-    </header>
-
-    <div class="tabs">
-      <button class="tab active" id="tab-sdr" onclick="switchTab('sdr')">01 · Simulador Receptor SDR &amp; Waterfall</button>
-      <button class="tab" id="tab-cyber" onclick="switchTab('cyber')">02 · Monitor Defensivo Blue Team (Entropía &amp; 802.11w)</button>
     </div>
 
-    <!-- PANEL 1: SDR -->
-    <section id="view-sdr" class="grid">
-      <div class="card">
-        <h2>Parámetros de Radio / DDC</h2>
-        <div class="ctrl">
-          <label>SNR / Ruido Térmico AWGN <span class="val" id="lbl-snr">22 dB</span></label>
-          <input type="range" id="sl-snr" min="2" max="36" value="22" />
-        </div>
-        <div class="ctrl">
-          <label>Desviación Portadora FM (+40 kHz) <span class="val" id="lbl-dev">6.5 kHz</span></label>
-          <input type="range" id="sl-dev" min="2" max="14" step="0.5" value="6.5" />
-        </div>
-        <div class="ctrl">
-          <label>Filtro Paso Bajo FIR Canal <span class="val" id="lbl-bw">14 kHz</span></label>
-          <input type="range" id="sl-bw" min="3" max="30" value="14" />
-        </div>
-        <div class="toggle-row">
-          <span>Ráfagas telemetría 2-FSK (-55 kHz)</span>
-          <input type="checkbox" id="chk-fsk" checked />
-        </div>
-        <p style="font-size:0.8rem;color:var(--muted);margin-top:10px;">
-          Prueba a bajar el <strong>SNR</strong> por debajo de 8 dB o estrechar demasiado el <strong>filtro FIR</strong> para observar cómo se degrada la onda demodulada en banda base.
-        </p>
+    <div class="toolbar">
+      <div class="filters">
+        <button class="pill active" onclick="filterCat('all', this)"> Todas las Suites (14)</button>
+        <button class="pill" onclick="filterCat('rf', this)">Radio, SDR &amp; Fotónica</button>
+        <button class="pill" onclick="filterCat('net', this)">Redes &amp; Infraestructura</button>
+        <button class="pill" onclick="filterCat('blue', this)">Blue Team &amp; Forense</button>
+        <button class="pill" onclick="filterCat('crypto', this)">Criptografía &amp; Protocolos</button>
       </div>
-
-      <div class="card">
-        <div class="canvas-label">
-          <span>Densidad Espectral de Potencia (PSD · -120 kHz a +120 kHz)</span>
-          <span>Portadora FM: +40 kHz · Baliza FSK: -55 kHz</span>
-        </div>
-        <canvas id="cv-psd" width="740" height="145"></canvas>
-
-        <div class="canvas-label">
-          <span>Cascada Espectral en Tiempo Real (Waterfall)</span>
-          <span>Tiempo ↓</span>
-        </div>
-        <canvas id="cv-wf" width="740" height="165"></canvas>
-
-        <div class="canvas-label">
-          <span>Salida Demodulador Polar FM (Gris: Original · Verde: Recuperada)</span>
-          <span id="lbl-lock" class="status-pill ok">Demodulación enganchada</span>
-        </div>
-        <canvas id="cv-demod" width="740" height="115"></canvas>
-
-        <div class="metrics">
-          <div class="metric"><div class="k">Correlación Audio FM</div><div class="v" id="m-corr">0.996</div></div>
-          <div class="metric"><div class="k">Estado Canal 2-FSK</div><div class="v" id="m-fsk">TX Ráfaga</div></div>
-          <div class="metric"><div class="k">Piso de Ruido</div><div class="v" id="m-noise">-84 dBFS</div></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PANEL 2: BLUE TEAM -->
-    <section id="view-cyber" class="grid hidden">
-      <div class="card">
-        <h2>Escenarios de Laboratorio</h2>
-        <div class="action-btns">
-          <button class="btn" onclick="setScenario('normal')">Tráfico Normal (HTTPS/DNS/SSH)</button>
-          <button class="btn" onclick="setScenario('scan')">Simular Escaneo SYN de Puertos</button>
-          <button class="btn" onclick="setScenario('deauth')">Simular Ráfaga 802.11 Deauth</button>
-          <button class="btn" onclick="setScenario('arp')">Simular Colisión MAC Gateway (ARP)</button>
-        </div>
-        <h2 style="margin-top:16px;">Controles de Mitigación</h2>
-        <div class="toggle-row">
-          <span>Activar 802.11w (Protected Mgmt Frames)</span>
-          <input type="checkbox" id="chk-pmf" />
-        </div>
-        <div class="toggle-row">
-          <span>Activar Dynamic ARP Inspection (DAI)</span>
-          <input type="checkbox" id="chk-dai" />
-        </div>
-        <p style="font-size:0.8rem;color:var(--muted);margin-top:10px;">
-          Activa <strong>802.11w (PMF)</strong> o <strong>DAI</strong> durante una prueba para comprobar cómo el control defensivo bloquea el impacto aunque persista la anomalía en la telemetría.
-        </p>
-      </div>
-
-      <div class="card">
-        <div class="canvas-label">
-          <span>Entropía de Shannon H(X) sobre Puertos TCP Destino (Umbral: 3.6 bits)</span>
-          <span id="lbl-soc-state" class="status-pill ok">SOC: Operación Normal</span>
-        </div>
-        <canvas id="cv-ent" width="740" height="175"></canvas>
-
-        <div class="canvas-label">
-          <span>Tasa de Tramas de Gestión 802.11 Deauthentication (fps)</span>
-          <span>Umbral alerta: 15 fps</span>
-        </div>
-        <canvas id="cv-wifi" width="740" height="145"></canvas>
-
-        <div class="metrics">
-          <div class="metric"><div class="k">Entropía Actual H(X)</div><div class="v" id="m-ent">2.18 bits</div></div>
-          <div class="metric"><div class="k">802.11 Deauth</div><div class="v" id="m-wifi">1 fps</div></div>
-          <div class="metric"><div class="k">Gateway 192.168.1.1</div><div class="v" id="m-arp" style="color:var(--green)">MAC Íntegra</div></div>
-        </div>
-      </div>
-    </section>
-
-    <div class="repo-cards">
-      <div class="card repo-card" style="border-color:rgba(56,189,248,0.5);">
-        <h3>ZeroTrustJWT v0.1</h3>
-        <p>El fallo clásico de validación JWT que convierte una clave pública en llave maestra — Decodificador y auditor Zero-Upload de JWT + Detector de alg:none, Key Confusion, kid Path Traversal y tiempos exp/nbf.</p>
-        <a class="btn primary" href="apps/zerotrustjwt/index.html">Probar ZeroTrustJWT v0.1 →</a>
-      </div>
-      <div class="card repo-card" style="border-color:rgba(56,189,248,0.5);">
-        <h3>TempestLab v0.1</h3>
-        <p>Por qué un cable HDMI o bus sin apantallar radia como una antena en VHF/UHF — Espectro de armónicos de onda trapezoidal (Fourier) + Calculadora de efectividad de blindaje (Schelkunoff) en dB.</p>
-        <a class="btn primary" href="apps/tempestlab/index.html">Probar TempestLab v0.1 →</a>
-      </div>
-      <div class="card repo-card" style="border-color:rgba(56,189,248,0.5);">
-        <h3>HoneyPortStudio v0.1</h3>
-        <p>Detectar un atacante interno en 1 solo paquete SYN con puertos señuelo — Diseñador de topología Deception por VLANs + Emulador de banners señuelo + Clasificador de escaneos internos.</p>
-        <a class="btn primary" href="apps/honeyportstudio/index.html">Probar HoneyPortStudio v0.1 →</a>
-      </div>
-      <div class="card repo-card" style="border-color:rgba(56,189,248,0.5);">
-        <h3>TlsHandshakeViz v0.1</h3>
-        <p>Cómo TLS 1.3 cierra claves seguras en 1-RTT y detecta un Downgrade oculto — Simulador interactivo TLS 1.3 Key Schedule (HKDF) + Detector del canario DOWNGRD + Auditor de Cipher Suites.</p>
-        <a class="btn primary" href="apps/tlshandshakeviz/index.html">Probar TlsHandshakeViz v0.1 →</a>
-      </div>
-      <div class="card repo-card" style="border-color:rgba(56,189,248,0.5);">
-        <h3>SubGhzDecoder v0.1</h3>
-        <p>Por qué un mando RF de código fijo cae en 1 captura y cómo lo frena un Rolling Code — Decodificador de trenes de pulsos OOK/Manchester + Comparador interactivo Código Fijo vs Rolling Code.</p>
-        <a class="btn primary" href="apps/subghzdecoder/index.html">Probar SubGhzDecoder v0.1 →</a>
-      </div>
-      <div class="card repo-card" style="border-color:rgba(56,189,248,0.5);">
-        <h3>FiberBudget v0.1</h3>
-        <p>Empalme perfecto vs conector sucio a 4.2 km en un OTDR — Traza OTDR interactiva (Rayleigh + Fresnel) + Presupuesto óptico GPON Clase B+/C+ con splitters 1:32 y 1:64.</p>
-        <a class="btn primary" href="apps/fiberbudget/index.html">Probar FiberBudget v0.1 →</a>
-      </div>
-      <div class="card repo-card" style="border-color:rgba(56,189,248,0.45);">
-        <h3>Producto · ProtoScope v0.1</h3>
-        <p>Disector visual de tramas binarias desconocidas, detector automático de campos CRC/longitud y fuzzer de robustez — Última entrega: MVP Disector diferencial de capturas hexadecimales + Inferencia automática de campos fijos, contadores y CRC.</p>
-        <a class="btn primary" href="apps/protoscope/index.html">Probar ProtoScope v0.1 en Vivo →</a>
-      </div>
-      <div class="card repo-card" style="border-color:rgba(56,189,248,0.45);">
-        <h3>Producto · MeshSim v0.1</h3>
-        <p>Simulador visual interactivo de redes malladas de emergencia (estilo Meshtastic / LoRa) ante fallos e interferencias — Última entrega: MVP Simulador de enrutamiento Managed Flooding + Caída de nodos en vivo + Cálculo Duty-Cycle EU868.</p>
-        <a class="btn primary" href="apps/meshsim/index.html">Probar MeshSim v0.1 en Vivo →</a>
-      </div>
-      <div class="card repo-card" style="border-color:rgba(56,189,248,0.45);">
-        <h3>Producto · EchoRadar v0.1</h3>
-        <p>Laboratorio interactivo de radar acústico FMCW por chirps, correlación cruzada y efecto Doppler en navegador — Última entrega: MVP Generador de chirps lineales FMCW (16–20 kHz) + Compresión de pulso + Pantalla Radar PPI.</p>
-        <a class="btn primary" href="apps/echoradar/index.html">Probar EchoRadar v0.1 en Vivo →</a>
-      </div>
-      <div class="card repo-card" style="border-color:rgba(56,189,248,0.45);">
-        <h3>Producto · ArtifactShield v0.2</h3>
-        <p>Inspector local de binarios, mapa de calor de entropía, Magic Bytes y auditoría criptográfica — Última entrega: Extractor forense de IOCs/Strings + Detector de secciones UPX/Packed + Huellas SHA-256.</p>
-        <a class="btn primary" href="apps/artifactshield/index.html">Probar ArtifactShield v0.2 en Vivo →</a>
-      </div>
-      <div class="card repo-card" style="border-color:rgba(56,189,248,0.45);">
-        <h3>Producto · OrbitLink v0.3</h3>
-        <p>Planificador visual de enlaces LoRa/UHF, perfil de terreno con zonas de Fresnel y Doppler LEO — Última entrega: Simulador de pases satelitales LEO (NOAA/ISS) + Curva Doppler SDR + Atenuación por lluvia.</p>
-        <a class="btn primary" href="apps/orbitlink/index.html">Probar OrbitLink v0.3 en Vivo →</a>
-      </div>
-      <div class="card repo-card" style="border-color:rgba(56,189,248,0.45);">
-        <h3>Producto · PacketLens v0.3</h3>
-        <p>Analizador forense local (Zero-Upload) de capturas .pcap, DNS Tunneling y beaconing C2 — Última entrega: Motor de reglas Sigma-lite en navegador + Mapeo MITRE ATT&CK + Línea temporal forense.</p>
-        <a class="btn primary" href="apps/packetlens/index.html">Probar PacketLens v0.3 en Vivo →</a>
-      </div>
-      <div class="card repo-card" style="border-color:rgba(56,189,248,0.45);">
-        <h3>Producto · NetConfigGuard v0.3</h3>
-        <p>Auditor defensivo local de configuraciones de switches/routers (Cisco IOS) y generador automático de remediación — Última entrega: Analizador semántico de ACLs sombreadas + Mapa visual de VLANs + Detector de Trunks abiertos.</p>
-        <a class="btn primary" href="apps/netconfigguard/index.html">Probar NetConfigGuard v0.3 en Vivo →</a>
-      </div>
-      <div class="card repo-card" style="border-color:rgba(56,189,248,0.5);">
-        <h3>SignalCraft v0.4</h3>
-        <p>Curar bits rotos en pleno vuelo RF con Hamming(7,4) sin retransmitir — Tramas AX.25 / APRS reales (NRZI + Bit-Stuffing HDLC) + Decodificador de balizas GPS.</p>
-        <a class="btn primary" href="apps/signalcraft/index.html">Probar SignalCraft v0.4 →</a>
-      </div>
-      <div class="card repo-card">
-        <h3>01 · Simulador SDR FM/FSK en Python</h3>
-        <p>Implementación completa con NumPy/SciPy: captura IQ, PSD de Welch, cascada Waterfall, esquema DDC y tests unitarios.</p>
-        <a class="btn" href="https://github.com/lucasmdg/rf-cyber-labs/tree/main/proyectos/01_sdr_fm_waterfall" target="_blank" rel="noopener">Abrir carpeta en GitHub →</a>
-      </div>
-      <div class="card repo-card">
-        <h3>02 · Detector Blue Team (Entropía, 802.11 &amp; ARP)</h3>
-        <p>Heurísticas explicables en Python para detección de escaneos TCP, inundaciones inalámbricas Deauth y suplantación ARP.</p>
-        <a class="btn" href="https://github.com/lucasmdg/rf-cyber-labs/tree/main/proyectos/02_detector_anomalias_red_arp" target="_blank" rel="noopener">Abrir carpeta en GitHub →</a>
-      </div>
+      <input class="search" id="q" type="search" placeholder="Filtrar por protocolo, RFC, OTDR, LoRa, JWT..." oninput="applyFilter()" />
     </div>
+
+    <div class="repo-cards" id="catalog"></div>
 
     <footer>
-      <span>Desarrollado por Lucas Méndez Díez (@lucasmdg) · Fines educativos y seguridad defensiva.</span>
-      <span>Actualizado continuamente desde <code>lucasmdg/rf-cyber-labs</code></span>
+      <span>Ingeniería y desarrollo: <strong>Lucas Méndez Díez (@lucasmdg)</strong> · Licencia MIT · Uso educativo y defensivo.</span>
+      <span>Actualizado automáticamente mediante CI/CD con verificación unitaria y benchmarks reproducibles.</span>
     </footer>
   </div>
 
   <script>
-    function switchTab(which) {
-      document.getElementById('tab-sdr').classList.toggle('active', which === 'sdr');
-      document.getElementById('tab-cyber').classList.toggle('active', which === 'cyber');
-      document.getElementById('view-sdr').classList.toggle('hidden', which !== 'sdr');
-      document.getElementById('view-cyber').classList.toggle('hidden', which !== 'cyber');
+    const APPS = [
+      { id:'fiberbudget', cat:'rf', ver:'v0.1+', name:'FiberBudget', tag:'Fotónica · GPON/OTDR', desc:'Reflectómetro óptico OTDR interactivo (Rayleigh + picos Fresnel a 1310/1550 nm) y presupuesto FTTH con splitters 1:32/1:64.', chips:['ITU-T G.984','OTDR Trace','Monte Carlo'] },
+      { id:'signalcraft', cat:'rf', ver:'v0.4+', name:'SignalCraft', tag:'SDR · Módem AFSK/AX.25', desc:'Módem por paquetes en banda de audio/RF con síntesis CPFSK Web Audio, corrección Hamming(7,4), interleaver y tramas APRS.', chips:['CPFSK 1200/2200','Hamming FEC','CRC-16'] },
+      { id:'tlshandshakeviz', cat:'crypto', ver:'v0.1+', name:'TlsHandshakeViz', tag:'Criptografía · RFC 8446', desc:'Inspector de TLS 1.3 Key Schedule (X25519 + HKDF-Expand-Label) y detector hexadecimal del canario anti-downgrade DOWNGRD.', chips:['TLS 1.3','X25519','HKDF-SHA256'] },
+      { id:'netconfigguard', cat:'net', ver:'v0.3+', name:'NetConfigGuard', tag:'Switching · Cisco IOS', desc:'Auditor defensivo de configuraciones running-config: DAI, DHCP Snooping, BPDU Guard, ACLs sombreadas y diff de hardening.', chips:['CIS Benchmark','DAI / Snooping','VLAN Map'] },
+      { id:'packetlens', cat:'blue', ver:'v0.3+', name:'PacketLens', tag:'SOC · Forense .PCAP', desc:'Analizador local de flujos TCP/DNS, detección de exfiltración por entropía de Shannon, beaconing FFT y reglas Sigma-lite.', chips:['Zero-Upload','FFT Beacon','MITRE ATT&CK'] },
+      { id:'orbitlink', cat:'rf', ver:'v0.3+', name:'OrbitLink', tag:'RF · LoRa & LEO Sat', desc:'Planificador de radioenlaces UHF/LoRa con perfil de difracción Knife-Edge, primera zona de Fresnel y curva Doppler orbital LEO.', chips:['Friis + Fresnel','Knife-Edge','LEO Doppler'] },
+      { id:'echoradar', cat:'rf', ver:'v0.1+', name:'EchoRadar', tag:'DSP · Sonar FMCW', desc:'Radar acústico por barridos chirp FMCW (16–20 kHz), compresión de pulso por correlación cruzada, filtro MTI y pantalla PPI.', chips:['FMCW Chirp','Pulse Comp.','CFAR'] },
+      { id:'meshsim', cat:'net', ver:'v0.1+', name:'MeshSim', tag:'Mesh · LoRa EU868', desc:'Simulador de redes malladas de emergencia Off-Grid: inundación controlada, colisión de nodo oculto y límite 1% Duty-Cycle ETSI.', chips:['ETSI EN 300 220','Managed Flood','SNR Relay'] },
+      { id:'protoscope', cat:'crypto', ver:'v0.1+', name:'ProtoScope', tag:'Hardware · Hex Dissector', desc:'Ingeniería inversa diferencial de tramas binarias UART/RF: inferencia estadística de Magic Bytes, contadores, longitud y CRC.', chips:['Hex Alignment','CRC Finder','Edge Fuzzer'] },
+      { id:'subghzdecoder', cat:'rf', ver:'v0.1+', name:'SubGhzDecoder', tag:'RF Security · 433/868 MHz', desc:'Decodificador de trenes de pulsos OOK/Manchester y simulador criptográfico de ventana anti-replay en sistemas Rolling Code.', chips:['433.92 MHz','Manchester','Rolling Window'] },
+      { id:'honeyportstudio', cat:'blue', ver:'v0.1+', name:'HoneyPortStudio', tag:'Deception · Active Defense', desc:'Diseñador de puertos señuelo por VLAN y Canary Tokens para cazar reconocimiento lateral interno en el primer paquete TCP SYN.', chips:['0% False Pos.','Canary SYN','Lateral Move'] },
+      { id:'tempestlab', cat:'rf', ver:'v0.1+', name:'TempestLab', tag:'EMC · Blindaje RF', desc:'Espectro de armónicos radiados por relojes digitales rápidos (serie de Fourier) y efectividad de apantallamiento Schelkunoff.', chips:['CISPR Class B','Skin Depth','Faraday SE dB'] },
+      { id:'zerotrustjwt', cat:'crypto', ver:'v0.1+', name:'ZeroTrustJWT', tag:'AppSec · RFC 8725', desc:'Auditor local de tokens OAuth2/JWT contra confusión asimétrica RS256→HS256, alg:none, path traversal en kid y rotación JWKS.', chips:['Key Confusion','RFC 8725','Zero-Trust'] },
+      { id:'artifactshield', cat:'blue', ver:'v0.2+', name:'ArtifactShield', tag:'Forense · Binarios', desc:'Verificador de Magic Bytes frente a extensión declarada, mapa de calor de entropía por bloques (UPX/cifrado) y extractor IOC.', chips:['Magic Bytes','Block Entropy','SHA-256'] }
+    ];
+
+    let currentCat = 'all';
+    function filterCat(cat, el) {
+      currentCat = cat;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      applyFilter();
     }
 
-    // --- SDR SIMULATOR ---
-    const cvPsd = document.getElementById('cv-psd').getContext('2d');
-    const cvWf = document.getElementById('cv-wf').getContext('2d');
-    const cvDemod = document.getElementById('cv-demod').getContext('2d');
-    const wfCanvas = document.getElementById('cv-wf');
-    let tick = 0;
-
-    function turboColor(norm) {
-      const v = Math.max(0, Math.min(1, norm));
-      const r = Math.floor(255 * Math.min(1, Math.max(0, 1.6 * v - 0.35)));
-      const g = Math.floor(255 * Math.sin(Math.PI * Math.pow(v, 0.85)));
-      const b = Math.floor(255 * Math.max(0, 1 - 1.45 * v));
-      return `rgb(${r},${g},${b})`;
+    function applyFilter() {
+      const q = document.getElementById('q').value.toLowerCase().trim();
+      const box = document.getElementById('catalog');
+      const list = APPS.filter(a =>
+        (currentCat === 'all' || a.cat === currentCat) &&
+        (!q || (a.name + ' ' + a.tag + ' ' + a.desc + ' ' + a.chips.join(' ')).toLowerCase().includes(q))
+      );
+      box.innerHTML = list.map(a => `
+        <div class="card">
+          <div>
+            <div class="card-head">
+              <span class="tag">${a.tag}</span>
+              <span class="ver">${a.ver}</span>
+            </div>
+            <h3>${a.name}</h3>
+            <p>${a.desc}</p>
+            <div class="chips">${a.chips.map(c => `<span class="chip">${c}</span>`).join('')}</div>
+          </div>
+          <div class="card-actions">
+            <a class="btn primary" href="apps/${a.id}/index.html">Abrir Workbench →</a>
+            <a class="btn" href="https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/${a.id}" target="_blank" rel="noopener">Código</a>
+          </div>
+        </div>
+      `).join('');
     }
-
-    function stepSdr() {
-      const snr = parseFloat(document.getElementById('sl-snr').value);
-      const dev = parseFloat(document.getElementById('sl-dev').value);
-      const bw = parseFloat(document.getElementById('sl-bw').value);
-      const fskOn = document.getElementById('chk-fsk').checked;
-
-      document.getElementById('lbl-snr').textContent = `${snr} dB`;
-      document.getElementById('lbl-dev').textContent = `${dev.toFixed(1)} kHz`;
-      document.getElementById('lbl-bw').textContent = `${bw} kHz`;
-
-      const W = 740, H = 145;
-      const bins = 185;
-      const noiseFloor = -94 + (36 - snr) * 1.35;
-      const burstActive = fskOn && (Math.sin(tick * 0.09) > -0.15);
-
-      document.getElementById('m-fsk').textContent = !fskOn ? 'Apagado' : (burstActive ? 'TX Ráfaga' : 'Silencio');
-      document.getElementById('m-noise').textContent = `${Math.round(noiseFloor)} dBFS`;
-
-      // PSD Draw
-      cvPsd.fillStyle = '#070b13';
-      cvPsd.fillRect(0, 0, W, H);
-      cvPsd.strokeStyle = 'rgba(148,163,184,0.12)';
-      for (let g = 1; g < 4; g++) {
-        cvPsd.beginPath(); cvPsd.moveTo(0, (H / 4) * g); cvPsd.lineTo(W, (H / 4) * g); cvPsd.stroke();
-      }
-
-      // Filter passband highlight around +40 kHz
-      const fmCenterX = ((40 + 120) / 240) * W;
-      const bwPx = (bw / 240) * W * 2;
-      cvPsd.fillStyle = 'rgba(34,197,94,0.10)';
-      cvPsd.fillRect(fmCenterX - bwPx / 2, 0, bwPx, H);
-
-      const rowVals = new Float32Array(bins);
-      cvPsd.beginPath();
-      for (let i = 0; i < bins; i++) {
-        const freqKhz = -120 + (i / (bins - 1)) * 240;
-        let pwr = noiseFloor + (Math.random() - 0.5) * 4.5;
-
-        // FM peak around +40 kHz modulated slightly
-        const fmShift = 40 + Math.sin(tick * 0.14) * (dev * 0.55);
-        const fmGauss = Math.exp(-Math.pow((freqKhz - fmShift) / (dev * 0.72), 2));
-        pwr += fmGauss * (snr + 18);
-
-        // 2-FSK dual peaks around -55 kHz (-58.5 and -51.5)
-        if (burstActive) {
-          const fskTone = (Math.floor(tick / 3) % 2 === 0) ? -58.5 : -51.5;
-          const fskGauss = Math.exp(-Math.pow((freqKhz - fskTone) / 2.6, 2));
-          pwr += fskGauss * (snr + 11);
-        }
-
-        const norm = (pwr + 100) / 78;
-        rowVals[i] = norm;
-        const x = (i / (bins - 1)) * W;
-        const y = H - Math.max(6, Math.min(H - 8, norm * (H - 16)));
-        if (i === 0) cvPsd.moveTo(x, y); else cvPsd.lineTo(x, y);
-      }
-      cvPsd.strokeStyle = '#38bdf8';
-      cvPsd.lineWidth = 1.8;
-      cvPsd.stroke();
-
-      // Scroll Waterfall 2px down
-      const prev = cvWf.getImageData(0, 0, W, wfCanvas.height - 2);
-      cvWf.putImageData(prev, 0, 2);
-      const cellW = W / bins;
-      for (let i = 0; i < bins; i++) {
-        cvWf.fillStyle = turboColor(rowVals[i]);
-        cvWf.fillRect(i * cellW, 0, Math.ceil(cellW), 2);
-      }
-
-      // Demodulated waveform
-      const Hd = 115;
-      cvDemod.fillStyle = '#070b13';
-      cvDemod.fillRect(0, 0, W, Hd);
-      const distortion = (bw < dev * 1.15) ? (dev * 1.15 - bw) * 0.14 : 0;
-      const noiseAmp = Math.max(0.01, (34 - snr) / 75) + (bw > 22 ? (bw - 22) * 0.012 : 0);
-
-      // Reference gray wave
-      cvDemod.beginPath();
-      for (let x = 0; x < W; x += 3) {
-        const t = (x / W) * Math.PI * 6 + tick * 0.12;
-        const ref = 0.65 * Math.sin(t) + 0.35 * Math.sin(2.75 * t);
-        const y = Hd / 2 - ref * 36;
-        if (x === 0) cvDemod.moveTo(x, y); else cvDemod.lineTo(x, y);
-      }
-      cvDemod.strokeStyle = 'rgba(148,163,184,0.45)';
-      cvDemod.setLineDash([5, 4]);
-      cvDemod.lineWidth = 1.5;
-      cvDemod.stroke();
-      cvDemod.setLineDash([]);
-
-      // Demodulated green wave
-      cvDemod.beginPath();
-      for (let x = 0; x < W; x += 3) {
-        const t = (x / W) * Math.PI * 6 + tick * 0.12;
-        let rec = 0.65 * Math.sin(t) + 0.35 * Math.sin(2.75 * t);
-        if (distortion > 0) rec = Math.max(-0.62, Math.min(0.62, rec * (1 - distortion * 0.35)));
-        rec += (Math.random() - 0.5) * noiseAmp * 2.2;
-        const y = Hd / 2 - rec * 36;
-        if (x === 0) cvDemod.moveTo(x, y); else cvDemod.lineTo(x, y);
-      }
-      cvDemod.strokeStyle = '#22c55e';
-      cvDemod.lineWidth = 1.9;
-      cvDemod.stroke();
-
-      const corr = Math.max(0.42, Math.min(0.999, 0.999 - noiseAmp * 0.55 - distortion * 0.25));
-      document.getElementById('m-corr').textContent = corr.toFixed(3);
-      const pill = document.getElementById('lbl-lock');
-      if (corr > 0.92) {
-        pill.textContent = 'Demodulación enganchada'; pill.className = 'status-pill ok';
-      } else if (corr > 0.76) {
-        pill.textContent = 'Degradación por filtro/ruido'; pill.className = 'status-pill warn';
-      } else {
-        pill.textContent = 'Pérdida de SNR en canal'; pill.className = 'status-pill crit';
-      }
-    }
-
-    // --- BLUE TEAM MONITOR ---
-    let scenario = 'normal';
-    const entHist = Array(70).fill(2.15);
-    const wifiHist = Array(70).fill(1);
-    const cvEnt = document.getElementById('cv-ent').getContext('2d');
-    const cvWifi = document.getElementById('cv-wifi').getContext('2d');
-
-    function setScenario(sc) { scenario = sc; }
-
-    function stepCyber() {
-      const pmf = document.getElementById('chk-pmf').checked;
-      const dai = document.getElementById('chk-dai').checked;
-
-      let ent = 2.15 + (Math.random() - 0.5) * 0.25;
-      let wifi = Math.floor(Math.random() * 3);
-      let arpState = 'ok';
-
-      if (scenario === 'scan') ent = 5.4 + (Math.random() - 0.5) * 0.45;
-      if (scenario === 'deauth') wifi = 55 + Math.floor(Math.random() * 28);
-      if (scenario === 'arp') arpState = dai ? 'mitigated' : 'spoofed';
-
-      entHist.push(ent); entHist.shift();
-      wifiHist.push(wifi); wifiHist.shift();
-
-      document.getElementById('m-ent').textContent = `${ent.toFixed(2)} bits`;
-      document.getElementById('m-wifi').textContent = pmf && wifi > 15 ? `${wifi} fps (PMF activo)` : `${wifi} fps`;
-
-      const arpEl = document.getElementById('m-arp');
-      if (arpState === 'ok') { arpEl.textContent = 'MAC Íntegra'; arpEl.style.color = 'var(--green)'; }
-      else if (arpState === 'mitigated') { arpEl.textContent = 'DAI Bloqueó Spoof'; arpEl.style.color = 'var(--amber)'; }
-      else { arpEl.textContent = 'ALERTA MITM ARP'; arpEl.style.color = 'var(--red)'; }
-
-      const soc = document.getElementById('lbl-soc-state');
-      if (scenario === 'normal') { soc.textContent = 'SOC: Operación Normal'; soc.className = 'status-pill ok'; }
-      else if ((scenario === 'deauth' && pmf) || (scenario === 'arp' && dai)) {
-        soc.textContent = 'Ataque Mitigado por Control Activo'; soc.className = 'status-pill warn';
-      } else {
-        soc.textContent = 'ALERTA: Anomalía Detectada'; soc.className = 'status-pill crit';
-      }
-
-      // Draw Entropy
-      const W = 740, He = 175;
-      cvEnt.fillStyle = '#070b13'; cvEnt.fillRect(0, 0, W, He);
-      const thY = He - (3.6 / 7.0) * (He - 20) - 10;
-      cvEnt.strokeStyle = '#f59e0b'; cvEnt.setLineDash([5, 4]);
-      cvEnt.beginPath(); cvEnt.moveTo(0, thY); cvEnt.lineTo(W, thY); cvEnt.stroke(); cvEnt.setLineDash([]);
-
-      cvEnt.beginPath();
-      entHist.forEach((v, idx) => {
-        const x = (idx / (entHist.length - 1)) * W;
-        const y = He - (v / 7.0) * (He - 20) - 10;
-        if (idx === 0) cvEnt.moveTo(x, y); else cvEnt.lineTo(x, y);
-      });
-      cvEnt.strokeStyle = ent > 3.6 ? '#f59e0b' : '#38bdf8';
-      cvEnt.lineWidth = 2.1;
-      cvEnt.stroke();
-
-      // Draw Wi-Fi Deauth bars
-      const Hw = 145;
-      cvWifi.fillStyle = '#070b13'; cvWifi.fillRect(0, 0, W, Hw);
-      const barW = W / wifiHist.length;
-      wifiHist.forEach((v, idx) => {
-        const h = Math.min(Hw - 14, (v / 90) * (Hw - 16));
-        cvWifi.fillStyle = v > 15 ? (pmf ? '#f59e0b' : '#ef4444') : '#334155';
-        cvWifi.fillRect(idx * barW + 1, Hw - h - 4, Math.max(2, barW - 2), h);
-      });
-    }
-
-    setInterval(() => {
-      tick++;
-      stepSdr();
-      if (tick % 3 === 0) stepCyber();
-    }, 65);
+    applyFilter();
   </script>
 </body>
 </html>

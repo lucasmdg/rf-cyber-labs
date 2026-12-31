@@ -2,7 +2,7 @@ name: Cloud 24-7 Product Iteration Engine (4x Daily)
 
 on:
   schedule:
-    # 4 lanzamientos diarios con 5 commits atómicos reales por lanzamiento (~20 commits/día)
+    # 4 lanzamientos diarios × 6 commits atómicos reales = 24 commits de ingeniería al día
     - cron: "30 8,12,16,19 * * *"
   workflow_dispatch:
 
@@ -36,13 +36,13 @@ jobs:
           pip install numpy scipy matplotlib pillow playwright requests
           playwright install chromium
 
-      - name: Evolve product, capture real UI screenshot & composite vivid AI+UI banner
+      - name: Evolve multi-module product, multi-tab UI, retina capture & dual hero banner
         run: python scripts/cloud_product_engine.py
 
       - name: Run full verification test suite
         run: python -m unittest discover -s tests -v
 
-      - name: Commit atomic engineering milestones (5 real commits) & push
+      - name: Commit 6 atomic engineering milestones & push with rebase retry
         run: |
           git config user.name "Lucas Méndez Díez"
           git config user.email "lucasmendez1492@outlook.com"
@@ -53,6 +53,9 @@ jobs:
           APP_NAME=$(python -c "import json; print(json.load(open('.last_release_meta.json'))['name'])")
           VER=$(python -c "import json; print(json.load(open('.last_release_meta.json'))['ver'])")
           MOD_REL=$(python -c "import json; print(json.load(open('.last_release_meta.json'))['module_rel'])")
+          MC_REL=$(python -c "import json; print(json.load(open('.last_release_meta.json'))['mc_rel'])")
+          AUD_REL=$(python -c "import json; print(json.load(open('.last_release_meta.json'))['aud_rel'])")
+          CLI_REL=$(python -c "import json; print(json.load(open('.last_release_meta.json'))['cli_rel'])")
           SUB_REL=$(python -c "import json; print(json.load(open('.last_release_meta.json'))['submod_rel'])")
           WEB_REL=$(python -c "import json; print(json.load(open('.last_release_meta.json'))['web_rel'])")
           TST_REL=$(python -c "import json; print(json.load(open('.last_release_meta.json'))['test_rel'])")
@@ -61,19 +64,24 @@ jobs:
           rm -f .last_release_meta.json
 
           git add "$MOD_REL" "$SUB_REL"
-          git diff --cached --quiet || git commit -m "feat(${APP_ID}): implement ${VER} core simulation & protocol engine"
+          git diff --cached --quiet || git commit -m "feat(${APP_ID}): evolve ${VER} core physics & protocol engine"
+
+          git add "$MC_REL"
+          git diff --cached --quiet || git commit -m "feat(${APP_ID}-sim): add ${VER} vectorized Monte Carlo parametric sweep"
+
+          git add "$AUD_REL" "$CLI_REL"
+          git diff --cached --quiet || git commit -m "feat(${APP_ID}-audit): add ${VER} standards compliance fuzzer & CLI"
 
           git add "$WEB_REL"
-          git diff --cached --quiet || git commit -m "feat(${APP_ID}-ui): ship ${VER} interactive zero-upload web studio"
+          git diff --cached --quiet || git commit -m "feat(${APP_ID}-ui): ship ${VER} multi-tab workbench & live sliders"
 
           git add "$TST_REL"
-          git diff --cached --quiet || git commit -m "test(${APP_ID}): add ${VER} deterministic unit & invariant tests"
+          git diff --cached --quiet || git commit -m "test(${APP_ID}): verify ${VER} Monte Carlo, fuzzing & core invariants"
 
-          git add "$NOTE_REL" "${APP_DIR}/CHANGELOG.md" "${APP_DIR}/README.md"
-          git diff --cached --quiet || git commit -m "docs(${APP_ID}): add ${VER} technical deep-dive note & changelog"
+          git add "$NOTE_REL" "$APP_DIR" docs roadmap README.md
+          git diff --cached --quiet || git commit -m "chore(release): publish ${APP_NAME} ${VER} studio visuals & feed"
 
-          git add "$APP_DIR" docs roadmap README.md
-          git diff --cached --quiet || git commit -m "chore(release): publish ${APP_NAME} ${VER} vivid visuals & feed"
-
-          git pull --rebase origin main
-          git push origin main
+          for attempt in 1 2 3; do
+            git pull --rebase -X theirs origin main && git push origin main && break
+            sleep 3
+          done
