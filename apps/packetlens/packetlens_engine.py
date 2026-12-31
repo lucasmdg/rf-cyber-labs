@@ -1,7 +1,7 @@
 """
-PacketLens v0.3 — Core Physics, Protocol & Cryptographic Engine
+PacketLens v0.4 — Core Physics, Protocol & Cryptographic Engine
 Estándar de referencia: MITRE ATT&CK T1071/T1048
-Hito actual: Motor de reglas Sigma-lite en navegador + Mapeo MITRE ATT&CK + Línea temporal forense
+Hito actual: Extractor automático de IOCs + Cadena de custodia SHA-256 + Detector de ARP/DHCP anómalo
 Autor: Lucas Méndez Díez (@lucasmdg)
 """
 
@@ -13,10 +13,10 @@ import hmac
 import json
 import math
 
-VERSION = "v0.3"
+VERSION = "v0.4"
 PRODUCT_ID = "packetlens"
 STANDARD_REF = 'MITRE ATT&CK T1071/T1048'
-RELEASE_TITLE = 'Motor de reglas Sigma-lite en navegador + Mapeo MITRE ATT&CK + Línea temporal forense'
+RELEASE_TITLE = 'Extractor automático de IOCs + Cadena de custodia SHA-256 + Detector de ARP/DHCP anómalo'
 
 
 def hkdf_extract_expand(salt: bytes, ikm: bytes, info: bytes, length: int = 32) -> bytes:
