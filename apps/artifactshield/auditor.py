@@ -1,5 +1,5 @@
 """
-ArtifactShield v0.2 — Adversarial Boundary Fuzzer & Standards Compliance Auditor
+ArtifactShield v0.3 — Adversarial Boundary Fuzzer & Standards Compliance Auditor
 Referencia normativa: Forense PE/ELF · Entropy
 """
 
@@ -10,7 +10,7 @@ import hashlib
 import json
 
 STANDARD = 'Forense PE/ELF · Entropy'
-VERSION = "v0.2"
+VERSION = "v0.3"
 
 
 def run_adversarial_fuzz_suite() -> dict:
