@@ -1,5 +1,5 @@
 """
-OrbitLink v0.3 — Adversarial Boundary Fuzzer & Standards Compliance Auditor
+OrbitLink v0.4 — Adversarial Boundary Fuzzer & Standards Compliance Auditor
 Referencia normativa: ITU-R P.526 · Friis/LEO
 """
 
@@ -10,7 +10,7 @@ import hashlib
 import json
 
 STANDARD = 'ITU-R P.526 · Friis/LEO'
-VERSION = "v0.3"
+VERSION = "v0.4"
 
 
 def run_adversarial_fuzz_suite() -> dict:

@@ -1,5 +1,5 @@
 """
-CLI unificada de ingeniería para OrbitLink (v0.3).
+CLI unificada de ingeniería para OrbitLink (v0.4).
 Uso: python apps/orbitlink/cli.py [--simulate | --sweep | --fuzz]
 """
 
@@ -20,7 +20,7 @@ import montecarlo  # noqa: E402
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="OrbitLink v0.3 Engineering CLI")
+    parser = argparse.ArgumentParser(description="OrbitLink v0.4 Engineering CLI")
     parser.add_argument("--simulate", action="store_true", help="Ejecutar autoverificación física/protocolo")
     parser.add_argument("--sweep", action="store_true", help="Ejecutar barrido Monte Carlo vectorizado")
     parser.add_argument("--fuzz", action="store_true", help="Ejecutar suite de fuzzing y firma SHA-256")
