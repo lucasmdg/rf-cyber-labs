@@ -1,7 +1,7 @@
 """
-ArtifactShield v0.2 — Core Physics, Protocol & Cryptographic Engine
+ArtifactShield v0.3 — Core Physics, Protocol & Cryptographic Engine
 Estándar de referencia: Forense PE/ELF · Entropy
-Hito actual: Extractor forense de IOCs/Strings + Detector de secciones UPX/Packed + Huellas SHA-256
+Hito actual: Escáner local de secretos filtrados + Auditor de JWT/KDF débiles + Guía de remediación
 Autor: Lucas Méndez Díez (@lucasmdg)
 """
 
@@ -13,10 +13,10 @@ import hmac
 import json
 import math
 
-VERSION = "v0.2"
+VERSION = "v0.3"
 PRODUCT_ID = "artifactshield"
 STANDARD_REF = 'Forense PE/ELF · Entropy'
-RELEASE_TITLE = 'Extractor forense de IOCs/Strings + Detector de secciones UPX/Packed + Huellas SHA-256'
+RELEASE_TITLE = 'Escáner local de secretos filtrados + Auditor de JWT/KDF débiles + Guía de remediación'
 
 
 def hkdf_extract_expand(salt: bytes, ikm: bytes, info: bytes, length: int = 32) -> bytes:
