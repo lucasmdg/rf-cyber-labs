@@ -8,3 +8,6 @@
 
 ## v0.3 (2026-12-24) — Simulador de pases satelitales LEO (NOAA/ISS) + Curva Doppler SDR + Atenuación por lluvia
 - 1) Cálculo de elevación y distancia slant-range en pases orbitales LEO (137/437 MHz); 2) Gráfica de desplazamiento Doppler instantáneo (±kHz) para corrección SDR; 3) Margen adicional por lluvia y gases.
+
+## v0.4 (2027-01-01) — Dimensionador físico de antenas (Dipolo, Yagi-Uda, Helical) + Diagrama polar interactivo
+- 1) Cálculo exacto en milímetros de elementos radiantes, reflector y directores según frecuencia; 2) Renderizado en Canvas del diagrama polar de ganancia y ancho de haz; 3) Integración directa en el presupuesto de enlace.

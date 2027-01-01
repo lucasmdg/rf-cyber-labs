@@ -13,8 +13,8 @@
     "17:30",
     "20:30"
   ],
-  "round_robin_index": 3,
-  "total_iterations_shipped": 26,
+  "round_robin_index": 4,
+  "total_iterations_shipped": 27,
   "products": [
     {
       "id": "signalcraft",
@@ -155,20 +155,15 @@
       "web_path": "docs/apps/orbitlink/index.html",
       "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/orbitlink/",
       "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/orbitlink",
-      "current_version": "v0.3",
-      "complexity_tier": 2,
+      "current_version": "v0.4",
+      "complexity_tier": 3,
       "completed": [
         "v0.1: MVP Calculadora interactiva de radioenlace LoRa/UHF + visualizador de elipse de Fresnel",
         "v0.2: Pérdidas por difracción en filo de cuchillo (Knife-Edge) con obstáculos editables",
-        "v0.3: Simulador de pases satelitales LEO (NOAA/ISS) + Curva Doppler SDR + Atenuación por lluvia"
+        "v0.3: Simulador de pases satelitales LEO (NOAA/ISS) + Curva Doppler SDR + Atenuación por lluvia",
+        "v0.4: Dimensionador físico de antenas (Dipolo, Yagi-Uda, Helical) + Diagrama polar interactivo"
       ],
       "backlog_upgrades": [
-        {
-          "target_version": "v0.4",
-          "tier": 3,
-          "title": "Dimensionador físico de antenas (Dipolo, Yagi-Uda, Helical) + Diagrama polar interactivo",
-          "spec": "1) Cálculo exacto en milímetros de elementos radiantes, reflector y directores según frecuencia; 2) Renderizado en Canvas del diagrama polar de ganancia y ancho de haz; 3) Integración directa en el presupuesto de enlace."
-        },
         {
           "target_version": "v0.5",
           "tier": 3,

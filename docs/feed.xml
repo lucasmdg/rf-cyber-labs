@@ -6,6 +6,25 @@
     <description>Lanzamientos e iteraciones continuas de productos de radiofrecuencia, redes y ciberseguridad defensiva.</description>
     <language>es-ES</language>
     <item>
+      <guid isPermaLink="false">release-orbitlink-v0_4-20270101005351</guid>
+      <title>Por qué tener línea de vista visual NO garantiza que funcione un radioenlace · OrbitLink v0.4</title>
+      <link>https://lucasmdg.github.io/rf-cyber-labs/apps/orbitlink/</link>
+      <comments>Workbench Multi-Pestaña + Monte Carlo + Código Python (ITU-R P.526 · Friis/LEO)</comments>
+      <category>release</category>
+      <pubDate>Fri, 01 Jan 2027 00:53:51 GMT</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/lucasmdg/rf-cyber-labs/main/apps/orbitlink/cover_v0_4.jpg" length="255000" type="image/jpeg" />
+      <description>¿Por qué un enlace LoRa con línea de vista aparente cae en picado cuando roza el 60 % de la zona de Fresnel?
+
+No es lineal. Según ITU-R P.526 y el modelo Friis/LOS, las ondas no viajan como un puntero láser infinito; ocupan un volumen elipsoidal. Si un obstáculo invade más del 40 % del radio de la primera zona de Fresnel, las reflexiones desfasadas por difracción Knife-Edge cancelan parcialmente la señal directa. El resultado: una caída abrupta en el C/N que ningún aumento de potencia lineal puede recuperar.
+
+Acabo de lanzar OrbitLink v0.4. Ya no es solo un dimensionador; es un workbench multi-pestaña con simulación en tiempo real. Incluye barrido Monte Carlo vectorizado en NumPy, fuzzer de casos límite firmado con SHA-256 y cálculo exacto en milímetros de elementos radiantes (Dipolo, Yagi-Uda, Helical) y su diagrama polar interactivo renderizado en Canvas. Todo integrado en el presupuesto de enlace.
+
+Workbench interactivo: https://lucasmdg.github.io/rf-cyber-labs/apps/orbitlink/
+Paquete Python + CLI + Tests: https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/orbitlink
+
+Mover los sliders y romper el simulador en directo es la mejor forma de aprender. ¿Habéis visto casos donde un pequeño obstáculo arruinó un enlace que teóricamente estaba sano? #Telecomunicaciones #Radiofrecuencia #LoRa #Satelites</description>
+    </item>
+    <item>
       <guid isPermaLink="false">release-packetlens-v0_4-20261231163946</guid>
       <title>Cazar exfiltración DNS y Beaconing C2 oculto con entropía y FFT · PacketLens v0.4</title>
       <link>https://lucasmdg.github.io/rf-cyber-labs/apps/packetlens/</link>

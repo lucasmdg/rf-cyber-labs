@@ -1,17 +1,25 @@
-# OrbitLink (`v0.3`)
+# OrbitLink (`v0.4`) — ITU-R P.526 · Friis/LEO
 
-<p align="center"><img src="cover.jpg" width="860" alt="OrbitLink v0.3 Hero"></p>
+<p align="center"><img src="cover.jpg" width="880" alt="OrbitLink v0.4"></p>
 
-**Probar Web App interactiva en directo:** [https://lucasmdg.github.io/rf-cyber-labs/apps/orbitlink/](https://lucasmdg.github.io/rf-cyber-labs/apps/orbitlink/)
+**Workbench interactivo multi-pestaña en vivo:** [https://lucasmdg.github.io/rf-cyber-labs/apps/orbitlink/](https://lucasmdg.github.io/rf-cyber-labs/apps/orbitlink/)
 
-## Novedades de `v0.3` — Simulador de pases satelitales LEO (NOAA/ISS) + Curva Doppler SDR + Atenuación por lluvia
-1) Cálculo de elevación y distancia slant-range en pases orbitales LEO (137/437 MHz); 2) Gráfica de desplazamiento Doppler instantáneo (±kHz) para corrección SDR; 3) Margen adicional por lluvia y gases.
+## Arquitectura del Paquete (`v0.4`)
+- `orbitlink_engine.py` — Motor físico, criptográfico (`HKDF-SHA256`) y de protocolo.
+- `montecarlo.py` — Barrido paramétrico vectorizado en `NumPy` (250 ensayos/punto).
+- `auditor.py` — Suite de fuzzing adversario + reporte firmado `SHA-256`.
+- `cli.py` — CLI unificada (`--simulate`, `--sweep`, `--fuzz`).
 
-## Captura real de la interfaz (`v0.3`)
+## Fundamento Técnico
+Las ondas de radio no viajan como un puntero láser infinito sino ocupando un volumen elipsoidal (zonas de Fresnel): si un edificio o colina invade más del 40 % del radio de la primera zona de Fresnel —aunque las antenas se vean entre sí—, las reflexiones desfasadas cancelan parcialmente la señal directa por difracción Knife-Edge.
 
-<p align="center"><img src="screenshot_v0_3.png" width="820" alt="Captura UI OrbitLink v0.3"></p>
+## Captura Retina del Workbench (`v0.4`)
 
-## Ejecución del motor en Python
+<p align="center"><img src="screenshot_v0_4.png" width="840" alt="Workbench OrbitLink"></p>
+
+## Uso por Línea de Comandos
 ```bash
-python apps/orbitlink/orbitlink_engine.py
+python apps/orbitlink/cli.py --simulate
+python apps/orbitlink/cli.py --sweep
+python apps/orbitlink/cli.py --fuzz
 ```
