@@ -1,5 +1,5 @@
 """
-OrbitLink v0.3 — Vectorized Monte Carlo & Parametric Sensitivity Engine
+OrbitLink v0.4 — Vectorized Monte Carlo & Parametric Sensitivity Engine
 Ejecuta barridos estocásticos reproducibles con NumPy para localizar umbrales físicos de ruptura.
 """
 
@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import numpy as np
 
-SUITE_VERSION = "v0.3"
+SUITE_VERSION = "v0.4"
 
 
 def run_monte_carlo_sweep(
