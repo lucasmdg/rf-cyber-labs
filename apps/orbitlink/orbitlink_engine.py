@@ -1,7 +1,7 @@
 """
-OrbitLink v0.3 — Core Physics, Protocol & Cryptographic Engine
+OrbitLink v0.4 — Core Physics, Protocol & Cryptographic Engine
 Estándar de referencia: ITU-R P.526 · Friis/LEO
-Hito actual: Simulador de pases satelitales LEO (NOAA/ISS) + Curva Doppler SDR + Atenuación por lluvia
+Hito actual: Dimensionador físico de antenas (Dipolo, Yagi-Uda, Helical) + Diagrama polar interactivo
 Autor: Lucas Méndez Díez (@lucasmdg)
 """
 
@@ -13,10 +13,10 @@ import hmac
 import json
 import math
 
-VERSION = "v0.3"
+VERSION = "v0.4"
 PRODUCT_ID = "orbitlink"
 STANDARD_REF = 'ITU-R P.526 · Friis/LEO'
-RELEASE_TITLE = 'Simulador de pases satelitales LEO (NOAA/ISS) + Curva Doppler SDR + Atenuación por lluvia'
+RELEASE_TITLE = 'Dimensionador físico de antenas (Dipolo, Yagi-Uda, Helical) + Diagrama polar interactivo'
 
 
 def hkdf_extract_expand(salt: bytes, ikm: bytes, info: bytes, length: int = 32) -> bytes:
