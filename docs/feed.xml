@@ -6,6 +6,29 @@
     <description>Lanzamientos e iteraciones continuas de productos de radiofrecuencia, redes y ciberseguridad defensiva.</description>
     <language>es-ES</language>
     <item>
+      <guid isPermaLink="false">release-artifactshield-v0_3-20270101165248</guid>
+      <title>Detectar binarios camuflados y payloads cifrados mirando Magic Bytes y entropía · ArtifactShield v0.3</title>
+      <link>https://lucasmdg.github.io/rf-cyber-labs/apps/artifactshield/</link>
+      <comments>Workbench Multi-Pestaña + Monte Carlo + Código Python (Forense PE/ELF · Entropy)</comments>
+      <category>release</category>
+      <pubDate>Fri, 01 Jan 2027 16:52:48 GMT</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/lucasmdg/rf-cyber-labs/main/apps/artifactshield/cover_v0_3.jpg" length="255000" type="image/jpeg" />
+      <description>¿Alguna vez has pensado que un PDF es un archivo inofensivo, pero en su interior esconde un payload peligroso?
+
+Veamos qué ocurre en los primeros milisegundos. Los sistemas operativos confían en la extensión, pero la forense PE/ELF es ciega a los nombres. Un .exe comienza con 4D 5A (cabecera DOS/PE), mientras que un PDF verdadero arranca con 25 50 44 46. Simplemente cambiar la extensión de un ejecutable a .pdf es un truco visual barato; el motor de escaneo lee los primeros bytes y la contradicción es inmediata. Además, el mapa de entropía por bloques lo delata: el código comprimido o cifrado roza los 7.95 bits por byte, un contraste brutal frente a los ~5.0 bits por byte del texto legítimo. La entropía es la huella digital que nadie puede disfrazar fácilmente.
+
+Acabo de lanzar ArtifactShield v0.3, evolucionando mi herramienta de análisis forense y ciberseguridad. Ahora incluye un workbench multi-pestaña con simulación en tiempo real, barrido Monte Carlo vectorizado en NumPy y un fuzzer de casos límite firmado con SHA-256.
+
+La detección combina entropía de Shannon con patrones de tokens API y claves privadas. El analizador JWT detecta cabeceras inseguras como alg:none o implementaciones débiles de HS256, y audita los parámetros PBKDF2/Argon2id. Todo ello con recomendaciones concretas de código seguro.
+
+¿Te animas a mover los sliders y romper el simulador en directo?
+
+Workbench interactivo: https://lucasmdg.github.io/rf-cyber-labs/apps/artifactshield/
+Paquete Python + CLI + Tests: https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/artifactshield
+
+¿Qué vector de ataque habéis detectado últimamente que escapó a los filtros de extensión? #Ciberseguridad #AnalisisForense #IngenieriaInversa #Python</description>
+    </item>
+    <item>
       <guid isPermaLink="false">release-orbitlink-v0_4-20270101005351</guid>
       <title>Por qué tener línea de vista visual NO garantiza que funcione un radioenlace · OrbitLink v0.4</title>
       <link>https://lucasmdg.github.io/rf-cyber-labs/apps/orbitlink/</link>

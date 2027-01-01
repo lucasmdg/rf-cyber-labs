@@ -13,8 +13,8 @@
     "17:30",
     "20:30"
   ],
-  "round_robin_index": 4,
-  "total_iterations_shipped": 27,
+  "round_robin_index": 5,
+  "total_iterations_shipped": 28,
   "products": [
     {
       "id": "signalcraft",
@@ -196,19 +196,14 @@
       "web_path": "docs/apps/artifactshield/index.html",
       "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/artifactshield/",
       "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/artifactshield",
-      "current_version": "v0.2",
+      "current_version": "v0.3",
       "complexity_tier": 2,
       "completed": [
         "v0.1: MVP Inspector local de archivos: Magic Bytes vs extensión + Mapa de calor de entropía por bloques",
-        "v0.2: Extractor forense de IOCs/Strings + Detector de secciones UPX/Packed + Huellas SHA-256"
+        "v0.2: Extractor forense de IOCs/Strings + Detector de secciones UPX/Packed + Huellas SHA-256",
+        "v0.3: Escáner local de secretos filtrados + Auditor de JWT/KDF débiles + Guía de remediación"
       ],
       "backlog_upgrades": [
-        {
-          "target_version": "v0.3",
-          "tier": 2,
-          "title": "Escáner local de secretos filtrados + Auditor de JWT/KDF débiles + Guía de remediación",
-          "spec": "1) Detección combinada por entropía de Shannon y patrones de tokens API/claves privadas; 2) Análisis de cabeceras JWT inseguras (alg:none, HS256 débil) y parámetros PBKDF2/Argon2id; 3) Recomendaciones concretas de código seguro."
-        },
         {
           "target_version": "v0.4",
           "tier": 3,
