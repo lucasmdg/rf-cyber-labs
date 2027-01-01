@@ -1,5 +1,5 @@
 """
-ArtifactShield v0.2 — Vectorized Monte Carlo & Parametric Sensitivity Engine
+ArtifactShield v0.3 — Vectorized Monte Carlo & Parametric Sensitivity Engine
 Ejecuta barridos estocásticos reproducibles con NumPy para localizar umbrales físicos de ruptura.
 """
 
@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import numpy as np
 
-SUITE_VERSION = "v0.2"
+SUITE_VERSION = "v0.3"
 
 
 def run_monte_carlo_sweep(
