@@ -6,6 +6,25 @@
     <description>Lanzamientos e iteraciones continuas de productos de radiofrecuencia, redes y ciberseguridad defensiva.</description>
     <language>es-ES</language>
     <item>
+      <guid isPermaLink="false">release-meshsim-v0_2-20270102154037</guid>
+      <title>El límite físico del 1 % Duty-Cycle que decide si una malla LoRa sobrevive · MeshSim v0.2</title>
+      <link>https://lucasmdg.github.io/rf-cyber-labs/apps/meshsim/</link>
+      <comments>Workbench Multi-Pestaña + Monte Carlo + Código Python (ETSI EN 300 220 · EU868)</comments>
+      <category>release</category>
+      <pubDate>Sat, 02 Jan 2027 15:40:37 GMT</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/lucasmdg/rf-cyber-labs/main/apps/meshsim/cover_v0_2.jpg" length="255000" type="image/jpeg" />
+      <description>¿Cuántos saltos aguanta una red de radio LoRa de emergencia antes de saturar el canal por colisiones?
+
+Partimos de la normativa ETSI EN 300 220 en banda EU868. El techo es claro: cada transmisor solo puede ocupar el canal como máximo el 1 % del tiempo, es decir, 36 segundos por hora. El problema técnico surge con Spreading Factors altos (SF10-SF12), donde cada paquete puede durar desde 125 ms hasta varios segundos en el aire dependiendo de la tasa de datos. Si retransmitimos a ciegas sin priorizar por calidad de señal (SNR), los nodos colisionan y el canal se satura al instante, rompiendo la fiabilidad de la red mesh.
+
+Acabo de lanzar MeshSim v0.2. Es un workbench de simulación multi-pestaña que modela colisiones RF por nodo oculto (Hidden Node) y aplica priorización SNR en repetidores. Bajo el hood: barrido Monte Carlo vectorizado en NumPy, un fuzzer de casos límite firmado con SHA-256 y una comparativa visual de paquetes salvados por la nueva política de espera proporcional inversa al SNR.
+
+Workbench interactivo: https://lucasmdg.github.io/rf-cyber-labs/apps/meshsim/
+Paquete Python + CLI + Tests: https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/meshsim
+
+Probadlo: moved los sliders y romper el simulador en directo. ¿Habéis visto alguna colisión de paquete oculto en escenarios reales de LoRa que no se modelan bien? #Telecomunicaciones #LoRa #RedesMesh #ETSI</description>
+    </item>
+    <item>
       <guid isPermaLink="false">release-echoradar-v0_2-20270102005348</guid>
       <title>Convertir el altavoz y micro de un portátil en un radar FMCW de centímetros · EchoRadar v0.2</title>
       <link>https://lucasmdg.github.io/rf-cyber-labs/apps/echoradar/</link>

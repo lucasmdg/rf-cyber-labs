@@ -13,8 +13,8 @@
     "17:30",
     "20:30"
   ],
-  "round_robin_index": 6,
-  "total_iterations_shipped": 29,
+  "round_robin_index": 7,
+  "total_iterations_shipped": 30,
   "products": [
     {
       "id": "signalcraft",
@@ -287,23 +287,42 @@
       "web_path": "docs/apps/meshsim/index.html",
       "live_url": "https://lucasmdg.github.io/rf-cyber-labs/apps/meshsim/",
       "github_url": "https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/meshsim",
-      "current_version": "v0.1",
-      "complexity_tier": 1,
+      "current_version": "v0.2",
+      "complexity_tier": 2,
       "completed": [
-        "v0.1: MVP Simulador de enrutamiento Managed Flooding + Caída de nodos en vivo + Cálculo Duty-Cycle EU868"
+        "v0.1: MVP Simulador de enrutamiento Managed Flooding + Caída de nodos en vivo + Cálculo Duty-Cycle EU868",
+        "v0.2: Simulación de colisiones de paquete oculto (Hidden Node) + Priorización SNR de repetidores"
       ],
       "backlog_upgrades": [
-        {
-          "target_version": "v0.2",
-          "tier": 2,
-          "title": "Simulación de colisiones de paquete oculto (Hidden Node) + Priorización SNR de repetidores",
-          "spec": "1) Modelar colisiones RF cuando dos nodos fuera de alcance mutuo transmiten a la vez hacia un repetidor central; 2) Algoritmo de espera proporcional inversa al SNR para que retransmitan primero los nodos mejor situados; 3) Comparativa visual de paquetes salvados."
-        },
         {
           "target_version": "v0.3",
           "tier": 3,
           "title": "Cifrado de canal AES-CTR en malla + Detección de nodos egoístas o jamming localizado",
           "spec": "1) Simulador de aislamiento de zonas bajo interferencia RF (jamming) con rutas alternativas automáticas; 2) Inspección de cabeceras cifradas vs metadatos en claro; 3) Planificador óptimo de ubicación para un nodo repetidor solar."
+        },
+        {
+          "target_version": "v0.4",
+          "tier": 4,
+          "title": "Motor Monte Carlo vectorizado (250 ensayos/punto) + Curva de ruptura física + Exportación CSV/JSON (v0.4)",
+          "spec": "1) Simulación estocástica vectorizada en NumPy para identificar rodilla exacta de degradación; 2) Cálculo de intervalos de confianza p95; 3) Exportación directa de telemetría tabular."
+        },
+        {
+          "target_version": "v0.5",
+          "tier": 4,
+          "title": "Fuzzer adversario determinista de casos límite + Comparador diferencial A/B + Firma HMAC-SHA256 (v0.5)",
+          "spec": "1) Inyección sistemática de vectores malformados, truncados y fuera de rango; 2) Evaluación comparativa línea base vs configuración endurecida; 3) Manifiesto JSON firmado criptográficamente."
+        },
+        {
+          "target_version": "v0.6",
+          "tier": 4,
+          "title": "Inspector hexadecimal byte a byte + Matriz normativa (RFC/ETSI/ITU-T/CIS) + CLI de automatización (v0.6)",
+          "spec": "1) Disección visual de campos binarios y cabeceras de protocolo; 2) Auditoría automática contra controles de estándares internacionales; 3) Interfaz CLI completa para integración CI/CD."
+        },
+        {
+          "target_version": "v0.7",
+          "tier": 4,
+          "title": "Optimizador inverso de parámetros + Modo diagnóstico de causa raíz + Telemetría multi-canal (v0.7)",
+          "spec": "1) Solver numérico que recomienda el ajuste mínimo para cumplir margen objetivo; 2) Árbol automático de diagnóstico ante fallos; 3) Nuevos invariantes matemáticos en la suite de tests."
         }
       ],
       "cover_short_hook": "El límite físico del 1 % Duty-Cycle que decide si una malla LoRa sobrevive",

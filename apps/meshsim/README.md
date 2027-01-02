@@ -1,17 +1,25 @@
-# MeshSim (`v0.1`)
+# MeshSim (`v0.2`) — ETSI EN 300 220 · EU868
 
-<p align="center"><img src="cover.jpg" width="860" alt="MeshSim v0.1 Hero"></p>
+<p align="center"><img src="cover.jpg" width="880" alt="MeshSim v0.2"></p>
 
-**Probar Web App interactiva en directo:** [https://lucasmdg.github.io/rf-cyber-labs/apps/meshsim/](https://lucasmdg.github.io/rf-cyber-labs/apps/meshsim/)
+**Workbench interactivo multi-pestaña en vivo:** [https://lucasmdg.github.io/rf-cyber-labs/apps/meshsim/](https://lucasmdg.github.io/rf-cyber-labs/apps/meshsim/)
 
-## Novedades de `v0.1` — MVP Simulador de enrutamiento Managed Flooding + Caída de nodos en vivo + Cálculo Duty-Cycle EU868
-1) Grafo interactivo en Canvas donde puedes apagar nodos repetidores o moverlos y ver cómo se reencaminan los paquetes por inundación controlada (hop-limit y caché de duplicados); 2) Cálculo de tiempo en aire (Time-on-Air) y límite legal del 1 % Duty-Cycle en 868 MHz; 3) Métricas de entrega y latencia.
+## Arquitectura del Paquete (`v0.2`)
+- `meshsim_engine.py` — Motor físico, criptográfico (`HKDF-SHA256`) y de protocolo.
+- `montecarlo.py` — Barrido paramétrico vectorizado en `NumPy` (250 ensayos/punto).
+- `auditor.py` — Suite de fuzzing adversario + reporte firmado `SHA-256`.
+- `cli.py` — CLI unificada (`--simulate`, `--sweep`, `--fuzz`).
 
-## Captura real de la interfaz (`v0.1`)
+## Fundamento Técnico
+En la banda libre europea EU868 la normativa ETSI limita cada transmisor a ocupar el canal como máximo el 1 % del tiempo (36 segundos por hora): con Spreading Factor alto (SF10-SF12) cada paquete dura cientos de milisegundos en el aire, por lo que retransmitir a ciegas sin priorizar por SNR colapsa toda la red mallada.
 
-<p align="center"><img src="screenshot_v0_1.png" width="820" alt="Captura UI MeshSim v0.1"></p>
+## Captura Retina del Workbench (`v0.2`)
 
-## Ejecución del motor en Python
+<p align="center"><img src="screenshot_v0_2.png" width="840" alt="Workbench MeshSim"></p>
+
+## Uso por Línea de Comandos
 ```bash
-python apps/meshsim/meshsim_engine.py
+python apps/meshsim/cli.py --simulate
+python apps/meshsim/cli.py --sweep
+python apps/meshsim/cli.py --fuzz
 ```
