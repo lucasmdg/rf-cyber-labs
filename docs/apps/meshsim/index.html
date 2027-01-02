@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MeshSim v0.1 — Herramienta Funcional | @lucasmdg</title>
+  <title>MeshSim v0.2 — Herramienta Funcional | @lucasmdg</title>
   <style>
     :root {
       --bg:#050917; --card:#0b142b; --card2:#111f42; --border:#1f366d;
@@ -100,9 +100,9 @@
   <div class="wrap">
     <div class="hdr">
       <div>
-        <span class="pill">MESHSIM V0.1 · ETSI EN 300 220 · LoRa Mesh Topology · 100% FUNCIONAL EN NAVEGADOR</span>
+        <span class="pill">MESHSIM V0.2 · ETSI EN 300 220 · LoRa Mesh Topology · 100% FUNCIONAL EN NAVEGADOR</span>
         <h1>MeshSim — Simulador visual interactivo de redes malladas de emergencia (estilo Meshtastic / LoRa) ante fallos e interferencias</h1>
-        <p class="sub">MVP Simulador de enrutamiento Managed Flooding + Caída de nodos en vivo + Cálculo Duty-Cycle EU868</p>
+        <p class="sub">Simulación de colisiones de paquete oculto (Hidden Node) + Priorización SNR de repetidores</p>
       </div>
       <div class="actions">
         <a class="btn" href="../../index.html">← Hub (14 Apps)</a>
@@ -172,15 +172,15 @@
     
 
     <details class="hist">
-      <summary>Historial evolutivo de ingeniería (1 versiones desplegadas) y comando CLI Python reproducible</summary>
-      <div class='hist-row'><span class='hv'>v0.1</span><span>MVP Simulador de enrutamiento Managed Flooding + Caída de nodos en vivo + Cálculo Duty-Cycle EU868</span></div>
+      <summary>Historial evolutivo de ingeniería (2 versiones desplegadas) y comando CLI Python reproducible</summary>
+      <div class='hist-row'><span class='hv'>v0.1</span><span>MVP Simulador de enrutamiento Managed Flooding + Caída de nodos en vivo + Cálculo Duty-Cycle EU868</span></div><div class='hist-row'><span class='hv'>v0.2</span><span>Simulación de colisiones de paquete oculto (Hidden Node) + Priorización SNR de repetidores</span></div>
       <div class="hist-row"><span class="hv">CLI</span><span><code>python apps/meshsim/cli.py --simulate --sweep --fuzz</code></span></div>
     </details>
   </div>
 
   <script>
     const APP_ID = "meshsim";
-    const APP_VER = "v0.1";
+    const APP_VER = "v0.2";
     const THEME_ACC = "#38bdf8";
     const THEME_ACC2 = "#fbbf24";
     const THEME_GRID = "rgba(56,189,248,0.12)";
