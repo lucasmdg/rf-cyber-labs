@@ -1,7 +1,7 @@
 """
-EchoRadar v0.1 — Core Physics, Protocol & Cryptographic Engine
+EchoRadar v0.2 — Core Physics, Protocol & Cryptographic Engine
 Estándar de referencia: FMCW Chirp · CFAR Radar
-Hito actual: MVP Generador de chirps lineales FMCW (16–20 kHz) + Compresión de pulso + Pantalla Radar PPI
+Hito actual: Estimador de velocidad por desplazamiento Doppler + Cancelador de clutter estático (MTI)
 Autor: Lucas Méndez Díez (@lucasmdg)
 """
 
@@ -13,10 +13,10 @@ import hmac
 import json
 import math
 
-VERSION = "v0.1"
+VERSION = "v0.2"
 PRODUCT_ID = "echoradar"
 STANDARD_REF = 'FMCW Chirp · CFAR Radar'
-RELEASE_TITLE = 'MVP Generador de chirps lineales FMCW (16–20 kHz) + Compresión de pulso + Pantalla Radar PPI'
+RELEASE_TITLE = 'Estimador de velocidad por desplazamiento Doppler + Cancelador de clutter estático (MTI)'
 
 
 def hkdf_extract_expand(salt: bytes, ikm: bytes, info: bytes, length: int = 32) -> bytes:
