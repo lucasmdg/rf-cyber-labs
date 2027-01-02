@@ -1,5 +1,5 @@
 """
-CLI unificada de ingeniería para MeshSim (v0.1).
+CLI unificada de ingeniería para MeshSim (v0.2).
 Uso: python apps/meshsim/cli.py [--simulate | --sweep | --fuzz]
 """
 
@@ -20,7 +20,7 @@ import montecarlo  # noqa: E402
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="MeshSim v0.1 Engineering CLI")
+    parser = argparse.ArgumentParser(description="MeshSim v0.2 Engineering CLI")
     parser.add_argument("--simulate", action="store_true", help="Ejecutar autoverificación física/protocolo")
     parser.add_argument("--sweep", action="store_true", help="Ejecutar barrido Monte Carlo vectorizado")
     parser.add_argument("--fuzz", action="store_true", help="Ejecutar suite de fuzzing y firma SHA-256")

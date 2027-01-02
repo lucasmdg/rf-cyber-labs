@@ -1,5 +1,5 @@
 """
-MeshSim v0.1 — Adversarial Boundary Fuzzer & Standards Compliance Auditor
+MeshSim v0.2 — Adversarial Boundary Fuzzer & Standards Compliance Auditor
 Referencia normativa: ETSI EN 300 220 · EU868
 """
 
@@ -10,7 +10,7 @@ import hashlib
 import json
 
 STANDARD = 'ETSI EN 300 220 · EU868'
-VERSION = "v0.1"
+VERSION = "v0.2"
 
 
 def run_adversarial_fuzz_suite() -> dict:
