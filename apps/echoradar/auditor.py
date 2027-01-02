@@ -1,5 +1,5 @@
 """
-EchoRadar v0.1 — Adversarial Boundary Fuzzer & Standards Compliance Auditor
+EchoRadar v0.2 — Adversarial Boundary Fuzzer & Standards Compliance Auditor
 Referencia normativa: FMCW Chirp · CFAR Radar
 """
 
@@ -10,7 +10,7 @@ import hashlib
 import json
 
 STANDARD = 'FMCW Chirp · CFAR Radar'
-VERSION = "v0.1"
+VERSION = "v0.2"
 
 
 def run_adversarial_fuzz_suite() -> dict:
