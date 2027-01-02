@@ -1,0 +1,89 @@
+{
+  "timestamp_utc": "2027-01-02T14:30:23.489526+00:00",
+  "results": [
+    {
+      "app": "artifactshield",
+      "version": "v0.3",
+      "mean_exec_ms": 0.0581,
+      "output_sha256_16": "d004a1647ff55c01"
+    },
+    {
+      "app": "echoradar",
+      "version": "v0.2",
+      "mean_exec_ms": 0.003,
+      "output_sha256_16": "3ab58a9849a16f5f"
+    },
+    {
+      "app": "fiberbudget",
+      "version": "v0.1",
+      "mean_exec_ms": 0.0025,
+      "output_sha256_16": "2803e0df53045394"
+    },
+    {
+      "app": "honeyportstudio",
+      "version": "v0.1",
+      "mean_exec_ms": 0.0016,
+      "output_sha256_16": "d1623474631d6e49"
+    },
+    {
+      "app": "meshsim",
+      "version": "v0.1",
+      "mean_exec_ms": 0.0013,
+      "output_sha256_16": "f85fe7ec658efdf8"
+    },
+    {
+      "app": "netconfigguard",
+      "version": "v0.4",
+      "mean_exec_ms": 0.0017,
+      "output_sha256_16": "b5f6a0c972a285b8"
+    },
+    {
+      "app": "orbitlink",
+      "version": "v0.4",
+      "mean_exec_ms": 0.0032,
+      "output_sha256_16": "be674f8fa6aed30b"
+    },
+    {
+      "app": "packetlens",
+      "version": "v0.4",
+      "mean_exec_ms": 0.057,
+      "output_sha256_16": "d61cbbf15b200d4a"
+    },
+    {
+      "app": "protoscope",
+      "version": "v0.1",
+      "mean_exec_ms": 0.0052,
+      "output_sha256_16": "fe69b49d962c9063"
+    },
+    {
+      "app": "signalcraft",
+      "version": "v0.4",
+      "mean_exec_ms": 0.0569,
+      "output_sha256_16": "d61cbbf15b200d4a"
+    },
+    {
+      "app": "subghzdecoder",
+      "version": "v0.1",
+      "mean_exec_ms": 0.0045,
+      "output_sha256_16": "2a970a3a9f7886c4"
+    },
+    {
+      "app": "tempestlab",
+      "version": "v0.1",
+      "mean_exec_ms": 0.0032,
+      "output_sha256_16": "42ee54dc2ee25a7d"
+    },
+    {
+      "app": "tlshandshakeviz",
+      "version": "v0.1",
+      "mean_exec_ms": 0.0041,
+      "output_sha256_16": "685d9440cea35cf5"
+    },
+    {
+      "app": "zerotrustjwt",
+      "version": "v0.1",
+      "mean_exec_ms": 0.0012,
+      "output_sha256_16": "dc492b303c3e01f2"
+    }
+  ]
+}
