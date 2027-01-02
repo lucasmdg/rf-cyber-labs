@@ -1,17 +1,25 @@
-# EchoRadar (`v0.1`)
+# EchoRadar (`v0.2`) — FMCW Chirp · CFAR Radar
 
-<p align="center"><img src="cover.jpg" width="860" alt="EchoRadar v0.1 Hero"></p>
+<p align="center"><img src="cover.jpg" width="880" alt="EchoRadar v0.2"></p>
 
-**Probar Web App interactiva en directo:** [https://lucasmdg.github.io/rf-cyber-labs/apps/echoradar/](https://lucasmdg.github.io/rf-cyber-labs/apps/echoradar/)
+**Workbench interactivo multi-pestaña en vivo:** [https://lucasmdg.github.io/rf-cyber-labs/apps/echoradar/](https://lucasmdg.github.io/rf-cyber-labs/apps/echoradar/)
 
-## Novedades de `v0.1` — MVP Generador de chirps lineales FMCW (16–20 kHz) + Compresión de pulso + Pantalla Radar PPI
-1) Síntesis de barridos en frecuencia (chirps FMCW) con ventana Hann en Python y Web Audio; 2) Compresión de pulso por correlación cruzada para estimar distancia en centímetros a múltiples ecos; 3) Pantalla radar circular PPI e histograma rango-amplitud en Canvas.
+## Arquitectura del Paquete (`v0.2`)
+- `echoradar_engine.py` — Motor físico, criptográfico (`HKDF-SHA256`) y de protocolo.
+- `montecarlo.py` — Barrido paramétrico vectorizado en `NumPy` (250 ensayos/punto).
+- `auditor.py` — Suite de fuzzing adversario + reporte firmado `SHA-256`.
+- `cli.py` — CLI unificada (`--simulate`, `--sweep`, `--fuzz`).
 
-## Captura real de la interfaz (`v0.1`)
+## Fundamento Técnico
+Emitiendo un barrido lineal de frecuencia (chirp FMCW de 16 a 20 kHz en 40 ms) y multiplicando el eco recibido por la señal transmitida, el retardo acústico de ida y vuelta se transforma directamente en una frecuencia de batido proporcional a la distancia, ganando más de 20 dB de relación señal-ruido frente a un pulso simple.
 
-<p align="center"><img src="screenshot_v0_1.png" width="820" alt="Captura UI EchoRadar v0.1"></p>
+## Captura Retina del Workbench (`v0.2`)
 
-## Ejecución del motor en Python
+<p align="center"><img src="screenshot_v0_2.png" width="840" alt="Workbench EchoRadar"></p>
+
+## Uso por Línea de Comandos
 ```bash
-python apps/echoradar/echoradar_engine.py
+python apps/echoradar/cli.py --simulate
+python apps/echoradar/cli.py --sweep
+python apps/echoradar/cli.py --fuzz
 ```

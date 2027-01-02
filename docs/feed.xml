@@ -6,6 +6,30 @@
     <description>Lanzamientos e iteraciones continuas de productos de radiofrecuencia, redes y ciberseguridad defensiva.</description>
     <language>es-ES</language>
     <item>
+      <guid isPermaLink="false">release-echoradar-v0_2-20270102005348</guid>
+      <title>Convertir el altavoz y micro de un portátil en un radar FMCW de centímetros · EchoRadar v0.2</title>
+      <link>https://lucasmdg.github.io/rf-cyber-labs/apps/echoradar/</link>
+      <comments>Workbench Multi-Pestaña + Monte Carlo + Código Python (FMCW Chirp · CFAR Radar)</comments>
+      <category>release</category>
+      <pubDate>Sat, 02 Jan 2027 00:53:48 GMT</pubDate>
+      <enclosure url="https://raw.githubusercontent.com/lucasmdg/rf-cyber-labs/main/apps/echoradar/cover_v0_2.jpg" length="255000" type="image/jpeg" />
+      <description>¿Es posible medir la distancia a una pared usando solo el altavoz y el micrófono del portátil como un radar FMCW? Analicemos qué ocurre por debajo del capó.
+
+Al emitir un barrido lineal de frecuencia (chirp FMCW) de 16 a 20 kHz en 40 ms y multiplicar el eco recibido por la señal transmitida —operación de multiplicador mixto que genera frecuencias de batido (beat frequency)—, el retardo acústico de ida y vuelta se transforma directamente en una frecuencia proporcional a la distancia. Para un objeto a 1 metro, el retardo es de ~5.8 ms, generando una frecuencia de batido de ~174 Hz. Este proceso de mezcla coherente nos otorga más de 20 dB de relación señal-ruido frente a un simple pulso de tiempo de vuelo, aprovechando la ganancia de coherencia propia del procesamiento FMCW.
+
+Acabo de evolucionar EchoRadar a la versión v0.2. Ya no solo midiendo rango; ahora incluye Estimador de velocidad por desplazamiento Doppler, Cancelador de clutter estático (MTI) y un Workbench multi-pestaña con simulación en tiempo real.
+
+Lo nuevo en v0.2:
+1. Filtrado Moving Target Indication (MTI) restando barridos consecutivos para anular ecos fijos de muebles/paredes.
+2. Mapa Rango-Doppler 2D para medir velocidad radial de objetos en movimiento.
+3. Calibración por temperatura ambiente de la velocidad del sonido.
+
+Workbench interactivo: https://lucasmdg.github.io/rf-cyber-labs/apps/echoradar/
+Paquete Python + CLI + Tests: https://github.com/lucasmdg/rf-cyber-labs/tree/main/apps/echoradar
+
+Mover los sliders y romper el simulador en directo.</description>
+    </item>
+    <item>
       <guid isPermaLink="false">release-artifactshield-v0_3-20270101165248</guid>
       <title>Detectar binarios camuflados y payloads cifrados mirando Magic Bytes y entropía · ArtifactShield v0.3</title>
       <link>https://lucasmdg.github.io/rf-cyber-labs/apps/artifactshield/</link>
