@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>EchoRadar v0.1 — Herramienta Funcional | @lucasmdg</title>
+  <title>EchoRadar v0.2 — Herramienta Funcional | @lucasmdg</title>
   <style>
     :root {
       --bg:#040907; --card:#09140f; --card2:#0f2018; --border:#1b3d2c;
@@ -100,9 +100,9 @@
   <div class="wrap">
     <div class="hdr">
       <div>
-        <span class="pill">ECHORADAR V0.1 · FMCW Acoustic Radar · CA-CFAR DSP · 100% FUNCIONAL EN NAVEGADOR</span>
+        <span class="pill">ECHORADAR V0.2 · FMCW Acoustic Radar · CA-CFAR DSP · 100% FUNCIONAL EN NAVEGADOR</span>
         <h1>EchoRadar — Laboratorio interactivo de radar acústico FMCW por chirps, correlación cruzada y efecto Doppler en navegador</h1>
-        <p class="sub">MVP Generador de chirps lineales FMCW (16–20 kHz) + Compresión de pulso + Pantalla Radar PPI</p>
+        <p class="sub">Estimador de velocidad por desplazamiento Doppler + Cancelador de clutter estático (MTI)</p>
       </div>
       <div class="actions">
         <a class="btn" href="../../index.html">← Hub (14 Apps)</a>
@@ -163,15 +163,15 @@
     
 
     <details class="hist">
-      <summary>Historial evolutivo de ingeniería (1 versiones desplegadas) y comando CLI Python reproducible</summary>
-      <div class='hist-row'><span class='hv'>v0.1</span><span>MVP Generador de chirps lineales FMCW (16–20 kHz) + Compresión de pulso + Pantalla Radar PPI</span></div>
+      <summary>Historial evolutivo de ingeniería (2 versiones desplegadas) y comando CLI Python reproducible</summary>
+      <div class='hist-row'><span class='hv'>v0.1</span><span>MVP Generador de chirps lineales FMCW (16–20 kHz) + Compresión de pulso + Pantalla Radar PPI</span></div><div class='hist-row'><span class='hv'>v0.2</span><span>Estimador de velocidad por desplazamiento Doppler + Cancelador de clutter estático (MTI)</span></div>
       <div class="hist-row"><span class="hv">CLI</span><span><code>python apps/echoradar/cli.py --simulate --sweep --fuzz</code></span></div>
     </details>
   </div>
 
   <script>
     const APP_ID = "echoradar";
-    const APP_VER = "v0.1";
+    const APP_VER = "v0.2";
     const THEME_ACC = "#10b981";
     const THEME_ACC2 = "#f59e0b";
     const THEME_GRID = "rgba(16,185,129,0.12)";
