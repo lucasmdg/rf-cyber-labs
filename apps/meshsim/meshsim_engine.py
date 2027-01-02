@@ -1,7 +1,7 @@
 """
-MeshSim v0.1 — Core Physics, Protocol & Cryptographic Engine
+MeshSim v0.2 — Core Physics, Protocol & Cryptographic Engine
 Estándar de referencia: ETSI EN 300 220 · EU868
-Hito actual: MVP Simulador de enrutamiento Managed Flooding + Caída de nodos en vivo + Cálculo Duty-Cycle EU868
+Hito actual: Simulación de colisiones de paquete oculto (Hidden Node) + Priorización SNR de repetidores
 Autor: Lucas Méndez Díez (@lucasmdg)
 """
 
@@ -13,10 +13,10 @@ import hmac
 import json
 import math
 
-VERSION = "v0.1"
+VERSION = "v0.2"
 PRODUCT_ID = "meshsim"
 STANDARD_REF = 'ETSI EN 300 220 · EU868'
-RELEASE_TITLE = 'MVP Simulador de enrutamiento Managed Flooding + Caída de nodos en vivo + Cálculo Duty-Cycle EU868'
+RELEASE_TITLE = 'Simulación de colisiones de paquete oculto (Hidden Node) + Priorización SNR de repetidores'
 
 
 def hkdf_extract_expand(salt: bytes, ikm: bytes, info: bytes, length: int = 32) -> bytes:
